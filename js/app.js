@@ -235,5 +235,6 @@ window.GRE = window.GRE || {};
     route();
   }
   G.boot = boot;
+  G.rebuildData = buildRegistry;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })(window.GRE);

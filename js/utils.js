@@ -4,6 +4,7 @@ window.GRE = window.GRE || {};
 (function (G) {
   'use strict';
   var U = G.U = {};
+  G.Views = G.Views || {};
 
   U.LETTERS = 'ABCDEFGHIJKLMNOP'.split('');
 
