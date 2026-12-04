@@ -405,3 +405,4 @@ details.solution summary { cursor: pointer; font-weight: 600; color: var(--prima
   .topbar, .sidenav, .toast-host { display: none; }
   .main { padding: 0; }
 }
+.figure svg.chart { max-width: 560px; margin: 0 auto; }

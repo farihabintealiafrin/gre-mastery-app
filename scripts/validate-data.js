@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+/* scripts/validate-data.js — checks every data file against its schema.
+   Usage: node scripts/validate-data.js        (exit code 1 on any failure)
+   Loads the same <script> files as index.html, in order, into a sandbox. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const dataFiles = [...html.matchAll(/<script src="(data\/[^"]+)"/g)].map(m => m[1]);
+const sandbox = { console };
+sandbox.window = sandbox; sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+const errors = [];
+const warn = [];
+for (const f of dataFiles) {
+  const full = path.join(root, f);
+  if (!fs.existsSync(full)) { errors.push(`index.html references missing file ${f}`); continue; }
+  try { vm.runInContext(fs.readFileSync(full, 'utf8'), sandbox, { filename: f }); }
+  catch (e) { errors.push(`${f}: ${e.message}`); }
+}
+vm.runInContext(fs.readFileSync(path.join(root, 'js/schema.js'), 'utf8'), sandbox, { filename: 'js/schema.js' });
+const G = sandbox.GRE, S = G.Schema, tax = G.taxonomy;
+
+// ---- passages
+const passages = {};
+(G.passages || []).forEach(p => {
+  S.validatePassage(p).forEach(e => errors.push(`passage ${p.id}: ${e}`));
+  if (passages[p.id]) errors.push(`duplicate passage id ${p.id}`);
+  passages[p.id] = p;
+});
+// ---- questions
+const diag = (G.diagnostic && G.diagnostic.questions) || [];
+const allQ = (G.questions || []).concat(diag);
+const ids = {};
+allQ.forEach(q => {
+  S.validateQuestion(q, { taxonomy: tax, passages }).forEach(e => errors.push(`${q.id}: ${e}`));
+  if (ids[q.id]) errors.push(`duplicate question id ${q.id}`); ids[q.id] = 1;
+  if (q.chartId && !(G.charts || []).some(c => c.id === q.chartId)) errors.push(`${q.id}: chart ${q.chartId} not found`);
+  if (q.trap && q.format === 'qc' && !q.plugTable) errors.push(`${q.id}: trap QC needs a plugTable`);
+  if (q.plugTable) {
+    const xs = q.plugTable.rows.map(r => String(r[0]));
+    if (q.plugTable.rows.length < 5) errors.push(`${q.id}: plugTable needs the full plug-in set`);
+    if (!q.plugTable.breaks) errors.push(`${q.id}: plugTable needs "breaks" (which case breaks the pattern)`);
+  }
+});
+Object.values(passages).forEach(p => { if (!allQ.some(q => q.passageId === p.id)) warn.push(`passage ${p.id} has no questions`); });
+// ---- lessons
+const lessons = G.lessons || [];
+const lids = {};
+lessons.forEach(l => { S.validateLesson(l).forEach(e => errors.push(`lesson ${l.id}: ${e}`)); if (lids[l.id]) errors.push(`duplicate lesson ${l.id}`); lids[l.id] = 1; });
+for (const sec of Object.keys(tax.curriculum)) for (const d of Object.keys(tax.curriculum[sec].domains)) for (const st of Object.keys(tax.curriculum[sec].domains[d].subtopics)) {
+  if (lessons.length && !lessons.some(l => l.subtopic === st)) errors.push(`no lesson for subtopic ${sec}/${d}/${st}`);
+}
+// ---- vocab
+const words = G.vocab || [];
+const wseen = {};
+words.forEach(w => { S.validateWord(w).forEach(e => errors.push(`word "${w.word}": ${e}`)); if (wseen[w.word]) errors.push(`duplicate word ${w.word}`); wseen[w.word] = 1; });
+(G.roots || []).forEach(r => { if (!r.root || !r.meaning || !Array.isArray(r.examples) || r.examples.length < 2) errors.push(`root ${r.root}: needs root, meaning, 2+ examples`); });
+(G.confusables || []).forEach((c, i) => {
+  if (!Array.isArray(c.pair) || c.pair.length !== 2 || !c.defs || !c.hook || !c.quiz) errors.push(`confusable #${i}: needs pair, defs, hook, quiz`);
+  else if (c.pair.indexOf(c.quiz.answer) < 0) errors.push(`confusable ${c.pair}: quiz answer must be one of the pair`);
+});
+(G.sentenceFit || []).forEach((x, i) => {
+  if (!x.id || !x.sentence || !Array.isArray(x.options) || x.options.length !== 2 || x.options.indexOf(x.answer) < 0 || !x.why) errors.push(`sentence-fit ${x.id || i}: needs id, sentence, 2 options, answer in options, why`);
+  if (x.sentence && x.sentence.indexOf('___') < 0) errors.push(`sentence-fit ${x.id}: sentence needs ___ blank`);
+});
+// ---- AWA
+(G.awaPrompts || []).forEach(p => { ['id', 'prompt', 'instructions', 'outline', 'nuance', 'counter', 'scoring'].forEach(k => { if (!p[k]) errors.push(`AWA ${p.id}: missing ${k}`); }); });
+// ---- plan
+if (G.plan) {
+  const days = G.plan.weeks ? G.plan.weeks.reduce((n, w) => n + w.days.length, 0) : 0;
+  if (days < 56) warn.push(`plan has ${days} days (expected 56+)`);
+  G.plan.weeks && G.plan.weeks.forEach(w => w.days.forEach(d => { if (!d.tasks || !d.tasks.length) errors.push(`plan ${d.id}: no tasks`); (d.tasks || []).forEach(t => { if (!t.id || !t.text) errors.push(`plan ${d.id}: task missing id/text`); }); }));
+}
+
+// ---- summary
+const bank = G.questions || [];
+const by = (arr, f) => arr.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {});
+const quant = bank.filter(q => q.section === 'quant'), verbal = bank.filter(q => q.section === 'verbal');
+const diff = by(bank, q => q.difficulty <= 2 ? '1-2' : q.difficulty === 3 ? '3' : '4-5');
+const pct = n => bank.length ? Math.round(100 * n / bank.length) + '%' : '0%';
+const fmts = by(bank, q => q.format);
+const counts = {
+  questions: bank.length, quant: quant.length, verbal: verbal.length,
+  quantByDomain: by(quant, q => q.domain), verbalByDomain: by(verbal, q => q.domain),
+  formats: fmts, trapQC: bank.filter(q => q.trap && q.format === 'qc').length,
+  dataInterpretation: bank.filter(q => q.chartId).length, chartSets: (G.charts || []).length,
+  passages: Object.keys(passages).filter(id => bank.some(q => q.passageId === id)).length,
+  argumentPassages: Object.values(passages).filter(p => p.type === 'argument' && bank.some(q => q.passageId === p.id)).length,
+  difficulty: { '1-2': `${diff['1-2'] || 0} (${pct(diff['1-2'] || 0)})`, '3': `${diff['3'] || 0} (${pct(diff['3'] || 0)})`, '4-5': `${diff['4-5'] || 0} (${pct(diff['4-5'] || 0)})` },
+  diagnostic: by(diag, q => q.domain), lessons: lessons.length, words: words.length, roots: (G.roots || []).length,
+  sentenceFit: (G.sentenceFit || []).length, confusables: (G.confusables || []).length, awaPrompts: (G.awaPrompts || []).length
+};
+console.log(JSON.stringify(counts, null, 2));
+warn.forEach(w => console.log('WARN  ' + w));
+if (errors.length) { errors.forEach(e => console.log('FAIL  ' + e)); console.log(`\n${errors.length} failure(s).`); process.exit(1); }
+console.log('\nAll data files valid.');
