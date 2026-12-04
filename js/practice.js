@@ -650,7 +650,7 @@ window.GRE = window.GRE || {};
     var pool = G.Data.questions.slice();
     if (f.ids) { var ids = f.ids.split(','); return ids.map(function (id) { return G.Data.byId[id]; }).filter(Boolean); }
     if (f.section) pool = pool.filter(function (q) { return q.section === f.section; });
-    if (f.domain) pool = pool.filter(function (q) { return q.domain === f.domain; });
+    if (f.domain) { var dm = f.domain.split(','); pool = pool.filter(function (q) { return dm.indexOf(q.domain) >= 0; }); }
     if (f.subtopic) { var subs = f.subtopic.split(','); pool = pool.filter(function (q) { return subs.indexOf(q.subtopic) >= 0; }); }
     if (f.format) { var fm = f.format.split(','); pool = pool.filter(function (q) { return fm.indexOf(q.format) >= 0; }); }
     if (f.diff) { var d = f.diff.split('-').map(Number); pool = pool.filter(function (q) { return q.difficulty >= d[0] && q.difficulty <= (d[1] || d[0]); }); }

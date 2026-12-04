@@ -407,3 +407,12 @@ details.solution summary { cursor: pointer; font-weight: 600; color: var(--prima
 }
 .figure svg.chart { max-width: 560px; margin: 0 auto; }
 .essay-text { white-space: normal; line-height: 1.65; max-height: 60vh; overflow: auto; padding: 8px; background: var(--surface-2); border-radius: 8px; }
+/* plan page */
+.task-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.task-list .task { flex-wrap: wrap; }
+.task-list .task label { display: flex; gap: 8px; align-items: flex-start; flex: 1 1 260px; cursor: pointer; }
+.task.done label span { text-decoration: line-through; color: var(--muted); }
+.pill.ets { background: var(--accent); color: #fff; border-color: transparent; }
+[data-theme="dark"] .pill.ets { color: #0e141b; }
+.plan-day.today { border: 2px solid var(--primary); }
+.plan-day.deload { background: var(--surface-2); }
