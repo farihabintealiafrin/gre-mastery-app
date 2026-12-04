@@ -416,3 +416,5 @@ details.solution summary { cursor: pointer; font-weight: 600; color: var(--prima
 [data-theme="dark"] .pill.ets { color: #0e141b; }
 .plan-day.today { border: 2px solid var(--primary); }
 .plan-day.deload { background: var(--surface-2); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+a.tab { text-decoration: none; }

@@ -36,6 +36,17 @@ GRE.helpContent = {
       body: '**App = build mastery and error-free habits; ETS = calibrate on exact phrasing and difficulty.** All questions here are original. Use the ETS Official Guide and PowerPrep Online tests where the plan marks them (ETS tag). Enter your PowerPrep scores on the Simulator page so your score history is in one place.' },
     { title: 'Backups',
       body: 'Progress is stored in this browser\'s localStorage, which disappears if you clear site data or switch browsers. Use Progress/Backup → Export progress at least weekly (a banner reminds you after 7 days). Import accepts the same file, with Merge or Replace.' },
+    { title: 'Test-day checklist',
+      body: 'Read this two days before the test.', list: [
+        'The day before: no full mock. Light vocab only, then rest. Check the test-centre address (or home-test setup), travel time and start time.',
+        'Bring an accepted, valid photo ID whose name matches your registration exactly. Check the current ETS ID and test-day rules for your country before you go.',
+        'Arrive early. Eat beforehand and bring water for outside the room: there are no scheduled breaks in the shorter GRE (about 1 h 58 min).',
+        'Order: Analytical Writing (30 min) first, then the Verbal and Quant sections (12 Q / 18 min and 15 Q / 23 min Verbal; 12 Q / 21 min and 15 Q / 26 min Quant).',
+        'AWA: 5 plan / 22 write / 3 proofread. Qualified thesis, specific examples, a concession.',
+        'Quant: test 0, 1, −1, ½, −½, 10 on every QC with variables; underline constraints; estimate before using the calculator.',
+        'Verbal: predict before reading choices; check both SE answers give the same meaning; reject extreme RC answers.',
+        'Pacing: past about 2:00, mark and move on. Never leave a question blank: there is no penalty for guessing.'
+      ] },
     { title: 'Scoring estimates',
       body: 'Simulator scores are rough estimates from raw accuracy and the Section 2 difficulty pool. They are for tracking trends only. PowerPrep Online scores are the best predictor of your real score.' }
   ]

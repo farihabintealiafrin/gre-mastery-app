@@ -68,7 +68,7 @@ window.GRE = window.GRE || {};
   function exportCSV() {
     var rows = [['date', 'source', 'question', 'section', 'subtopic', 'difficulty', 'my_answer', 'correct_answer', 'guessed', 'tags', 'time_sec', 'note', 'next_time', 'redone_correct']];
     S.data.errors.forEach(function (e) {
-      rows.push([e.date, e.source, e.qid || e.word, e.section, e.subtopic, e.difficulty, e.myAnswer, e.correctAnswer, e.guessed ? 'yes' : '', e.tags.join('; '), e.timeSec, e.note, e.nextTime, (e.redo || []).some(function (r) { return r.correct; }) ? 'yes' : '']);
+      rows.push([e.date, e.source, e.qid || e.ref || e.word, e.section, e.subtopic, e.difficulty, e.myAnswer, e.correctAnswer, e.guessed ? 'yes' : '', e.tags.join('; '), e.timeSec, e.note, e.nextTime, (e.redo || []).some(function (r) { return r.correct; }) ? 'yes' : '']);
     });
     U.download('gre-error-log-' + U.today() + '.csv', U.csv(rows), 'text/csv');
   }
@@ -96,15 +96,36 @@ window.GRE = window.GRE || {};
     h += '<section class="card"><div class="row between"><h2 style="margin:0">Retry misses older than 3 days</h2>' +
       (queue.length ? '<a class="btn primary" href="#/practice?ids=' + queue.slice(0, 20).map(function (e) { return e.qid; }).join(',') + '&mode=learn&title=Retry%20queue">Retry ' + Math.min(20, queue.length) + ' now</a>' : '') + '</div>' +
       '<p class="small muted">Spaced review: a miss comes back after 3 days and leaves the queue once you redo it correctly.</p></section>';
+    // manual entry for misses on official ETS material (PowerPrep, Official Guide)
+    var tax = G.taxonomy.curriculum;
+    var subOpts = function (sec) { var o = ''; Object.keys(tax[sec].domains).forEach(function (d) { var D = tax[sec].domains[d]; o += '<optgroup label="' + U.esc(D.label) + '">' + Object.keys(D.subtopics).map(function (k) { return '<option value="' + d + '|' + k + '">' + U.esc(D.subtopics[k]) + '</option>'; }).join('') + '</optgroup>'; }); return o; };
+    h += '<details class="card" id="extBox"><summary><b>Log a miss from official ETS material</b> <span class="small muted">(PowerPrep, Official Guide): same tags, same insights</span></summary>' +
+      '<div class="form-grid" style="margin-top:10px"><label>Source <input type="text" id="xRef" placeholder="e.g. PowerPrep 1 · Quant S2 · Q7"></label>' +
+      '<label>Section <select id="xSec"><option value="quant">Quant</option><option value="verbal">Verbal</option></select></label>' +
+      '<label>Subtopic <select id="xSub">' + subOpts('quant') + '</select></label>' +
+      '<label>My answer <input type="text" id="xMine"></label><label>Correct answer <input type="text" id="xRight"></label>' +
+      '<label><input type="checkbox" id="xGuess"> I guessed (answer was right)</label></div>' +
+      '<button class="btn primary" id="xAdd">Add and tag</button></details>';
     // filters + table
     h += '<section class="card"><h2>All entries</h2><div class="row" id="elFilters">' +
       '<select id="fS" aria-label="Section"><option value="">All sections</option><option value="quant">Quant</option><option value="verbal">Verbal</option></select>' +
       '<select id="fT" aria-label="Tag"><option value="">All tags</option><option value="__none">Untagged only</option>' + allTags.map(function (t) { return '<option>' + U.esc(t) + '</option>'; }).join('') + '</select>' +
-      '<select id="fSrc" aria-label="Source"><option value="">Questions & vocab</option><option value="question">Questions</option><option value="vocab">Vocab</option></select>' +
+      '<select id="fSrc" aria-label="Source"><option value="">Questions & vocab</option><option value="question">Questions</option><option value="vocab">Vocab</option><option value="external">Official ETS</option></select>' +
       '<input type="search" id="fQ" placeholder="Search subtopic, note, word…" aria-label="Search">' +
       '<label class="row small"><input type="checkbox" id="fOpen"> Not yet redone correctly</label></div>' +
       '<div style="overflow-x:auto;margin-top:10px"><table class="small"><thead><tr><th>Date</th><th>Question</th><th>Subtopic</th><th>My answer</th><th>Correct</th><th>Tags</th><th>Time</th><th>Note</th><th></th></tr></thead><tbody id="elBody"></tbody></table></div></section>';
     main.innerHTML = h;
+    U.$('#xSec', main).onchange = function () { U.$('#xSub', main).innerHTML = subOpts(this.value); };
+    U.$('#xAdd', main).onclick = function () {
+      var ref = U.$('#xRef', main).value.trim(); if (!ref) { U.toast('Name the source first (e.g. PowerPrep 1 · Quant S2 · Q7).', 'warn'); return; }
+      var ds = U.$('#xSub', main).value.split('|'), guess = U.$('#xGuess', main).checked;
+      var e = { id: U.uid('err'), qid: null, ref: ref, date: new Date().toISOString(), source: 'external', section: U.$('#xSec', main).value, domain: ds[0], subtopic: ds[1], difficulty: null,
+        myAnswer: U.$('#xMine', main).value, correctAnswer: U.$('#xRight', main).value, correct: guess, guessed: guess, tags: [], note: '', nextTime: '', timeSec: 0, redo: [] };
+      S.data.errors.push(e); S.save();
+      var slot = document.createElement('div');
+      U.modal({ title: 'Tag: ' + ref, body: slot, wide: true, onClose: function () { G.rerender(); } });
+      EL.renderTagger(slot, e.id);
+    };
     U.$('#xCsv', main).onclick = exportCSV; U.$('#xJson', main).onclick = exportJSON;
     if (query.tag) U.$('#fT', main).value = query.tag;
     function draw() {
@@ -115,12 +136,12 @@ window.GRE = window.GRE || {};
         if (ft && ft !== '__none' && e.tags.indexOf(ft) < 0) return false;
         if (fsrc && e.source !== fsrc) return false;
         if (fo && (e.redo || []).some(function (r) { return r.correct; })) return false;
-        if (fq && (G.labelFor(e.subtopic) + ' ' + e.note + ' ' + (e.word || '') + ' ' + (e.qid || '')).toLowerCase().indexOf(fq) < 0) return false;
+        if (fq && (G.labelFor(e.subtopic) + ' ' + e.note + ' ' + (e.word || '') + ' ' + (e.qid || '') + ' ' + (e.ref || '')).toLowerCase().indexOf(fq) < 0) return false;
         return true;
       }).slice(0, 300);
       U.$('#elBody', main).innerHTML = rows.length ? rows.map(function (e) {
         var redone = (e.redo || []).some(function (r) { return r.correct; });
-        return '<tr data-id="' + e.id + '"><td class="nowrap">' + U.niceDate(e.date) + '</td><td>' + U.esc(e.qid || ('Vocab: ' + e.word)) + (e.guessed ? ' <span class="pill warn">guessed</span>' : '') + '</td><td>' + U.esc(G.labelFor(e.subtopic)) + '</td>' +
+        return '<tr data-id="' + e.id + '"><td class="nowrap">' + U.niceDate(e.date) + '</td><td>' + U.esc(e.qid || (e.source === 'external' ? 'ETS: ' + e.ref : 'Vocab: ' + e.word)) + (e.guessed ? ' <span class="pill warn">guessed</span>' : '') + '</td><td>' + U.esc(G.labelFor(e.subtopic)) + '</td>' +
           '<td>' + U.esc(e.myAnswer) + '</td><td>' + U.esc(e.correctAnswer) + '</td><td>' + (e.tags.length ? e.tags.map(function (t) { return '<span class="pill info">' + U.esc(t) + '</span>'; }).join(' ') : '<button class="btn sm danger" data-tagit>Tag</button>') + '</td>' +
           '<td>' + U.fmtTime(e.timeSec) + '</td><td>' + U.esc(e.note) + (e.nextTime ? '<br><i>' + U.esc(e.nextTime) + '</i>' : '') + '</td>' +
           '<td class="nowrap">' + (e.qid ? '<a class="btn sm" href="#/practice?ids=' + e.qid + '&mode=learn&title=Redo">Redo</a>' : '') + (redone ? ' <span class="pill good">redone ✓</span>' : '') + (e.tags.length ? ' <button class="btn sm ghost" data-tagit>Edit</button>' : '') + '</td></tr>';
@@ -132,7 +153,7 @@ window.GRE = window.GRE || {};
           var q = e.qid && G.Data.byId[e.qid];
           if (q) box.innerHTML = '<details><summary class="small">Show question & explanation</summary>' + G.Engine.render(q, { response: null, reveal: true, readonly: true }) + G.Engine.explanationHTML(q, null) + '</details>';
           var slot = document.createElement('div'); box.appendChild(slot);
-          U.modal({ title: 'Tag: ' + (e.qid || e.word), body: box, wide: true, onClose: function () { G.rerender(); } });
+          U.modal({ title: 'Tag: ' + (e.qid || e.ref || e.word), body: box, wide: true, onClose: function () { G.rerender(); } });
           EL.renderTagger(slot, id);
         };
       });

@@ -107,8 +107,8 @@ GRE.profile = { name: 'Fariha', target: '335+ (Quant 168–170 · Verbal 166–1
     var q = QUANT_MODULES[0];
     day(1, 'Diagnostic review + QC strategy', 'study', [
       { text: 'Redo every diagnostic miss; write one fix per miss', link: '#/errors', kind: 'review' },
-      { text: 'Quant lesson: QC & plug-in sets (L-STR-01)', link: L('L-STR-01'), kind: 'quant' },
-      { text: 'Quant lesson: formats, select-all, numeric entry (L-STR-02)', link: L('L-STR-02'), kind: 'quant' },
+      { text: 'Quant lesson: L-STR-01', link: L('L-STR-01'), kind: 'quant' },
+      { text: 'Quant lesson: L-STR-02', link: L('L-STR-02'), kind: 'quant' },
       { text: 'QC trap set: 15 classic traps in learning mode', link: '#/practice?go=1&mode=learn&trap=1&format=qc&count=15&title=QC%20trap%20set', kind: 'quant' },
       VOCAB,
       { text: 'Optional (ETS): PowerPrep Online Test 1 as a second baseline, in one sitting', link: '', kind: 'ets', ets: true }
@@ -190,7 +190,7 @@ GRE.profile = { name: 'Fariha', target: '335+ (Quant 168–170 · Verbal 166–1
     { text: 'Enter the PowerPrep scores in the Test Simulator page', link: '#/simulator', kind: 'review' },
     VOCAB_REVIEW
   ], 'ETS = calibrate on exact phrasing and difficulty.');
-  day(7, 'Review day: PowerPrep #1', 'review', REVIEW_DAY('PowerPrep #1 (log ETS misses by hand with the same tags)'));
+  day(7, 'Review day: PowerPrep #1', 'review', REVIEW_DAY('PowerPrep #1 (add each ETS miss under Error Log → "Log a miss from official ETS material")'));
   day(7, 'Drills + timed essay', 'study', [
     { text: 'Full timed AWA essay (30:00) on an official ETS Issue topic, then self-grade', link: '#/awa/write', kind: 'awa', ets: true },
     { text: 'Level 4–5 mixed drill (timed)', link: T('diff=4-5&count=12&minutes=21&title=Level%204-5%20mixed'), kind: 'test' },
