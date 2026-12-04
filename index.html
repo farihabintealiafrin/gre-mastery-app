@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRE Mastery</title>
+  <meta name="description" content="GRE Mastery: an offline GRE prep app and game. Lessons, a realistic test mode, pacing engine, error log, vocab SRS and AWA practice.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d8a'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EGRE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" role="banner">
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidenav">☰</button>
+    <a class="brand" href="#/dashboard"><span class="brand-mark">GRE</span> Mastery</a>
+    <div class="topbar-stats" id="topbarStats" aria-live="polite"></div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+  <div class="layout">
+    <nav class="sidenav" id="sidenav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#/dashboard" data-nav="dashboard"><span aria-hidden="true">⌂</span> Dashboard</a></li>
+        <li><a href="#/plan" data-nav="plan"><span aria-hidden="true">▦</span> Plan</a></li>
+        <li><a href="#/learn" data-nav="learn"><span aria-hidden="true">✎</span> Learn</a></li>
+        <li><a href="#/practice" data-nav="practice"><span aria-hidden="true">◎</span> Practice</a></li>
+        <li><a href="#/simulator" data-nav="simulator"><span aria-hidden="true">⏱</span> Test Simulator</a></li>
+        <li><a href="#/vocab" data-nav="vocab"><span aria-hidden="true">Aa</span> Vocab</a></li>
+        <li><a href="#/awa" data-nav="awa"><span aria-hidden="true">¶</span> AWA</a></li>
+        <li><a href="#/errors" data-nav="errors"><span aria-hidden="true">⚑</span> Error Log</a></li>
+        <li><a href="#/progress" data-nav="progress"><span aria-hidden="true">⇅</span> Progress / Backup</a></li>
+        <li><a href="#/help" data-nav="help"><span aria-hidden="true">?</span> Help</a></li>
+      </ul>
+      <p class="nav-foot">Offline · data stays in this browser.<br>Back up weekly.</p>
+    </nav>
+    <main id="main" class="main" tabindex="-1">
+      <noscript><p>GRE Mastery needs JavaScript enabled.</p></noscript>
+      <p class="muted">Loading…</p>
+    </main>
+  </div>
+  <div id="toastHost" class="toast-host" aria-live="assertive"></div>
+
+  <!-- ===== DATA (static curriculum, loaded with plain script tags so file:// works) ===== -->
+  <script src="data/taxonomy.js"></script>
+  <script src="data/badges.js"></script>
+  <script src="data/help.js"></script>
+  <!-- DATA:LESSONS -->
+  <!-- DATA:QUESTIONS -->
+  <!-- DATA:VOCAB -->
+  <!-- DATA:AWA -->
+  <!-- DATA:PLAN -->
+
+  <!-- ===== APP LOGIC ===== -->
+  <script src="js/utils.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/errorlog.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/awa.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* data/help.js — text for the Help page. */
+window.GRE = window.GRE || {};
+GRE.helpContent = {
+  sections: [
+    { title: 'The current GRE at a glance',
+      body: 'Total time is about 1 hour 58 minutes with no scheduled breaks. Scores: Verbal 130–170, Quant 130–170 (1-point steps), Writing 0–6 (half-point steps).',
+      list: [
+        '**Analytical Writing**: one "Analyze an Issue" task, 30 minutes, always first.',
+        '**Verbal Reasoning**: Section 1 = 12 questions / 18 minutes; Section 2 = 15 questions / 23 minutes (≈1:30 per question).',
+        '**Quantitative Reasoning**: Section 1 = 12 questions / 21 minutes; Section 2 = 15 questions / 26 minutes (≈1:45 per question).',
+        '**Section-level adaptive**: Section 1 of each measure is average difficulty. Your Section 1 performance decides whether Section 2 is easier or harder. In this app, 65%+ in Section 1 sends you to the harder pool.',
+        'Inside a section you can skip, go back, change answers, mark questions and use the Review screen. The Quant sections give you a basic on-screen calculator.'
+      ] },
+    { title: 'Test Mode buttons and shortcuts',
+      body: 'Test Mode mirrors the real screen: section name, "Question X of N", a countdown you can hide, and buttons for Mark, Review, Back, Next, Help and Calculator (Quant only). You get no feedback until you submit the section.',
+      list: [
+        '<kbd>N</kbd> Next · <kbd>B</kbd> Back · <kbd>M</kbd> Mark / unmark · <kbd>R</kbd> Review screen (shortcuts are off while you type in a box).',
+        'You get a warning at 5:00 and 1:00 remaining; at 0:00 the section is submitted automatically.',
+        '"Select all that apply" questions use square checkboxes and give no partial credit.',
+        'Sentence Equivalence: pick exactly two. Text Completion: one choice per blank; no partial credit.',
+        'Numeric entry: type an integer or decimal. Fraction entry has two boxes; fractions need not be reduced (3/6 is accepted for ½).',
+        '"I guessed" toggle: tick it whenever you were not sure. Guessed questions go to your error log even when correct.'
+      ] },
+    { title: 'Calculator',
+      body: 'A basic GRE-style calculator: digits, + − × ÷, decimal, √, ±, parentheses, memory (MR, MC, M+), C (clear all) and CE (clear entry). It follows the order of operations, shows up to 8 digits and gives an error on division by zero. **Transfer Display** copies the result into a numeric-entry box (enabled only on numeric-entry questions). Drag it by its title bar. Keyboard: digits, + - * /, ( ), Enter, Backspace, Esc.',
+      list: ['The app counts how often you open the calculator on each question. On easy mental-math questions you get a "Could you do this by hand faster?" nudge. Analytics flag calculator overuse.'] },
+    { title: 'The pacing engine',
+      body: 'A silent timer records your time on every question in every mode. Benchmarks: Quant ≈1:45, Verbal ≈1:30 (TC/SE ≈1:00, RC ≈1:45–2:00 including reading).',
+      list: [
+        '**2-minute rule**: past 2:00 on a question a small prompt asks "Flag it and move on?". The app records whether you moved on. Change the threshold in Progress/Backup → Settings.',
+        'After each set: time vs benchmark chart, time sinks (over 2× benchmark), and an accuracy-vs-time grid: fast & wrong = careless, slow & right = needs speed, slow & wrong = concept gap.'
+      ] },
+    { title: 'Error log and mistake tags',
+      body: 'Every miss and every "I guessed" question goes to the Error Log. Tag each one in one or two clicks with WHY it happened. The Error Log shows your top 3 mistake tags over the last 10/25/50 misses with a concrete fix, and a "retry misses older than 3 days" queue for spaced review.' },
+    { title: 'App vs official ETS material',
+      body: '**App = build mastery and error-free habits; ETS = calibrate on exact phrasing and difficulty.** All questions here are original. Use the ETS Official Guide and PowerPrep Online tests where the plan marks them (ETS tag). Enter your PowerPrep scores on the Simulator page so your score history is in one place.' },
+    { title: 'Backups',
+      body: 'Progress is stored in this browser\'s localStorage, which disappears if you clear site data or switch browsers. Use Progress/Backup → Export progress at least weekly (a banner reminds you after 7 days). Import accepts the same file, with Merge or Replace.' },
+    { title: 'Scoring estimates',
+      body: 'Simulator scores are rough estimates from raw accuracy and the Section 2 difficulty pool. They are for tracking trends only. PowerPrep Online scores are the best predictor of your real score.' }
+  ]
+};
