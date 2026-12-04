@@ -247,13 +247,13 @@ sup, sub { line-height: 0; font-size: .75em; }
 
 /* ---------- Test Mode ---------- */
 .testwrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.testbar { background: var(--test-bar); color: var(--test-bar-text); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; }
+.testbar { background: var(--test-bar); color: var(--test-bar-text); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; padding: 8px 12px; }
 .testbar .t-title { font-weight: 700; font-size: .95rem; }
 .testbar .t-count { font-size: .9rem; opacity: .9; }
 .testbar .t-time { font-family: var(--font-mono); font-size: 1rem; min-width: 64px; display: inline-block; }
 .testbar .t-time.low { color: #ffcf5c; font-weight: 700; }
 .testbar .t-spacer { flex: 1; }
-.tbtn { background: #42546b; color: #fff; border: 1px solid #5e7390; border-radius: 6px; padding: 6px 11px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; min-height: 34px; }
+.tbtn { background: #42546b; color: #fff; border: 1px solid #5e7390; border-radius: 6px; padding: 5px 8px; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; min-height: 34px; }
 .tbtn:hover { background: #50647e; }
 .tbtn[aria-pressed="true"] { background: #f0c14b; color: #1d1d1d; border-color: #f0c14b; }
 .tbtn[disabled] { opacity: .4; cursor: not-allowed; }
