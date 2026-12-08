@@ -286,5 +286,130 @@ GRE.questions.push(
     A: 'Wrong. Angles would be 60 and 50.', B: 'Correct.', C: 'Wrong. x = 25 gives 90° and 100°, which are not equal.', D: 'Wrong. Angles 120 and 150.', E: 'Wrong. 2x = 40 but forgets to divide.'
   },
   likelyMistakeTags: ['Formula recall', 'Arithmetic slip'], targetTimeSec: 55
+},
+{
+  id: 'Q-GEO-0022', section: 'quant', domain: 'geometry', subtopic: 'triangles', format: 'qc', difficulty: 3, trap: false, trapType: null,
+  stem: 'In triangle ABC, AB = 7 and BC = 3.', quantityA: 'AC', quantityB: '10', answer: 'B',
+  explanation: {
+    steps: ['Triangle inequality: AC < AB + BC = 10 and AC > 7 − 3 = 4.', 'So 4 < AC < 10: always less than 10 → B.'],
+    fastMethod: 'Picture "flattening" the triangle: even a nearly straight angle at B gives AC just under 10, never 10.',
+    takeaway: 'The third side lies strictly between the difference and the sum of the other two.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. AC can never reach 10.',
+    B: 'Correct. AC < 7 + 3.',
+    C: 'Wrong. AC = 10 would make a straight line, not a triangle.',
+    D: 'Wrong. Although AC is not fixed, every possible value is below 10.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Misread constraint'], targetTimeSec: 50
+},
+{
+  id: 'Q-GEO-0023', section: 'quant', domain: 'geometry', subtopic: 'circles', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'A square is inscribed in a circle whose area is 50π. What is the area of the square?',
+  choices: ['50', '50\\sqrt{2}', '100', '100\\sqrt{2}', '200'], answer: 'C',
+  explanation: {
+    steps: ['πr² = 50π → r² = 50.', 'The square\'s diagonal is a diameter: d = 2r.', 'Area of a square = diagonal²/2 = 4r²/2 = 2r² = 100.'],
+    fastMethod: 'Second method: side s with s√2 = 2r → s² = 4r²/2 = 2 · 50 = 100.',
+    takeaway: 'An inscribed square\'s diagonal is the circle\'s diameter; area = d²/2.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. That is r², not the square\'s area.',
+    B: 'Wrong. Mixes side and diagonal.',
+    C: 'Correct. 2r² = 100.',
+    D: 'Wrong. Multiplies by √2 instead of dividing the squared diagonal by 2.',
+    E: 'Wrong. That is the diagonal squared (4r²), the area of a square built on the diameter.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Concept gap'], targetTimeSec: 90
+},
+{
+  id: 'Q-GEO-0024', section: 'quant', domain: 'geometry', subtopic: 'solids', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'A solid rectangular block measuring 4 by 6 by 10 is cut completely into cubes with edges of length 2. By how much does the total surface area of the cubes exceed the surface area of the original block?', answer: 472,
+  explanation: {
+    steps: ['Number of cubes: (4/2)(6/2)(10/2) = 2 · 3 · 5 = 30.', 'Each cube has surface area 6 · 2² = 24 → total 720.', 'Block: 2(4·6 + 4·10 + 6·10) = 2(24 + 40 + 60) = 248.', 'Difference: 720 − 248 = 472.'],
+    fastMethod: 'Second check: volume 240 / 8 = 30 cubes ✓; then 30 × 24 = 720 and 720 − 248 = 472.',
+    takeaway: 'Cutting a solid keeps the volume but adds surface area.'
+  },
+  choiceExplanations: { correct: '472.', commonWrong: '720 is the cubes\' total, not the increase. 248 is the block alone. 596 uses only three faces of the block (124) instead of six.' },
+  likelyMistakeTags: ['Misread constraint', 'Arithmetic slip'], targetTimeSec: 110
+},
+{
+  id: 'Q-GEO-0025', section: 'quant', domain: 'geometry', subtopic: 'triangles', format: 'mc-single', difficulty: 3, trap: false, trapType: null,
+  stem: 'In a 30°-60°-90° triangle, the longer leg has length 6. What is the area of the triangle?',
+  choices: ['6', '6\\sqrt{3}', '12', '12\\sqrt{3}', '18\\sqrt{3}'], answer: 'B',
+  explanation: {
+    steps: ['Sides are x : x√3 : 2x, and the longer leg is x√3 = 6 → x = 6/√3 = 2√3.', 'Area = ½ × short leg × long leg = ½ × 2√3 × 6 = 6√3.'],
+    fastMethod: 'Check numerically: 2√3 ≈ 3.46; ½ × 3.46 × 6 ≈ 10.4 ≈ 6 × 1.73 ✓.',
+    takeaway: 'Label the 30-60-90 sides x, x√3, 2x and solve for x from whichever side is given.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Drops the √3.',
+    B: 'Correct. ½ · 2√3 · 6.',
+    C: 'Wrong. ½ × 4 × 6: assumes a short leg of 4 out of a 3-4-5 habit.',
+    D: 'Wrong. Forgets the ½ in the area formula.',
+    E: 'Wrong. Treats 6 as the SHORT leg (long leg 6√3) and the area as ½ · 6 · 6√3.'
+  },
+  likelyMistakeTags: ['Formula recall'], targetTimeSec: 75
+},
+{
+  id: 'Q-GEO-0026', section: 'quant', domain: 'geometry', subtopic: 'polygons', format: 'qc', difficulty: 3, trap: false, trapType: null,
+  stem: 'A regular hexagon has sides of length 2.', quantityA: 'The area of the hexagon', quantityB: '10', answer: 'A',
+  explanation: {
+    steps: ['A regular hexagon is 6 equilateral triangles with side 2.', 'Each has area (√3/4) · 4 = √3.', 'Total 6√3 ≈ 6 × 1.732 = 10.39 > 10 → A.'],
+    fastMethod: 'Second method: area formula (3√3/2)s² = (3√3/2)(4) = 6√3. √3 > 1.7, so 6√3 > 10.2.',
+    takeaway: 'Split a regular hexagon into six equilateral triangles.'
+  },
+  choiceExplanations: {
+    A: 'Correct. 6√3 ≈ 10.39.',
+    B: 'Wrong. Using √3 ≈ 1.6 or forgetting a triangle gives values below 10.',
+    C: 'Wrong. 6√3 is irrational, so it cannot equal 10.',
+    D: 'Wrong. A regular hexagon with a given side has a fixed area.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Arithmetic slip'], targetTimeSec: 70
+},
+{
+  id: 'Q-GEO-0027', section: 'quant', domain: 'geometry', subtopic: 'polygons', format: 'numeric', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: 'Each interior angle of a regular polygon measures 156°. How many sides does the polygon have?', answer: 15,
+  explanation: {
+    steps: ['Each exterior angle = 180° − 156° = 24°.', 'Exterior angles of any polygon sum to 360°, so n = 360/24 = 15.'],
+    fastMethod: 'Check with the interior sum: (15 − 2) × 180 = 2340 and 2340/15 = 156 ✓.',
+    takeaway: 'For regular polygons, work with the exterior angle: n = 360 ÷ exterior angle.'
+  },
+  choiceExplanations: { correct: '15.', commonWrong: '13 is n − 2. 24 is the exterior angle. 2.3 comes from 360/156.' },
+  likelyMistakeTags: ['Formula recall'], targetTimeSec: 60
+},
+{
+  id: 'Q-GEO-0028', section: 'quant', domain: 'geometry', subtopic: 'circles', format: 'qc', difficulty: 4, trap: false, trapType: null,
+  stem: 'Points A and B lie on a circle with center O and radius 9. The minor arc AB has length 4π.', quantityA: 'The degree measure of angle AOB', quantityB: '80', answer: 'C',
+  explanation: {
+    steps: ['Circumference = 2π · 9 = 18π.', 'Arc fraction = 4π/18π = 2/9.', 'Angle = (2/9) × 360° = 80° → C.'],
+    fastMethod: 'Radian check: θ = arc / r = 4π/9 radians = (4/9) × 180° = 80°.',
+    takeaway: 'Arc length ÷ circumference = central angle ÷ 360°.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The angle is exactly 80°.',
+    B: 'Wrong. Same reason.',
+    C: 'Correct. (4π / 18π) × 360 = 80.',
+    D: 'Wrong. Radius and arc length fix the central angle.'
+  },
+  likelyMistakeTags: ['Formula recall'], targetTimeSec: 70
+},
+{
+  id: 'Q-GEO-0029', section: 'quant', domain: 'geometry', subtopic: 'triangles', format: 'mc-multi', difficulty: 4, trap: false, trapType: null,
+  stem: 'Two sides of a triangle have lengths 5 and 9. Which of the following could be the area of the triangle? Indicate all such values.',
+  choices: ['4', '12', '20', '22.5', '25', '45'], answer: ['A', 'B', 'C', 'D'],
+  explanation: {
+    steps: ['Area = ½ · 5 · 9 · sin(angle between them) = 22.5 · sin θ.', 'sin θ can be any value in (0, 1], reaching 1 when the angle is 90°.', 'So the area can be any value greater than 0 and at most 22.5: 4, 12, 20, 22.5.'],
+    fastMethod: 'No trig needed: with 5 as the base, the height to it is at most 9 (when the sides are perpendicular), so area ≤ ½ · 5 · 9 = 22.5, and squeezing the angle makes the area as small as you like.',
+    takeaway: 'Two fixed sides give maximum area when they are perpendicular.'
+  },
+  choiceExplanations: {
+    A: 'Correct. A narrow angle gives a small area.',
+    B: 'Correct. Between 0 and 22.5.',
+    C: 'Correct. Between 0 and 22.5.',
+    D: 'Correct. The right-angle case: ½ · 5 · 9.',
+    E: 'Wrong. Exceeds the maximum 22.5.',
+    F: 'Wrong. 45 forgets the ½.'
+  },
+  likelyMistakeTags: ['Concept gap'], targetTimeSec: 100
 }
 );

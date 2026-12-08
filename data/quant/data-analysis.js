@@ -317,5 +317,133 @@ GRE.questions.push(
   },
   choiceExplanations: { correct: '15/28 (30/56 also accepted).', commonWrong: '15/56 counts only one order. 15/64 treats the draws as with replacement and one order.' },
   likelyMistakeTags: ['Concept gap', 'Arithmetic slip'], targetTimeSec: 100
+},
+{
+  id: 'Q-DAT-0026', section: 'quant', domain: 'data', subtopic: 'statistics', format: 'qc', difficulty: 4, trap: true, trapType: 'large-number',
+  stem: 'A list consists of the integers 3, 7, 7, 10 and x.', quantityA: 'The median of the list', quantityB: 'The mean of the list', answer: 'D',
+  explanation: {
+    steps: ['Median: wherever x goes, the middle (3rd) value is 7. So A = 7 always.', 'Mean = (27 + x)/5. It equals 7 only when x = 8.', 'x = 0 → mean 5.4 (A bigger); x = 8 → equal; x = 100 → mean 25.4 (B bigger) → D.'],
+    fastMethod: 'Plug a small x and a large x: x = 1 gives mean 5.6 < 7; x = 100 gives 25.4 > 7.',
+    takeaway: 'The median resists extreme values; the mean does not. A free variable that can be huge usually means D.'
+  },
+  plugTable: { headers: ['x', 'A: median', 'B: mean', 'Bigger'], rows: [['1', '7', '5.6', 'A'], ['0', '7', '5.4', 'A'], ['−1', '7', '5.2', 'A'], ['½ / −½', 'not allowed (x is an integer)', '', '–'], ['8', '7', '7', 'equal'], ['10', '7', '7.4', 'B'], ['100', '7', '25.4', 'B']], breaks: 'Small values of x (1, 0, −1) all say A; the large value x = 10 (and x = 100) breaks the pattern and gives B.' },
+  choiceExplanations: {
+    A: 'Wrong. True only for x < 8.',
+    B: 'Wrong. True only for x > 8.',
+    C: 'Wrong. Only when x = 8.',
+    D: 'Correct. The median is fixed at 7, but the mean moves with x.'
+  },
+  likelyMistakeTags: ['Fraction/zero case skipped', 'Concept gap'], targetTimeSec: 80
+},
+{
+  id: 'Q-DAT-0027', section: 'quant', domain: 'data', subtopic: 'counting', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'How many four-digit positive integers are odd and have four different digits?',
+  choices: ['2,016', '2,240', '2,520', '2,800', '4,536'], answer: 'B',
+  explanation: {
+    steps: ['Fill the most restricted places first. Units digit (odd): 5 choices.', 'Thousands digit: not 0 and not the units digit → 8 choices.', 'Hundreds: any of the 8 digits not yet used; tens: 7.', '5 × 8 × 8 × 7 = 2,240.'],
+    fastMethod: 'Check by complement: odd four-digit numbers with all different digits = all arrangements with odd last digit (5 · 9 · 8 · 7 = 2,520) minus those starting with 0 (5 · 8 · 7 = 280) = 2,240.',
+    takeaway: 'In counting problems, place the most restricted digit first.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Comes from 4 · 8 · 9 · 7, mis-counting the odd digits.',
+    B: 'Correct. 5 · 8 · 8 · 7.',
+    C: 'Wrong. Allows a leading 0.',
+    D: 'Wrong. Uses 5 · 8 · 10 · 7, letting a digit repeat.',
+    E: 'Wrong. 9 · 9 · 8 · 7 counts all four-digit numbers with different digits, odd or even.'
+  },
+  likelyMistakeTags: ['Misread constraint', 'Concept gap'], targetTimeSec: 110
+},
+{
+  id: 'Q-DAT-0028', section: 'quant', domain: 'data', subtopic: 'probability', format: 'numeric-fraction', difficulty: 4, trap: false, trapType: null,
+  stem: 'Five cards are numbered 1, 2, 3, 4 and 5. Two cards are drawn at random without replacement. What is the probability that the sum of the two numbers is even?', answer: { num: 2, den: 5 },
+  explanation: {
+    steps: ['Total pairs: C(5, 2) = 10.', 'Even sum needs two odds or two evens. Odds {1, 3, 5}: C(3, 2) = 3 pairs. Evens {2, 4}: 1 pair.', 'P = 4/10 = 2/5.'],
+    fastMethod: 'Sequential: whatever the first card is, the second must match its parity. P(first odd) · P(second odd) + P(first even) · P(second even) = (3/5)(2/4) + (2/5)(1/4) = 6/20 + 2/20 = 2/5.',
+    takeaway: 'Even sum ⇔ same parity; count same-parity pairs.'
+  },
+  choiceExplanations: { correct: '2/5 (equivalents such as 4/10 are accepted).', commonWrong: '1/2 assumes even and odd sums are equally likely. 3/10 counts only the odd pairs. 13/25 treats the draws as with replacement.' },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 90
+},
+{
+  id: 'Q-DAT-0029', section: 'quant', domain: 'data', subtopic: 'probability', format: 'mc-single', difficulty: 5, trap: false, trapType: null,
+  stem: 'A bag contains 4 red marbles and 6 blue marbles. Two marbles are drawn at random without replacement. Given that at least one of the two marbles is red, what is the probability that both are red?',
+  choices: ['\\frac{1}{5}', '\\frac{2}{15}', '\\frac{4}{15}', '\\frac{1}{3}', '\\frac{2}{5}'], answer: 'A',
+  explanation: {
+    steps: ['Total pairs: C(10, 2) = 45.', 'Both red: C(4, 2) = 6. No red: C(6, 2) = 15, so at least one red: 45 − 15 = 30.', 'P(both red | at least one red) = 6/30 = 1/5.'],
+    fastMethod: 'Count the restricted world directly: pairs with at least one red = (one red, one blue) 4 · 6 = 24 plus both red 6 = 30. Of these, 6 are both red → 1/5.',
+    takeaway: 'Conditional probability: shrink the sample space to the condition, then count.'
+  },
+  choiceExplanations: {
+    A: 'Correct. 6 of the 30 qualifying pairs.',
+    B: 'Wrong. 6/45 is P(both red) without the condition.',
+    C: 'Wrong. 12/45 mixes ordered and unordered counts.',
+    D: 'Wrong. 1/3 is P(second red | first red), a different condition.',
+    E: 'Wrong. 2/5 is just the chance that one marble is red.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 120
+},
+{
+  id: 'Q-DAT-0030', section: 'quant', domain: 'data', subtopic: 'sets-venn', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'Of 100 students, 50 take French, 40 take Spanish and 30 take German. 15 take both French and Spanish, 10 take both French and German, 8 take both Spanish and German, and 5 take all three. How many of the students take none of the three languages?', answer: 8,
+  explanation: {
+    steps: ['Inclusion–exclusion: |F ∪ S ∪ G| = 50 + 40 + 30 − 15 − 10 − 8 + 5 = 92.', 'None = 100 − 92 = 8.'],
+    fastMethod: 'Second method, fill the Venn from the centre: all three 5; F∩S only 10, F∩G only 5, S∩G only 3; F only 50 − 10 − 5 − 5 = 30, S only 40 − 10 − 3 − 5 = 22, G only 30 − 5 − 3 − 5 = 17. Sum: 5 + 10 + 5 + 3 + 30 + 22 + 17 = 92 → none 8.',
+    takeaway: 'Three sets: add singles, subtract pairs, add back the triple.'
+  },
+  choiceExplanations: { correct: '8.', commonWrong: '13 forgets to add back the triple. 18 subtracts the triple instead of adding it. 0 just checks that 50 + 40 + 30 > 100.' },
+  likelyMistakeTags: ['Formula recall', 'Arithmetic slip'], targetTimeSec: 110
+},
+{
+  id: 'Q-DAT-0031', section: 'quant', domain: 'data', subtopic: 'quartiles-boxplots', format: 'mc-multi', difficulty: 3, trap: false, trapType: null,
+  stem: 'A data set consists of the 11 values 2, 4, 4, 5, 7, 8, 9, 11, 12, 15, 18. Using the method in which the median is excluded from both halves, which of the following statements are true? Indicate all such statements.',
+  choices: ['The median is 8.', 'The interquartile range is 8.', 'The range is 15.', 'The mean is greater than the median.', 'The third quartile is 15.', 'Under the 1.5 × IQR rule, 18 is an outlier.'], answer: ['A', 'B', 'D'],
+  explanation: {
+    steps: ['Median = 6th value = 8.', 'Lower half 2, 4, 4, 5, 7 → Q1 = 4. Upper half 9, 11, 12, 15, 18 → Q3 = 12. IQR = 8.', 'Range = 18 − 2 = 16.', 'Sum = 95, mean = 95/11 ≈ 8.64 > 8.', 'Outlier fence: Q3 + 1.5 × 8 = 24; 18 < 24, so not an outlier.'],
+    fastMethod: 'For the mean vs median, use deviations from 8: −6, −4, −4, −3, −1, 0, +1, +3, +4, +7, +10 sum to +7 > 0, so the mean is above 8.',
+    takeaway: 'Quartiles are medians of the halves; the outlier fence is 1.5 IQR beyond Q1 and Q3.'
+  },
+  choiceExplanations: {
+    A: 'Correct. The 6th of 11 values.',
+    B: 'Correct. 12 − 4.',
+    C: 'Wrong. The range is 16.',
+    D: 'Correct. About 8.64 vs 8.',
+    E: 'Wrong. Q3 = 12, the median of the upper half.',
+    F: 'Wrong. The upper fence is 24.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Arithmetic slip'], targetTimeSec: 120
+},
+{
+  id: 'Q-DAT-0032', section: 'quant', domain: 'data', subtopic: 'weighted-averages', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'Class A has 20 students with an average test score of 72. Class B has an average score of 84. If the average score of the two classes combined is 79, how many students are in class B?',
+  choices: ['20', '24', '28', '30', '32'], answer: 'C',
+  explanation: {
+    steps: ['20 · 72 + 84n = 79(20 + n).', '1440 + 84n = 1580 + 79n → 5n = 140 → n = 28.'],
+    fastMethod: 'Balance method: A is 7 below the combined mean, B is 5 above. Sizes are in the inverse ratio 5 : 7, so B = 20 × 7/5 = 28.',
+    takeaway: 'Weighted average: distances to the mean are inversely proportional to group sizes.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Equal groups would average 78, not 79.',
+    B: 'Wrong. Gives an average of about 78.5.',
+    C: 'Correct. (1440 + 2352)/48 = 79.',
+    D: 'Wrong. Gives 79.2.',
+    E: 'Wrong. Gives about 79.4.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Arithmetic slip'], targetTimeSec: 90
+},
+{
+  id: 'Q-DAT-0033', section: 'quant', domain: 'data', subtopic: 'counting', format: 'qc', difficulty: 3, trap: false, trapType: null,
+  stem: 'A committee of 3 is chosen from 8 people, and separately 3 of the same 8 people are lined up for a photo.', quantityA: 'The number of possible committees', quantityB: '\\frac{1}{6} of the number of possible photo line-ups', answer: 'C',
+  explanation: {
+    steps: ['Committees: C(8, 3) = 56.', 'Line-ups: P(8, 3) = 8 · 7 · 6 = 336; one sixth is 56.', 'A = B → C.'],
+    fastMethod: 'No arithmetic needed: each committee of 3 can be ordered in 3! = 6 ways, so line-ups = 6 × committees.',
+    takeaway: 'Permutations = combinations × (ways to order the chosen items).'
+  },
+  choiceExplanations: {
+    A: 'Wrong. They are equal.',
+    B: 'Wrong. They are equal.',
+    C: 'Correct. P(8, 3) = 3! × C(8, 3).',
+    D: 'Wrong. Both quantities are fixed numbers.'
+  },
+  likelyMistakeTags: ['Concept gap'], targetTimeSec: 60
 }
 );
