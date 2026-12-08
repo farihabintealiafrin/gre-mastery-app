@@ -15,6 +15,7 @@ sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 const errors = [];
 const warn = [];
+const planInfo = {};
 for (const f of dataFiles) {
   const full = path.join(root, f);
   if (!fs.existsSync(full)) { errors.push(`index.html references missing file ${f}`); continue; }
@@ -69,12 +70,24 @@ words.forEach(w => { S.validateWord(w).forEach(e => errors.push(`word "${w.word}
 });
 // ---- AWA
 (G.awaPrompts || []).forEach(p => { ['id', 'prompt', 'instructions', 'outline', 'nuance', 'counter', 'scoring'].forEach(k => { if (!p[k]) errors.push(`AWA ${p.id}: missing ${k}`); }); });
-// ---- plan
-if (G.plan) {
-  const days = G.plan.weeks ? G.plan.weeks.reduce((n, w) => n + w.days.length, 0) : 0;
-  if (days < 56) warn.push(`plan has ${days} days (expected 56+)`);
-  G.plan.weeks && G.plan.weeks.forEach(w => w.days.forEach(d => { if (!d.tasks || !d.tasks.length) errors.push(`plan ${d.id}: no tasks`); (d.tasks || []).forEach(t => { if (!t.id || !t.text) errors.push(`plan ${d.id}: task missing id/text`); }); }));
-}
+// ---- plan: every length the app offers must build cleanly
+if (G.buildPlan) {
+  (G.planLengths || []).forEach(o => {
+    const P = G.buildPlan(o.weeks), days = [].concat(...P.weeks.map(w => w.days));
+    if (P.weeks.length !== o.weeks) errors.push(`plan ${o.weeks}w: built ${P.weeks.length} weeks`);
+    if (days.length !== o.weeks * 7) errors.push(`plan ${o.weeks}w: ${days.length} days (expected ${o.weeks * 7})`);
+    days.forEach((d, i) => {
+      if (d.day !== i + 1) errors.push(`plan ${o.weeks}w: day numbering gap at ${d.id}`);
+      if (!d.tasks || !d.tasks.length) errors.push(`plan ${o.weeks}w ${d.id}: no tasks`);
+      (d.tasks || []).forEach(t => { if (!t.id || !t.text) errors.push(`plan ${o.weeks}w ${d.id}: task missing id/text`); });
+      if ((i + 1) % 7 === 0 && i + 1 < days.length && d.type !== 'deload') errors.push(`plan ${o.weeks}w: day ${i + 1} should be a de-load day`);
+    });
+    const tail = days.slice(-3).map(d => d.type).join(',');
+    if (tail !== 'winddown,winddown,deload') errors.push(`plan ${o.weeks}w: last three days must be wind-down, wind-down, rest (got ${tail})`);
+    if (days.slice(-3).some(d => d.tasks.some(t => /simulation|mock/i.test(t.text) && t.kind === 'test'))) errors.push(`plan ${o.weeks}w: full mock in the final three days`);
+    planInfo[o.weeks + 'w'] = `${days.length} days, ${days.reduce((n, d) => n + d.tasks.length, 0)} tasks`;
+  });
+} else errors.push('data/plan.js: GRE.buildPlan missing');
 
 // ---- summary
 const bank = G.questions || [];
@@ -92,7 +105,7 @@ const counts = {
   argumentPassages: Object.values(passages).filter(p => p.type === 'argument' && bank.some(q => q.passageId === p.id)).length,
   difficulty: { '1-2': `${diff['1-2'] || 0} (${pct(diff['1-2'] || 0)})`, '3': `${diff['3'] || 0} (${pct(diff['3'] || 0)})`, '4-5': `${diff['4-5'] || 0} (${pct(diff['4-5'] || 0)})` },
   diagnostic: by(diag, q => q.domain), lessons: lessons.length, words: words.length, roots: (G.roots || []).length,
-  sentenceFit: (G.sentenceFit || []).length, confusables: (G.confusables || []).length, awaPrompts: (G.awaPrompts || []).length
+  plans: planInfo, sentenceFit: (G.sentenceFit || []).length, confusables: (G.confusables || []).length, awaPrompts: (G.awaPrompts || []).length
 };
 console.log(JSON.stringify(counts, null, 2));
 warn.forEach(w => console.log('WARN  ' + w));

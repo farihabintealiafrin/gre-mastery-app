@@ -64,11 +64,41 @@ window.GRE = window.GRE || {};
   };
 
   /* ---------- Theme ---------- */
+  // Colour themes live in css/styles.css as [data-theme="id"]; tone picks the light or dark base.
+  G.themes = [
+    { id: 'auto', label: 'Follow system', tone: null, dots: ['#f6f7f9', '#2f5d8a', '#12161c'] },
+    { id: 'light', label: 'Light', tone: 'light', dots: ['#f6f7f9', '#2f5d8a', '#6b4fa0'] },
+    { id: 'dark', label: 'Dark', tone: 'dark', dots: ['#12161c', '#7fb0e0', '#b59ae0'] },
+    { id: 'sepia', label: 'Sepia', tone: 'light', dots: ['#f4ecdf', '#8a4b1f', '#2f6d7a'] },
+    { id: 'ocean', label: 'Ocean', tone: 'light', dots: ['#eef6f7', '#0f6e7a', '#2b5fa8'] },
+    { id: 'forest', label: 'Forest', tone: 'light', dots: ['#f1f5ee', '#2f6b34', '#7a5a1e'] },
+    { id: 'lavender', label: 'Lavender', tone: 'light', dots: ['#f5f3fa', '#5b3fa0', '#a0407a'] },
+    { id: 'midnight', label: 'Midnight', tone: 'dark', dots: ['#0b1020', '#8ab4ff', '#c4a6ff'] },
+    { id: 'plum', label: 'Plum', tone: 'dark', dots: ['#1a1220', '#e0a3ff', '#ffb38a'] },
+    { id: 'contrast', label: 'High contrast', tone: 'dark', dots: ['#000000', '#ffd400', '#66e0ff'] }
+  ];
+  function themeById(id) { return G.themes.find(function (t) { return t.id === id; }) || G.themes[0]; }
   function applyTheme() {
-    var t = S.data.settings.theme;
-    if (t === 'auto') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
+    var t = themeById(S.data.settings.theme), id = t.id, tone = t.tone;
+    if (id === 'auto') { tone = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; id = tone; }
+    document.documentElement.setAttribute('data-theme', id);
+    document.documentElement.setAttribute('data-tone', tone);
   }
+  G.applyTheme = applyTheme;
+  G.themePicker = function (current) {
+    return '<div class="theme-swatches" role="group" aria-label="Colour theme">' + G.themes.map(function (t) {
+      return '<button type="button" class="theme-swatch" data-theme-pick="' + t.id + '" aria-pressed="' + (t.id === current) + '"><span class="dots" aria-hidden="true">' + t.dots.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span>' + U.esc(t.label) + '</button>';
+    }).join('') + '</div>';
+  };
+  G.bindThemePicker = function (root, onPick) {
+    U.$$('[data-theme-pick]', root).forEach(function (b) {
+      b.onclick = function () {
+        S.data.settings.theme = b.getAttribute('data-theme-pick'); S.save(); applyTheme();
+        U.$$('[data-theme-pick]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        if (onPick) onPick();
+      };
+    });
+  };
 
   /* ---------- Top bar ---------- */
   function renderTopStats() {
@@ -156,17 +186,25 @@ window.GRE = window.GRE || {};
       '</div>' +
       '<section class="card"><h2>Study log entry</h2><p>Generates a Markdown row for the last 7 days (hours, accuracy, average time, mock scores, top 3 mistake tags, weak topics). Paste it into <code>STUDY_LOG.md</code>.</p>' +
       '<button class="btn" id="btnLog">Generate study log entry</button><div id="logOut"></div></section>' +
-      '<section class="card"><h2>Settings</h2><div class="grid grid-3">' +
-      '<div class="field"><label for="setTheme">Theme</label><select id="setTheme"><option value="auto">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></div>' +
+      '<section class="card"><h2>Settings</h2>' +
+      '<h3>Theme</h3>' + G.themePicker(d.settings.theme) +
+      '<h3>Your goals and plan</h3><div class="grid grid-3">' +
+      '<div class="field"><label for="setName">Display name (optional, stays in this browser)</label><input type="text" id="setName" maxlength="40" value="' + U.esc(d.settings.displayName) + '"></div>' +
+      '<div class="field"><label for="setTQ">Target Quant (130–170)</label><input type="number" min="130" max="170" id="setTQ" value="' + U.esc(d.settings.targetQuant) + '"></div>' +
+      '<div class="field"><label for="setTV">Target Verbal (130–170)</label><input type="number" min="130" max="170" id="setTV" value="' + U.esc(d.settings.targetVerbal) + '"></div>' +
+      '<div class="field"><label for="setTA">Target AWA (0–6)</label><input type="number" min="0" max="6" step="0.5" id="setTA" value="' + U.esc(d.settings.targetAwa) + '"></div>' +
+      '<div class="field"><label for="setWeeks">Plan length</label><select id="setWeeks">' + (G.planLengths || []).map(function (o) { return '<option value="' + o.weeks + '"' + (o.weeks === d.settings.planWeeks ? ' selected' : '') + '>' + U.esc(o.label) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label for="setStart">Plan start date</label><input type="date" id="setStart" value="' + U.esc(d.settings.planStart) + '"></div>' +
       '<div class="field"><label for="setTest">Test date (optional)</label><input type="date" id="setTest" value="' + U.esc(d.settings.testDate) + '"></div>' +
+      '<div class="field"><label for="setGoal">Daily study goal (minutes)</label><input type="number" min="15" max="480" id="setGoal" value="' + d.settings.dailyGoalMin + '"></div>' +
+      '</div><h3>Practice</h3><div class="grid grid-3">' +
       '<div class="field"><label for="setNew">New vocab words per day</label><input type="number" min="0" max="100" id="setNew" value="' + d.settings.newPerDay + '"></div>' +
       '<div class="field"><label for="setTwo">"2-minute rule" prompt after (seconds)</label><input type="number" min="45" max="600" id="setTwo" value="' + d.settings.twoMinSec + '"></div>' +
       '<div class="field"><label class="row"><input type="checkbox" id="setTwoOn" ' + (d.settings.twoMinOn ? 'checked' : '') + '> Show the 2-minute prompt</label>' +
       '<label class="row"><input type="checkbox" id="setNudge" ' + (d.settings.calcNudge ? 'checked' : '') + '> Calculator "manual-first" nudge</label></div>' +
-      '</div><button class="btn primary" id="btnSaveSet">Save settings</button></section>' +
+      '</div><div class="row"><button class="btn primary" id="btnSaveSet">Save settings</button><a class="btn" href="#/welcome">Run first-time setup again</a></div></section>' +
       '<section class="card"><h2>Danger zone</h2><p>Clear all progress in this browser. Export first!</p><button class="btn danger" id="btnReset">Clear all progress</button></section>';
-    U.$('#setTheme', main).value = d.settings.theme;
+    G.bindThemePicker(main);
     U.$('#btnExport', main).onclick = function () { S.exportJSON(); U.toast('Backup downloaded.', 'good'); G.rerender(); };
     U.$('#btnImport', main).onclick = function () {
       var f = U.$('#importFile', main).files[0]; var msg = U.$('#importMsg', main);
@@ -192,7 +230,11 @@ window.GRE = window.GRE || {};
     };
     U.$('#btnSaveSet', main).onclick = function () {
       var s = d.settings;
-      s.theme = U.$('#setTheme', main).value; s.planStart = U.$('#setStart', main).value || s.planStart; s.testDate = U.$('#setTest', main).value;
+      s.planStart = U.$('#setStart', main).value || s.planStart; s.testDate = U.$('#setTest', main).value;
+      s.displayName = U.$('#setName', main).value.trim().slice(0, 40);
+      s.targetQuant = clampScore(U.$('#setTQ', main).value, 130, 170); s.targetVerbal = clampScore(U.$('#setTV', main).value, 130, 170); s.targetAwa = clampScore(U.$('#setTA', main).value, 0, 6);
+      s.planWeeks = parseInt(U.$('#setWeeks', main).value, 10) || 8;
+      s.dailyGoalMin = Math.max(15, Math.min(480, parseInt(U.$('#setGoal', main).value, 10) || 105));
       s.newPerDay = Math.max(0, Math.min(100, parseInt(U.$('#setNew', main).value, 10) || 0));
       s.twoMinSec = Math.max(45, Math.min(600, parseInt(U.$('#setTwo', main).value, 10) || 120));
       s.twoMinOn = U.$('#setTwoOn', main).checked; s.calcNudge = U.$('#setNudge', main).checked;
@@ -202,6 +244,57 @@ window.GRE = window.GRE || {};
       U.confirm('Clear all progress?', 'This deletes every answer, error-log entry, SRS card, essay and mock score in this browser. It cannot be undone unless you have a backup.', function () { S.reset(); applyTheme(); G.rerender(); U.toast('All progress cleared.'); }, 'Clear everything');
     };
   };
+  function clampScore(v, lo, hi) { var n = parseFloat(v); if (isNaN(n)) return ''; return String(Math.max(lo, Math.min(hi, n))); }
+  G.clampScore = clampScore;
+  G.targetsText = function () {
+    var s = S.data.settings, parts = [];
+    if (s.targetQuant) parts.push('Quant ' + s.targetQuant);
+    if (s.targetVerbal) parts.push('Verbal ' + s.targetVerbal);
+    if (s.targetAwa) parts.push('AWA ' + s.targetAwa);
+    var tot = s.targetQuant && s.targetVerbal ? (+s.targetQuant + +s.targetVerbal) : null;
+    return parts.length ? (tot ? tot + ' (' + parts.join(' · ') + ')' : parts.join(' · ')) : '';
+  };
+
+  /* ---------- First-run setup ---------- */
+  G.Views.welcome = function (main) {
+    var s = S.data.settings, tomorrow = U.addDays(U.today(), 1);
+    main.innerHTML = '<div class="page-head"><div><h1>Welcome to GRE Mastery</h1><p>Two minutes of setup. Everything stays in this browser; change any of it later in Progress → Settings.</p></div></div>' +
+      '<form id="wf" class="card"><h2>1. How long do you have?</h2><div class="choice-cards">' + (G.planLengths || []).map(function (o) {
+        return '<label class="choice-card"><input type="radio" name="wlen" value="' + o.weeks + '"' + (o.weeks === (s.planWeeks || 8) ? ' checked' : '') + '><b>' + U.esc(o.label) + '</b><br><span class="small muted">' + U.esc(o.blurb) + ' About ' + o.minutes + ' min/day.</span></label>';
+      }).join('') + '</div>' +
+      '<h2>2. Dates</h2><div class="grid grid-3"><div class="field"><label for="wStart">Start studying on</label><input type="date" id="wStart" value="' + U.esc(s.planStart || tomorrow) + '" required></div>' +
+      '<div class="field"><label for="wTest">Test date (optional)</label><input type="date" id="wTest" value="' + U.esc(s.testDate) + '"></div><div id="wHint" class="small muted" aria-live="polite"></div></div>' +
+      '<h2>3. Targets (optional)</h2><p class="small muted">Used on the dashboard to show the gap between your latest mock and your goal. Check the score ranges your programmes ask for.</p><div class="grid grid-4">' +
+      '<div class="field"><label for="wTQ">Quant (130–170)</label><input type="number" min="130" max="170" id="wTQ" value="' + U.esc(s.targetQuant) + '"></div>' +
+      '<div class="field"><label for="wTV">Verbal (130–170)</label><input type="number" min="130" max="170" id="wTV" value="' + U.esc(s.targetVerbal) + '"></div>' +
+      '<div class="field"><label for="wTA">AWA (0–6)</label><input type="number" min="0" max="6" step="0.5" id="wTA" value="' + U.esc(s.targetAwa) + '"></div>' +
+      '<div class="field"><label for="wName">Name for greetings (optional)</label><input type="text" id="wName" maxlength="40" value="' + U.esc(s.displayName) + '"></div></div>' +
+      '<h2>4. Pick a look</h2>' + G.themePicker(s.theme) +
+      '<p style="margin-top:16px"><button class="btn primary" type="submit">Build my plan →</button></p></form>';
+    var f = U.$('#wf', main);
+    G.bindThemePicker(main);
+    function hint() {
+      var st = U.$('#wStart', main).value, td = U.$('#wTest', main).value, el = U.$('#wHint', main);
+      if (!td || !st) { el.textContent = ''; return; }
+      var days = U.daysBetween(st, td), sug = G.Plan.suggestWeeks(st, td);
+      if (days < 1) { el.textContent = 'The test date is before the start date.'; return; }
+      var o = (G.planLengths || []).find(function (x) { return x.weeks === sug; });
+      el.innerHTML = days + ' days until the test. ' + (o ? 'Suggested: <b>' + U.esc(o.label) + '</b>' + (sug * 7 > days ? ' (still longer than your runway: start now and skip ahead where you are strong).' : '.') : '');
+      if (sug) { var r = U.$('input[name=wlen][value="' + sug + '"]', main); if (r) r.checked = true; }
+    }
+    U.$('#wStart', main).onchange = hint; U.$('#wTest', main).onchange = hint; hint();
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      s.planWeeks = parseInt((U.$('input[name=wlen]:checked', main) || {}).value, 10) || 8;
+      s.planStart = U.$('#wStart', main).value || tomorrow; s.testDate = U.$('#wTest', main).value;
+      s.targetQuant = clampScore(U.$('#wTQ', main).value, 130, 170); s.targetVerbal = clampScore(U.$('#wTV', main).value, 130, 170); s.targetAwa = clampScore(U.$('#wTA', main).value, 0, 6);
+      s.displayName = U.$('#wName', main).value.trim().slice(0, 40);
+      s.onboarded = true; S.save(true);
+      U.toast('Plan ready: ' + G.Plan.lengthLabel() + ' starting ' + U.parseDate(s.planStart).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.', 'good');
+      G.navigate('#/plan');
+    };
+  };
+
   function stat(label, value, sub) {
     return '<div class="stat"><div class="label">' + U.esc(label) + '</div><div class="value">' + U.esc(value) + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>';
   }
@@ -221,8 +314,13 @@ window.GRE = window.GRE || {};
     if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyTheme); }
     buildRegistry();
     document.getElementById('themeToggle').addEventListener('click', function () {
+      // cycle through the colour themes (skipping "Follow system")
+      var list = G.themes.filter(function (t) { return t.id !== 'auto'; });
       var cur = document.documentElement.getAttribute('data-theme');
-      S.data.settings.theme = cur === 'dark' ? 'light' : 'dark'; S.save(); applyTheme();
+      var i = list.findIndex(function (t) { return t.id === cur; });
+      var next = list[(i + 1) % list.length];
+      S.data.settings.theme = next.id; S.save(); applyTheme(); U.toast('Theme: ' + next.label + ' (all themes: Progress → Settings)');
+      U.$$('[data-theme-pick]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-theme-pick') === next.id)); });
     });
     document.getElementById('navToggle').addEventListener('click', function () {
       var nav = document.getElementById('sidenav'); var open = !nav.classList.contains('open');
@@ -231,6 +329,7 @@ window.GRE = window.GRE || {};
     S.on('change', renderTopStats); S.on('attempt', renderTopStats);
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', '#/dashboard');
+    if (!S.data.settings.onboarded && !/^#\/(welcome|help|resources)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
     lastHash = location.hash;
     route();
   }

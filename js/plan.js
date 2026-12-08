@@ -1,4 +1,4 @@
-/* plan.js — 8-week plan page (calendar with tick boxes linking into modules), today's tasks
+/* plan.js — study-plan page (1-, 2-, 3- or 4-month plan built by GRE.buildPlan) (calendar with tick boxes linking into modules), today's tasks
    for the dashboard, the baseline diagnostic runner and the weekly checkpoint
    (this week vs last: accuracy, pacing, top mistake tags, suggested adjustment). */
 window.GRE = window.GRE || {};
@@ -7,12 +7,22 @@ window.GRE = window.GRE || {};
   var U = G.U, S = G.State;
   var Plan = G.Plan = {};
 
-  function plan() { return G.plan || { weeks: [] }; }
+  var cache = { n: null, plan: null };
+  function plan() {
+    var n = (S.data && S.data.settings.planWeeks) || 8;
+    if (!G.buildPlan) return G.plan || { weeks: [] };
+    if (cache.n !== n) { cache.n = n; cache.plan = G.buildPlan(n); }
+    return cache.plan;
+  }
+  Plan.plan = plan;
+  Plan.totalDays = function () { return plan().weeks.reduce(function (s, w) { return s + w.days.length; }, 0); };
+  Plan.weeksCount = function () { return plan().weeks.length; };
   function allDays() { var out = []; plan().weeks.forEach(function (w) { w.days.forEach(function (d) { out.push(Object.assign({ week: w.n }, d)); }); }); return out; }
-  Plan.start = function () { return (S.data && S.data.settings.planStart) || plan().defaultStart || U.today(); };
+  Plan.start = function () { return (S.data && S.data.settings.planStart) || U.today(); };
+  Plan.endDate = function () { return Plan.dateFor(Plan.totalDays()); };
   Plan.dateFor = function (dayNum) { return U.addDays(Plan.start(), dayNum - 1); };
   Plan.dayNum = function (dateKey) { return U.daysBetween(Plan.start(), dateKey || U.today()) + 1; };
-  Plan.currentWeek = function () { var n = Plan.dayNum(); if (n < 1) return 0; return Math.min(8, Math.ceil(n / 7)); };
+  Plan.currentWeek = function () { var n = Plan.dayNum(); if (n < 1) return 0; return Math.min(Plan.weeksCount(), Math.ceil(n / 7)); };
   Plan.today = function () { var n = Plan.dayNum(); return allDays().find(function (d) { return d.day === n; }) || null; };
   function fmtKey(key, opts) { return U.parseDate(key).toLocaleDateString(undefined, opts || { weekday: 'short', month: 'short', day: 'numeric' }); }
   function isDone(t) { return !!S.data.plan.done[t.id]; }
@@ -51,8 +61,8 @@ window.GRE = window.GRE || {};
       var first = allDays()[0];
       return { html: '<p>Your plan starts <b>' + fmtKey(Plan.start(), { weekday: 'long', month: 'long', day: 'numeric' }) + '</b> (in ' + (1 - n) + ' day' + (1 - n === 1 ? '' : 's') + '). Day 1 preview:</p>' + (first ? '<p class="small"><b>' + U.esc(first.title) + '</b></p>' + taskList(first, true) : '') + '<p class="small"><a href="#/plan">Change the start date or open the calendar →</a></p>', bind: bindTasks };
     }
-    if (!d) return { html: '<p>The 8-week plan is complete. Keep vocab reviews and the error-log retry queue going until test day.</p><p><a href="#/plan">Open the plan</a></p>', bind: function () {} };
-    return { html: '<p class="small muted">Week ' + d.week + ' · Day ' + d.day + ' of 56 · <span class="pill ' + (TYPE[d.type] || TYPE.study)[1] + '">' + (TYPE[d.type] || TYPE.study)[0] + '</span></p><p><b>' + U.esc(d.title) + '</b></p>' + (d.note ? '<p class="small muted">' + U.esc(d.note) + '</p>' : '') + '<div data-day="' + d.id + '">' + taskList(d, true) + '</div><p class="small"><a href="#/plan">Full plan →</a></p>', bind: bindTasks };
+    if (!d) return { html: '<p>The plan is complete. Keep vocab reviews and the error-log retry queue going until test day.</p><p><a href="#/plan">Open the plan</a></p>', bind: function () {} };
+    return { html: '<p class="small muted">Week ' + d.week + ' · Day ' + d.day + ' of ' + Plan.totalDays() + ' · <span class="pill ' + (TYPE[d.type] || TYPE.study)[1] + '">' + (TYPE[d.type] || TYPE.study)[0] + '</span></p><p><b>' + U.esc(d.title) + '</b></p>' + (d.note ? '<p class="small muted">' + U.esc(d.note) + '</p>' : '') + '<div data-day="' + d.id + '">' + taskList(d, true) + '</div><p class="small"><a href="#/plan">Full plan →</a></p>', bind: bindTasks };
   };
 
   /* ---------- Weekly checkpoint ---------- */
@@ -61,7 +71,7 @@ window.GRE = window.GRE || {};
   };
   function rangeFor(offset) { // offset 0 = this week, -1 = last week
     var cw = Plan.currentWeek();
-    if (cw >= 1 && Plan.dayNum() <= 56) { var k = cw + offset; if (k < 1) return null; var r = Plan.weekRange(k); r.label = 'Week ' + k; return r; }
+    if (cw >= 1 && Plan.dayNum() <= Plan.totalDays()) { var k = cw + offset; if (k < 1) return null; var r = Plan.weekRange(k); r.label = 'Week ' + k; return r; }
     var to = U.addDays(U.today(), offset * 7), from = U.addDays(to, -6); var rr = [from, to]; rr.label = offset === 0 ? 'Last 7 days' : 'Previous 7 days'; return rr;
   }
   Plan.weekStats = function (range) {
@@ -133,11 +143,15 @@ window.GRE = window.GRE || {};
   G.Views.plan = function (main, parts) {
     if (parts[0] === 'diagnostic') return diagnosticView(main);
     var P = plan(), cw = Plan.currentWeek(), n = Plan.dayNum();
-    var showWeek = parts[0] === 'checkpoint' ? null : (parseInt(parts[0], 10) || Math.max(1, Math.min(8, cw || 1)));
+    var showWeek = parts[0] === 'checkpoint' ? null : (parseInt(parts[0], 10) || Math.max(1, Math.min(P.weeks.length, cw || 1)));
+    if (showWeek && showWeek > P.weeks.length) showWeek = P.weeks.length;
     var days = allDays(), doneN = days.reduce(function (s, d) { return s + d.tasks.filter(isDone).length; }, 0), totalN = days.reduce(function (s, d) { return s + d.tasks.length; }, 0);
-    var h = '<div class="page-head"><div><h1>8-week plan</h1><p>' + U.esc(P.title || '') + ' · ' + doneN + '/' + totalN + ' tasks done · ' +
-      (n < 1 ? 'starts ' + fmtKey(Plan.start()) : n > 56 ? 'finished' : 'today is Day ' + n + ' (Week ' + cw + ')') + '</p></div>' +
-      '<div class="row"><label for="pstart" class="small">Start date</label><input type="date" id="pstart" value="' + Plan.start() + '"></div></div>' +
+    var total = Plan.totalDays();
+    var h = '<div class="page-head"><div><h1>' + U.esc(lengthLabel()) + ' study plan</h1><p>' + doneN + '/' + totalN + ' tasks done · ' + fmtKey(Plan.start()) + ' – ' + fmtKey(Plan.endDate()) + ' · ' +
+      (n < 1 ? 'starts in ' + (1 - n) + ' day' + (1 - n === 1 ? '' : 's') : n > total ? 'finished' : 'today is Day ' + n + ' (Week ' + cw + ')') + '</p></div>' +
+      '<div class="row"><label for="plen" class="small">Plan length</label><select id="plen">' + (G.planLengths || []).map(function (o) { return '<option value="' + o.weeks + '"' + (o.weeks === P.weeks.length ? ' selected' : '') + '>' + U.esc(o.label) + '</option>'; }).join('') + '</select>' +
+      '<label for="pstart" class="small">Start date</label><input type="date" id="pstart" value="' + Plan.start() + '"></div></div>' +
+      testDateNote() +
       '<div class="callout ets small"><b>' + U.esc(P.principle || '') + '</b> Tasks marked <span class="pill ets">ETS</span> use official material (PowerPrep Online, the Official Guide and official practice books).</div>' +
       '<div class="tabs" role="tablist">' + P.weeks.map(function (w) { return '<a role="tab" class="tab' + (w.n === showWeek ? ' active' : '') + '" aria-selected="' + (w.n === showWeek) + '" href="#/plan/' + w.n + '">W' + w.n + (w.n === cw ? ' •' : '') + '</a>'; }).join('') +
       '<a role="tab" class="tab' + (showWeek === null ? ' active' : '') + '" href="#/plan/checkpoint">Weekly checkpoint</a></div>';
@@ -157,7 +171,25 @@ window.GRE = window.GRE || {};
     main.innerHTML = h; bindTasks(main); bindStart(main);
     var t = U.$('.plan-day.today', main); if (t && showWeek === cw) setTimeout(function () { t.scrollIntoView({ block: 'center' }); }, 50);
   };
+  function lengthLabel() { var o = (G.planLengths || []).find(function (x) { return x.weeks === Plan.weeksCount(); }); return o ? o.label.replace(/ \(.*\)/, '') : Plan.weeksCount() + '-week'; }
+  Plan.lengthLabel = lengthLabel;
+  // Suggest the plan length that ends closest to (but not after) the test date.
+  Plan.suggestWeeks = function (start, testDate) {
+    if (!testDate || !start) return null;
+    var days = U.daysBetween(start, testDate); // the plan's last day should be the day before the test
+    var fit = (G.planLengths || []).filter(function (o) { return o.weeks * 7 <= days; });
+    return fit.length ? fit[fit.length - 1].weeks : (G.planLengths || [])[0] ? G.planLengths[0].weeks : null;
+  };
+  function testDateNote() {
+    var td = S.data.settings.testDate; if (!td) return '';
+    var end = Plan.endDate(), gap = U.daysBetween(end, td);
+    if (gap === 1) return '<div class="callout good small">Your plan ends the day before your test (' + fmtKey(td) + ').</div>';
+    if (gap < 1) return '<div class="callout warn small">This plan ends on ' + fmtKey(end) + ', after your test date (' + fmtKey(td) + '). Pick a shorter plan or an earlier start date.</div>';
+    return '<div class="callout small">Your plan ends ' + fmtKey(end) + ', ' + (gap - 1) + ' day' + (gap === 2 ? '' : 's') + ' before your test (' + fmtKey(td) + '). Keep vocab and error-log reviews going in the gap, or move the start date later.</div>';
+  }
   function bindStart(main) {
+    var sel = U.$('#plen', main);
+    if (sel) sel.onchange = function () { S.data.settings.planWeeks = parseInt(sel.value, 10) || 8; S.save(); U.toast('Plan length: ' + lengthLabel() + '. Ticked tasks are kept by day number.', 'good'); location.hash = '#/plan'; G.rerender(); };
     var inp = U.$('#pstart', main); if (!inp) return;
     inp.onchange = function () { if (!/^\d{4}-\d{2}-\d{2}$/.test(inp.value)) return; S.data.settings.planStart = inp.value; S.save(); U.toast('Plan start set to ' + fmtKey(inp.value) + '.', 'good'); G.rerender(); };
   }

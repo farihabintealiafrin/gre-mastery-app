@@ -15,7 +15,8 @@ window.GRE = window.GRE || {};
       app: 'gre-mastery', version: VERSION, createdAt: new Date().toISOString(),
       settings: {
         theme: 'auto', newPerDay: 30, twoMinOn: true, twoMinSec: 120, calcNudge: true,
-        planStart: '2026-12-07', testDate: '', dailyGoalMin: 105
+        planStart: '', planWeeks: 8, testDate: '', dailyGoalMin: 105,
+        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false
       },
       xp: 0,
       xpLog: [],          // [{date, amount, reason}] (last 300)
@@ -58,6 +59,9 @@ window.GRE = window.GRE || {};
   };
   S.migrate = function () {
     // Place future schema migrations here, keyed on S.data.version.
+    // Early builds shipped a fixed plan start (2026-12-07) that nobody chose: treat it as unset
+    // so the first-run setup asks for a real start date.
+    if (S.data.settings.planStart === '2026-12-07' && !S.data.settings.onboarded) S.data.settings.planStart = '';
     S.data.version = VERSION;
   };
   var saveTimer = null;
