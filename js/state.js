@@ -15,7 +15,8 @@ window.GRE = window.GRE || {};
       app: 'gre-mastery', version: VERSION, createdAt: new Date().toISOString(),
       settings: {
         theme: 'auto', newPerDay: 30, twoMinOn: true, twoMinSec: 120, calcNudge: true,
-        planStart: '2026-12-07', testDate: '', dailyGoalMin: 105
+        planStart: '', planWeeks: 8, testDate: '', dailyGoalMin: 105,
+        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false
       },
       xp: 0,
       xpLog: [],          // [{date, amount, reason}] (last 300)
@@ -33,7 +34,9 @@ window.GRE = window.GRE || {};
       streak: { count: 0, best: 0, last: null, freezes: [] }, // freezes: week keys where a freeze was used
       activity: {},       // date -> seconds studied (from timers)
       badges: {},         // badge id -> date earned
-      checkpoints: {},    // week index -> note
+      checkpoints: [],    // saved weekly checkpoints [{id, date, label, ...}]
+      saved: {},          // qid -> {date, note} (Tools → Saved questions)
+      mental: [],         // mental-math sprint results [{date, correct, total}]
       lastExport: null,
       diagnosticDone: null
     };
@@ -58,6 +61,10 @@ window.GRE = window.GRE || {};
   };
   S.migrate = function () {
     // Place future schema migrations here, keyed on S.data.version.
+    // Early builds shipped a fixed plan start (2026-12-07) that nobody chose: treat it as unset
+    // so the first-run setup asks for a real start date.
+    if (!Array.isArray(S.data.checkpoints)) S.data.checkpoints = Object.keys(S.data.checkpoints || {}).map(function (k) { return S.data.checkpoints[k]; }).filter(function (c) { return c && typeof c === 'object'; });
+    if (S.data.settings.planStart === '2026-12-07' && !S.data.settings.onboarded) S.data.settings.planStart = '';
     S.data.version = VERSION;
   };
   var saveTimer = null;
@@ -260,12 +267,14 @@ window.GRE = window.GRE || {};
       S.data = merge(defaults(), JSON.parse(JSON.stringify(obj)));
     } else {
       var d = S.data, o = merge(defaults(), JSON.parse(JSON.stringify(obj)));
-      ['attempts', 'errors', 'essays', 'mocks', 'sessions', 'vocabGames', 'xpLog'].forEach(function (k) { d[k] = unionById(d[k] || [], o[k] || []); });
+      if (!Array.isArray(o.checkpoints)) o.checkpoints = [];
+      ['attempts', 'errors', 'essays', 'mocks', 'sessions', 'vocabGames', 'xpLog', 'checkpoints'].forEach(function (k) { d[k] = unionById(d[k] || [], o[k] || []); });
+      var seenM = {}; d.mental = (d.mental || []).concat(o.mental || []).filter(function (m) { var k = m.date + '|' + m.correct; if (seenM[k]) return false; seenM[k] = 1; return true; });
       Object.keys(o.srs).forEach(function (w) {
         var mine = d.srs[w], theirs = o.srs[w];
         if (!mine || String(theirs.last || '') > String(mine.last || '')) d.srs[w] = theirs;
       });
-      ['lessonsRead', 'badges', 'checkpoints'].forEach(function (k) { Object.keys(o[k]).forEach(function (x) { if (!d[k][x]) d[k][x] = o[k][x]; }); });
+      ['lessonsRead', 'badges', 'saved'].forEach(function (k) { Object.keys(o[k]).forEach(function (x) { if (!d[k][x]) d[k][x] = o[k][x]; }); });
       Object.keys(o.plan.done).forEach(function (t) { if (!d.plan.done[t]) d.plan.done[t] = o.plan.done[t]; });
       Object.keys(o.activity).forEach(function (day) { d.activity[day] = Math.max(d.activity[day] || 0, o.activity[day]); });
       d.xp = Math.max(d.xp, o.xp);

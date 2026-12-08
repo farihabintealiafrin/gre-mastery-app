@@ -58,9 +58,8 @@ window.GRE = window.GRE || {};
     var paceVals = Object.keys(byFmt).map(function (f) { return { label: f.replace('numeric-fraction', 'frac').replace('rc-select-sentence', 'rc-sel'), value: Math.round(byFmt[f].avg), ref: Math.round(byFmt[f].avgTarget) }; });
     h += '<div class="grid grid-2"><section class="card"><h2>Accuracy by domain</h2>' + (domRows || '<p class="muted small">Answer some questions to see this.</p>') + '</section>' +
       '<section class="card"><h2>Pacing vs benchmark</h2>' + (paceVals.length ? U.barChart({ values: paceVals, unit: 's', label: 'Average seconds per question by format' }) + '<p class="small muted">Bars = your average seconds per question by format; dashed line = benchmark.</p>' + calcOveruse() : '<p class="muted small">Your time per question appears here after a few sets.</p>') + '</section></div>';
-    // mastery
-    h += '<section class="card"><div class="row between"><h2 style="margin:0">Topic mastery</h2><span class="small muted">accuracy · attempts (red = weak: &lt; 80% with 5+ attempts)</span></div><div class="grid grid-2"><div>' + D.masteryHTML('quant') + '</div><div>' + D.masteryHTML('verbal') + '</div></div></section>';
-    // mocks + badges
+    // mocks + badges (above topic mastery)
+    h += goalGap();
     var mocks = d.mocks.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     h += '<div class="grid grid-2"><section class="card"><h2>Mock score history</h2>' + (mocks.length ? U.lineChart({
       labels: mocks.map(function (m) { return (m.source === 'app' ? 'App ' : 'PP ') + m.date.slice(5, 10); }), min: 130, max: 170,
@@ -70,6 +69,8 @@ window.GRE = window.GRE || {};
         var got = d.badges[b.id];
         return '<span class="pill ' + (got ? 'good' : '') + '" title="' + U.esc(b.desc) + '" style="' + (got ? '' : 'opacity:.55') + '">' + b.icon + ' ' + U.esc(b.name) + '</span>';
       }).join('') + '</div><p class="small muted" style="margin-top:8px">Hover a badge for how to earn it. XP: more for harder questions, +4 when correct under target time, +3 for tagging each miss.</p></section></div>';
+    // mastery
+    h += '<section class="card"><div class="row between"><h2 style="margin:0">Topic mastery</h2><span class="small muted">accuracy · attempts (red = weak: &lt; 80% with 5+ attempts)</span></div><div class="grid grid-2"><div>' + D.masteryHTML('quant') + '</div><div>' + D.masteryHTML('verbal') + '</div></div></section>';
     main.innerHTML = h;
     if (today && today.bind) today.bind(main);
   };
@@ -82,10 +83,25 @@ window.GRE = window.GRE || {};
       (rate > 40 ? '<span class="pill bad">Calculator overuse</span> Most GRE Quant is faster by estimation or factoring.' : '<span class="pill good">healthy</span>') + '</p>';
   }
   function greeting() {
-    var hr = new Date().getHours(), d = S.data.settings.testDate;
-    var pr = G.profile || {}, nm = pr.name ? ', ' + pr.name : '';
+    var hr = new Date().getHours(), st = S.data.settings, d = st.testDate;
+    var nm = st.displayName ? ', ' + U.esc(st.displayName) : '';
     var s = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + nm + '.';
     if (d) { var days = U.daysBetween(U.today(), d); if (days >= 0) s += ' ' + days + ' days to test day.'; }
-    return s + (pr.target ? ' Target: ' + pr.target + '.' : '');
+    var t = G.targetsText ? G.targetsText() : '';
+    return s + (t ? ' Target: ' + U.esc(t) + '.' : ' <a href="#/progress">Set your target scores</a>.');
+  }
+  // Latest mock vs the user's own targets
+  function goalGap() {
+    var st = S.data.settings; if (!st.targetQuant && !st.targetVerbal) return '';
+    var mocks = S.data.mocks.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var last = mocks[mocks.length - 1];
+    function row(label, target, got) {
+      if (!target) return '';
+      var gap = got ? got - target : null;
+      return '<div class="mastery-row"><span>' + label + '</span><div class="bar ' + (gap == null ? '' : gap >= 0 ? 'good' : gap >= -3 ? 'warn' : 'bad') + '"><span style="width:' + (got ? Math.max(3, Math.min(100, (got - 130) / 40 * 100)) : 0) + '%"></span></div><span class="small muted right">' + (got ? got : '–') + ' / ' + target + (gap == null ? '' : ' (' + (gap >= 0 ? '+' : '') + gap + ')') + '</span></div>';
+    }
+    return '<section class="card"><h2>Goal tracker</h2>' + (last ? '<p class="small muted">Latest mock (' + (last.source === 'app' ? 'in-app' : 'official') + ', ' + U.niceDate(last.date) + ') vs your targets.</p>' : '<p class="small muted">Take a full simulation or log an official practice-test score to see your gap.</p>') +
+      row('Quant', st.targetQuant, last && last.quant) + row('Verbal', st.targetVerbal, last && last.verbal) +
+      '<p class="small"><a href="#/progress">Change targets</a> · <a href="#/simulator">Simulator</a></p></section>';
   }
 })(window.GRE);

@@ -417,5 +417,126 @@ GRE.questions.push(
     E: 'Wrong. 160% is "y as a percent of x", not "percent greater".'
   },
   likelyMistakeTags: ['Misread constraint', 'Concept gap'], targetTimeSec: 80
+},
+{
+  id: 'Q-ARI-0026', section: 'quant', domain: 'arithmetic', subtopic: 'exponents-roots', format: 'qc', difficulty: 3, trap: true, trapType: 'fraction',
+  stem: '−1 < x < 1 and x ≠ 0', quantityA: 'x^2', quantityB: '|x|', answer: 'B',
+  explanation: {
+    steps: ['Write x² = |x|·|x|.', 'Because 0 < |x| < 1, multiplying |x| by a number less than 1 makes it smaller: |x|·|x| < |x|.', 'So x² < |x| for every allowed x → B.'],
+    fastMethod: 'Plug x = ½ (¼ vs ½) and x = −½ (¼ vs ½): B both times. The constraint rules out 0, 1 and large numbers, so nothing can break it.',
+    takeaway: 'For numbers strictly between −1 and 1 (not 0), squaring shrinks the size: x² < |x|.'
+  },
+  plugTable: { headers: ['x', 'A: x²', 'B: |x|', 'Bigger'], rows: [['1', 'not allowed', '', '–'], ['0', 'not allowed', '', '–'], ['−1', 'not allowed', '', '–'], ['½', '¼', '½', 'B'], ['−½', '¼', '½', 'B'], ['10', 'not allowed', '', '–'], ['0.9', '0.81', '0.9', 'B']], breaks: 'Nothing breaks B here: the constraint removes 0, ±1 and large numbers, the usual cases that flip the answer. The trap is reflexively choosing D because "negatives and fractions are involved".' },
+  choiceExplanations: {
+    A: 'Wrong. "Squaring makes numbers bigger" is only true for |x| > 1.',
+    B: 'Correct. |x| < 1 means x² = |x|·|x| < |x|.',
+    C: 'Wrong. Equality needs |x| = 0 or 1, both excluded.',
+    D: 'Wrong. Testing ½, −½ and 0.9 always gives B; the constraint fixes the relationship.'
+  },
+  likelyMistakeTags: ['Fraction/zero case skipped', 'Misread constraint'], targetTimeSec: 60
+},
+{
+  id: 'Q-ARI-0027', section: 'quant', domain: 'arithmetic', subtopic: 'exponents-roots', format: 'numeric', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: 'If 2^x + 2^x + 2^x + 2^x = 2^{20}, what is the value of x?', answer: 18,
+  explanation: {
+    steps: ['Four equal terms: 4 · 2^x = 2^20.', '4 = 2², so 2^(x+2) = 2^20.', 'x + 2 = 20 → x = 18.'],
+    fastMethod: 'Check: 4 · 2^18 = 2^2 · 2^18 = 2^20 ✓.',
+    takeaway: 'Adding n copies of a power multiplies it by n; rewrite n as a power of the same base.'
+  },
+  choiceExplanations: { correct: '18.', commonWrong: '5 comes from 4x = 20 (treating the sum as multiplying exponents). 80 comes from 4 · 20. 20 forgets the factor of 4 entirely.' },
+  likelyMistakeTags: ['Formula recall', 'Concept gap'], targetTimeSec: 60
+},
+{
+  id: 'Q-ARI-0028', section: 'quant', domain: 'arithmetic', subtopic: 'primes-factors', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'How many positive divisors of 360 are odd?',
+  choices: ['4', '6', '8', '12', '24'], answer: 'B',
+  explanation: {
+    steps: ['360 = 2³ · 3² · 5.', 'An odd divisor uses no factor of 2: it has the form 3^a · 5^b with a ∈ {0, 1, 2} and b ∈ {0, 1}.', '3 × 2 = 6 odd divisors: 1, 3, 5, 9, 15, 45.'],
+    fastMethod: 'Second method: total divisors = 4·3·2 = 24; each odd divisor d gives the family d, 2d, 4d, 8d, so odd divisors = 24/4 = 6.',
+    takeaway: 'To count odd divisors, delete the 2s from the prime factorization and count the rest.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Misses some products, such as 15 and 45.',
+    B: 'Correct. 1, 3, 5, 9, 15, 45.',
+    C: 'Wrong. Would treat 3 as appearing three times.',
+    D: 'Wrong. Half of 24, as if exactly half the divisors were odd.',
+    E: 'Wrong. 24 is the total number of divisors, odd and even.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 90
+},
+{
+  id: 'Q-ARI-0029', section: 'quant', domain: 'arithmetic', subtopic: 'divisibility', format: 'mc-multi', difficulty: 4, trap: false, trapType: null,
+  stem: 'n is a positive integer and n^2 is divisible by 72. Which of the following must be a divisor of n? Indicate all such integers.',
+  choices: ['4', '6', '8', '9', '12', '24'], answer: ['A', 'B', 'E'],
+  explanation: {
+    steps: ['72 = 2³ · 3².', 'n² has every prime of n to an even power. To contain 2³, n² must contain 2⁴, so n contains 2². To contain 3², n must contain 3¹.', 'So n is a multiple of 2² · 3 = 12; the smallest case is n = 12 (n² = 144 = 2 × 72).', 'Must divide n: the divisors of 12 among the choices → 4, 6, 12.'],
+    fastMethod: 'Test the smallest n that works, n = 12: 8, 9 and 24 do not divide 12, so they are not "must". Then confirm 4, 6 and 12 divide every multiple of 12.',
+    takeaway: 'For "n² divisible by k", halve each exponent of k and round up to get what n must contain.'
+  },
+  choiceExplanations: {
+    A: 'Correct. n contains 2².',
+    B: 'Correct. n contains 2 and 3.',
+    C: 'Wrong. n = 12 works and 8 does not divide 12.',
+    D: 'Wrong. n needs only one 3: n = 12 is not divisible by 9.',
+    E: 'Correct. n is always a multiple of 12.',
+    F: 'Wrong. n = 12 is not divisible by 24.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 110
+},
+{
+  id: 'Q-ARI-0030', section: 'quant', domain: 'arithmetic', subtopic: 'odd-even-signs', format: 'qc', difficulty: 3, trap: false, trapType: null,
+  stem: 'p and q are odd integers.', quantityA: 'The remainder when p^2 + q^2 is divided by 4', quantityB: '2', answer: 'C',
+  explanation: {
+    steps: ['Any odd integer is 2k + 1, so its square is 4k² + 4k + 1: remainder 1 when divided by 4.', 'p² + q² leaves remainder 1 + 1 = 2.', 'A = 2 = B → C.'],
+    fastMethod: 'Try p = 1, q = 3: 1 + 9 = 10 → remainder 2. Try p = −5, q = 7: 25 + 49 = 74 = 18·4 + 2 ✓.',
+    takeaway: 'Every odd square is 1 more than a multiple of 8 (so also of 4).'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The remainder is always exactly 2.',
+    B: 'Wrong. Same reason.',
+    C: 'Correct. Odd² ≡ 1 (mod 4), so the sum ≡ 2.',
+    D: 'Wrong. Negative odd numbers square to the same values as positive ones, so the result is fixed.'
+  },
+  likelyMistakeTags: ['Concept gap'], targetTimeSec: 75
+},
+{
+  id: 'Q-ARI-0031', section: 'quant', domain: 'arithmetic', subtopic: 'percent-change', format: 'numeric', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: 'The population of a town increased by 25% in one year and decreased by x% the next year, returning exactly to its original size. What is the value of x?', answer: 20,
+  explanation: {
+    steps: ['Multipliers: 1.25 × (1 − x/100) = 1.', '1 − x/100 = 1/1.25 = 0.8.', 'x = 20.'],
+    fastMethod: 'Start at 100: up 25% → 125. To get back to 100 you lose 25 out of 125 = 1/5 = 20%.',
+    takeaway: 'Undoing a p% increase needs a smaller percent decrease, because the base is bigger.'
+  },
+  choiceExplanations: { correct: '20.', commonWrong: '25 assumes the same percent undoes the change. 80 is the multiplier 0.8 written as a percent. 75 is 100 − 25.' },
+  likelyMistakeTags: ['Concept gap', 'Careless/changed right answer'], targetTimeSec: 60
+},
+{
+  id: 'Q-ARI-0032', section: 'quant', domain: 'arithmetic', subtopic: 'sd-normal', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'Scores on a large exam are approximately normally distributed with a mean of 70 and a standard deviation of 8. Approximately what percent of the scores are between 62 and 86?',
+  choices: ['68%', '81.5%', '84%', '95%', '97.5%'], answer: 'B',
+  explanation: {
+    steps: ['62 = 70 − 8 = mean − 1 SD; 86 = 70 + 16 = mean + 2 SD.', 'Mean − 1 SD to mean: 34%. Mean to mean + 1 SD: 34%. Mean + 1 SD to mean + 2 SD: 13.5%.', 'Total ≈ 34 + 34 + 13.5 = 81.5%.'],
+    fastMethod: 'Second route: 95% lie within 2 SD, so 47.5% lie between the mean and +2 SD; add the 34% between −1 SD and the mean → 81.5%.',
+    takeaway: 'Convert the endpoints to "number of SDs from the mean", then add the 34 / 13.5 / 2.35 pieces.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. 68% is ±1 SD; the upper end here is +2 SD.',
+    B: 'Correct. 34 + 34 + 13.5.',
+    C: 'Wrong. 84% is everything below +1 SD.',
+    D: 'Wrong. 95% would need the range 54 to 86 (±2 SD).',
+    E: 'Wrong. 97.5% is everything below +2 SD, including scores under 62.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Misread constraint'], targetTimeSec: 90
+},
+{
+  id: 'Q-ARI-0033', section: 'quant', domain: 'arithmetic', subtopic: 'sequences', format: 'numeric-fraction', difficulty: 3, trap: false, trapType: null,
+  stem: 'In a sequence, a_1 = \\frac{1}{2} and a_n = \\frac{a_{n−1}}{1 + a_{n−1}} for every n > 1. What is the value of a_4?', answer: { num: 1, den: 5 },
+  explanation: {
+    steps: ['a₂ = (1/2) / (3/2) = 1/3.', 'a₃ = (1/3) / (4/3) = 1/4.', 'a₄ = (1/4) / (5/4) = 1/5.'],
+    fastMethod: 'Spot the pattern: if a = 1/k then a/(1 + a) = 1/(k + 1). Starting from 1/2, three steps give 1/5.',
+    takeaway: 'Compute two or three terms by hand; GRE sequences almost always reveal a simple pattern.'
+  },
+  choiceExplanations: { correct: '1/5 (equivalents such as 2/10 are accepted).', commonWrong: '1/4 is a₃ (off by one term). 1/6 takes one step too many. 1/16 squares instead of applying the rule.' },
+  likelyMistakeTags: ['Arithmetic slip', 'Misread constraint'], targetTimeSec: 75
 }
 );

@@ -396,5 +396,133 @@ GRE.questions.push(
     A: 'Correct.', B: 'Wrong. 29 − 10 forgets the 2 in 2xy.', C: 'Wrong. 29 + 10.', D: 'Wrong. That is (x + y)².', E: 'Wrong. Squares 9.'
   },
   likelyMistakeTags: ['Formula recall'], targetTimeSec: 70
+},
+{
+  id: 'Q-ALG-0026', section: 'quant', domain: 'algebra', subtopic: 'inequalities', format: 'qc', difficulty: 3, trap: true, trapType: 'negative',
+  stem: 'x < y < 0', quantityA: '\\frac{x}{y}', quantityB: '\\frac{y}{x}', answer: 'A',
+  explanation: {
+    steps: ['Both are negative, so both ratios are positive.', 'x < y < 0 means |x| > |y|, so x/y = |x|/|y| > 1.', 'y/x = |y|/|x| < 1. So A > B.'],
+    fastMethod: 'Plug x = −2, y = −1: A = 2, B = ½ → A. Try x = −10, y = −½: A = 20, B = 0.05 → A again.',
+    takeaway: 'With two negatives, compare sizes (absolute values); the signs cancel in a ratio.'
+  },
+  plugTable: { headers: ['(x, y)', 'A: x/y', 'B: y/x', 'Bigger'], rows: [['(−2, −1)', '2', '½', 'A'], ['(−1, −½)', '2', '½', 'A'], ['(−10, −1)', '10', '0.1', 'A'], ['(−½, −¼)', '2', '½', 'A'], ['(−1.5, −1)', '1.5', '⅔', 'A'], ['0, 1, ½, 10', 'not allowed (must be negative)', '', '–']], breaks: 'No case breaks A. The trap is choosing D because "negatives flip inequalities"; here the signs cancel.' },
+  choiceExplanations: {
+    A: 'Correct. x/y > 1 > y/x.',
+    B: 'Wrong. Comes from treating x < y as meaning x is "smaller in size".',
+    C: 'Wrong. Equality would need x = y.',
+    D: 'Wrong. Every allowed pair gives A.'
+  },
+  likelyMistakeTags: ['Sign/negative trap'], targetTimeSec: 60
+},
+{
+  id: 'Q-ALG-0027', section: 'quant', domain: 'algebra', subtopic: 'systems', format: 'numeric', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: 'If 3x + 2y = 17 and 2x + 3y = 13, what is the value of x − y?', answer: 4,
+  explanation: {
+    steps: ['Subtract the second equation from the first: (3x − 2x) + (2y − 3y) = 17 − 13.', 'x − y = 4.'],
+    fastMethod: 'Second method (full solve): adding gives 5x + 5y = 30, so x + y = 6; with x − y = 4, x = 5, y = 1. Check: 15 + 2 = 17 ✓, 10 + 3 = 13 ✓.',
+    takeaway: 'When the question asks for a combination such as x − y, add or subtract the equations instead of solving for each variable.'
+  },
+  choiceExplanations: { correct: '4.', commonWrong: '6 is x + y. 5 is x alone. 30 is the sum of the right-hand sides.' },
+  likelyMistakeTags: ['Misread constraint', 'Arithmetic slip'], targetTimeSec: 50
+},
+{
+  id: 'Q-ALG-0028', section: 'quant', domain: 'algebra', subtopic: 'functions-symbols', format: 'mc-single', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: 'For all numbers a and b, the operation ◊ is defined by a ◊ b = ab − a − b. If 3 ◊ k = 7, what is the value of k?',
+  choices: ['2', '3', '4', '5', '10'], answer: 'D',
+  explanation: {
+    steps: ['3 ◊ k = 3k − 3 − k = 2k − 3.', '2k − 3 = 7 → k = 5.'],
+    fastMethod: 'Backsolve: k = 5 → 15 − 3 − 5 = 7 ✓.',
+    takeaway: 'Custom symbols are just substitution: write the rule with the given numbers, then solve.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. 6 − 3 − 2 = 1.',
+    B: 'Wrong. 9 − 3 − 3 = 3.',
+    C: 'Wrong. 12 − 3 − 4 = 5.',
+    D: 'Correct. 15 − 3 − 5 = 7.',
+    E: 'Wrong. 2k = 10 was solved but not divided by 2.'
+  },
+  likelyMistakeTags: ['Arithmetic slip'], targetTimeSec: 50
+},
+{
+  id: 'Q-ALG-0029', section: 'quant', domain: 'algebra', subtopic: 'quadratics', format: 'qc', difficulty: 4, trap: false, trapType: null,
+  stem: 'r and s are the two roots of x^2 − 6x + c = 0, and r − s = 4.', quantityA: 'c', quantityB: '5', answer: 'C',
+  explanation: {
+    steps: ['Sum of roots = 6: r + s = 6.', 'With r − s = 4: r = 5, s = 1.', 'Product of roots = c = 5 · 1 = 5 → C.'],
+    fastMethod: 'Second method: (r − s)² = (r + s)² − 4rs → 16 = 36 − 4c → c = 5.',
+    takeaway: 'For x² + bx + c: roots sum to −b and multiply to c.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. c is exactly 5.',
+    B: 'Wrong. Same reason.',
+    C: 'Correct. c = rs = 5.',
+    D: 'Wrong. The two conditions fix r, s and therefore c.'
+  },
+  likelyMistakeTags: ['Formula recall'], targetTimeSec: 80
+},
+{
+  id: 'Q-ALG-0030', section: 'quant', domain: 'algebra', subtopic: 'inequalities', format: 'mc-multi', difficulty: 4, trap: false, trapType: null,
+  stem: 'Which of the following values of x satisfy |2x − 3| < 5? Indicate all such values.',
+  choices: ['−2', '−1', '0', '1.5', '3.9', '4'], answer: ['C', 'D', 'E'],
+  explanation: {
+    steps: ['|2x − 3| < 5 ⇔ −5 < 2x − 3 < 5.', 'Add 3: −2 < 2x < 8. Divide by 2: −1 < x < 4.', 'Inside the open interval: 0, 1.5, 3.9.'],
+    fastMethod: 'Plug the endpoints: x = −1 gives |−5| = 5, not < 5; x = 4 gives 5, not < 5. Strict inequality excludes both.',
+    takeaway: '|expression| < k becomes a sandwich −k < expression < k; watch whether endpoints are included.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. |−7| = 7.',
+    B: 'Wrong. |−5| = 5, which is not less than 5.',
+    C: 'Correct. |−3| = 3.',
+    D: 'Correct. |0| = 0.',
+    E: 'Correct. |4.8| = 4.8.',
+    F: 'Wrong. |5| = 5, not less than 5.'
+  },
+  likelyMistakeTags: ['Misread constraint', 'Sign/negative trap'], targetTimeSec: 90
+},
+{
+  id: 'Q-ALG-0031', section: 'quant', domain: 'algebra', subtopic: 'word-rates', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'A car travels the first 120 miles of a trip at 40 miles per hour and the next 120 miles at 60 miles per hour. What is the car\'s average speed, in miles per hour, for the whole trip?',
+  choices: ['45', '48', '50', '52', '54'], answer: 'B',
+  explanation: {
+    steps: ['Time for each part: 120/40 = 3 h and 120/60 = 2 h.', 'Total distance 240 miles, total time 5 h.', 'Average speed = 240/5 = 48.'],
+    fastMethod: 'Equal distances → harmonic mean: 2·40·60/(40 + 60) = 4800/100 = 48.',
+    takeaway: 'Average speed = total distance ÷ total time, never the plain average of the speeds.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The answer is below 50 (more time at 40 mph), but 240 ÷ 5 is 48, not 45.',
+    B: 'Correct. 240 miles in 5 hours.',
+    C: 'Wrong. 50 is the plain average of 40 and 60.',
+    D: 'Wrong. Above the plain average, which is impossible here because more time is spent at the slower speed.',
+    E: 'Wrong. Same reason as D.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Formula recall'], targetTimeSec: 75
+},
+{
+  id: 'Q-ALG-0032', section: 'quant', domain: 'algebra', subtopic: 'word-other', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'Pipe A can fill a tank in 6 hours and pipe B can fill it in 4 hours. Drain C can empty the full tank in 12 hours. If the tank is empty and all three are opened at the same time, how many hours will it take to fill the tank?', answer: 3,
+  explanation: {
+    steps: ['Rates in tanks per hour: A = 1/6, B = 1/4, C = −1/12.', 'Combined: 2/12 + 3/12 − 1/12 = 4/12 = 1/3 tank per hour.', 'Time = 1 ÷ (1/3) = 3 hours.'],
+    fastMethod: 'Pick a tank of 12 units: A adds 2/h, B adds 3/h, C removes 1/h → net 4/h → 12/4 = 3 hours.',
+    takeaway: 'Add rates, not times; give a drain a negative rate.'
+  },
+  choiceExplanations: { correct: '3.', commonWrong: '2.4 ignores the drain (A and B alone). 2 adds the drain\'s rate instead of subtracting it. 7.33 averages the three times.' },
+  likelyMistakeTags: ['Concept gap', 'Sign/negative trap'], targetTimeSec: 90
+},
+{
+  id: 'Q-ALG-0033', section: 'quant', domain: 'algebra', subtopic: 'coordinate-geometry', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'Line k passes through the point (2, 5) and is perpendicular to the line 2x + 3y = 6. What is the y-intercept of line k?',
+  choices: ['−1', '2', '3.5', '5', '8'], answer: 'B',
+  explanation: {
+    steps: ['Rewrite 2x + 3y = 6 as y = −(2/3)x + 2: slope −2/3.', 'Perpendicular slope = 3/2.', 'Line k: y − 5 = (3/2)(x − 2). At x = 0: y = 5 − 3 = 2.'],
+    fastMethod: 'From (2, 5), move 2 units left to x = 0: with slope 3/2 the line drops 3 → (0, 2).',
+    takeaway: 'Perpendicular slopes are negative reciprocals; then walk from the given point to x = 0.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Uses slope 3 (forgets the 2 in 3/2).',
+    B: 'Correct. (0, 2).',
+    C: 'Wrong. Comes from a slope of 3/4 (coefficients mixed up): 5 − 1.5 = 3.5.',
+    D: 'Wrong. Confuses the y-coordinate of the given point with the intercept.',
+    E: 'Wrong. Adds 3 instead of subtracting when moving left.'
+  },
+  likelyMistakeTags: ['Sign/negative trap', 'Formula recall'], targetTimeSec: 90
 }
 );

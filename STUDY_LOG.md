@@ -2,20 +2,21 @@
 
 One row per week. In the app, open **Progress / Backup → Generate study log entry** on your de-load day and paste the row into the table below, then fill in "Next-week focus" from the Plan page's weekly checkpoint.
 
-Targets: Quant 168–170 · Verbal 166–168 · AWA 5.0+ · total 335+. Pacing benchmarks: Quant ≈1:45 per question, Verbal ≈1:30 (TC/SE ≈1:00, RC ≈1:45–2:00).
+Targets: set your own in the app (Progress → Settings); write them here if you keep this log in your own copy. Pacing benchmarks: Quant ≈1:45 per question, Verbal ≈1:30 (TC/SE ≈1:00, RC ≈1:45–2:00).
 
 ## Weekly table
 
 | Week | Hours | Quant acc | Verbal acc | Avg time/Q | Mock scores (app / PowerPrep) | Top 3 mistake tags | Weak topics | Next-week focus |
 |---|---|---|---|---|---|---|---|---|
-| 1 (7–13 Dec 2026) | | | | | | | | |
-| 2 (14–20 Dec) | | | | | | | | |
-| 3 (21–27 Dec) | | | | | | | | |
-| 4 (28 Dec–3 Jan) | | | | | | | | |
-| 5 (4–10 Jan 2027) | | | | | | | | |
-| 6 (11–17 Jan) | | | | | | | | |
-| 7 (18–24 Jan) | | | | | | | | |
-| 8 (25–31 Jan) | | | | | | | | |
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+| 8 | | | | | | | | |
+| … (add rows for 12- or 16-week plans) | | | | | | | | |
 
 ## Mock-score history
 

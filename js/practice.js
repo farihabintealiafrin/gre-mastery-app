@@ -366,7 +366,7 @@ window.GRE = window.GRE || {};
       var qhtml = '<div class="qpane">' + meta + '<div class="twomin-slot"></div>' + E.render(qq, { response: s.r, reveal: showFb, readonly: showFb }) +
         '<div class="row" style="margin-top:12px"><label class="guess-toggle"><input type="checkbox" class="guess"' + (s.guessed ? ' checked' : '') + (showFb ? ' disabled' : '') + '> I guessed</label>' +
         (mode === 'learn' && !s.checked ? '<button class="btn primary sm" data-b="check">Check answer</button>' : '') + '</div>' +
-        (showFb ? '<div class="feedback">' + E.explanationHTML(qq, s.r) + '<div class="tagslot"></div></div>' : '') + '</div>';
+        (showFb ? '<div class="feedback">' + E.explanationHTML(qq, s.r) + '<div class="tagslot"></div>' + (G.Tools ? '<p>' + G.Tools.saveButton(qq.id) + '</p>' : '') + '</div>' : '') + '</div>';
       body.innerHTML = p ? '<div class="rc-layout">' + E.passageHTML(p, qq, { response: s.r, reveal: showFb, readonly: showFb }) + qhtml + '</div>' : qhtml;
       E.bind(body, qq, function () { return cur().r; }, function (r, typing) {
         cur().r = r;
@@ -375,6 +375,7 @@ window.GRE = window.GRE || {};
       var g = U.$('.guess', body); if (g) g.addEventListener('change', function () { cur().guessed = g.checked; });
       var chk = U.$('[data-b="check"]', body); if (chk) chk.addEventListener('click', check);
       if (showFb && s.errorId && G.ErrorLog) G.ErrorLog.renderTagger(U.$('.tagslot', body), s.errorId);
+      if (showFb && G.Tools) G.Tools.bindSave(body);
       if (G.Calculator.isOpen()) G.Calculator.configure(calcCfg());
       maybePrompt(true);
       renderCount(); renderTime();

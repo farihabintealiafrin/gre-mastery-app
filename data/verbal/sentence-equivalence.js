@@ -216,5 +216,157 @@ GRE.questions.push(
   choiceExplanations: { A: 'Wrong. Exultant = joyful.', B: 'Wrong. Pairs with complacent: the opposite of worry.', C: 'Correct.', D: 'Wrong. Lethargic = sluggish; not caused by danger signs.', E: 'Correct.', F: 'Wrong. Complacent = smugly unconcerned.' 
   },
   likelyMistakeTags: ['Vocab unknown'], targetTimeSec: 40
+},
+{
+  id: 'Q-SE-0017', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 3, trap: false, trapType: null,
+  stem: 'The manager\'s ______ response to the crisis, issuing clear instructions within minutes, reassured the anxious staff.',
+  choices: ['dilatory', 'prompt', 'expeditious', 'hesitant', 'lavish', 'cryptic'], answer: ['B', 'C'],
+  explanation: {
+    steps: ['Clue: "within minutes" → fast.', 'Prompt and expeditious both mean quick and efficient.'],
+    fastMethod: 'Predict "quick" from "within minutes", then find the pair.',
+    takeaway: 'The trap pair often means the opposite of the clue.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Dilatory = slow, delaying; pairs with hesitant as a trap.',
+    B: 'Correct. Prompt = quick.',
+    C: 'Correct. Expeditious = fast and efficient.',
+    D: 'Wrong. Hesitant contradicts "within minutes".',
+    E: 'Wrong. Lavish = extravagant; no clue supports it.',
+    F: 'Wrong. Cryptic contradicts "clear instructions".'
+  },
+  likelyMistakeTags: ['Trap synonym pair', 'Vocab unknown'], targetTimeSec: 45
+},
+{
+  id: 'Q-SE-0018', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 4, trap: false, trapType: null,
+  stem: 'Though the critic is known for her ______, her review of the debut novel was surprisingly gentle.',
+  choices: ['acerbity', 'asperity', 'leniency', 'clemency', 'erudition', 'verbosity'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['"Though … surprisingly gentle" → her reputation is for harshness.', 'Acerbity and asperity both mean sharp harshness of manner or words.'],
+    fastMethod: 'Predict "harshness"; leniency/clemency are the opposite trap pair.',
+    takeaway: 'With "though … surprisingly", the blank is the opposite of what follows.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Acerbity = sharpness, harshness.',
+    B: 'Correct. Asperity = harshness of tone.',
+    C: 'Wrong. Leniency agrees with "gentle", so there would be no surprise.',
+    D: 'Wrong. Clemency = mercy; the trap partner of leniency.',
+    E: 'Wrong. Erudition (learning) does not contrast with gentleness.',
+    F: 'Wrong. Verbosity does not contrast with gentleness.'
+  },
+  likelyMistakeTags: ['Trap synonym pair', 'Vocab unknown'], targetTimeSec: 50
+},
+{
+  id: 'Q-SE-0019', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 3, trap: false, trapType: null,
+  stem: 'The professor\'s lectures were so ______ that even experts in the field struggled to follow them.',
+  choices: ['abstruse', 'recondite', 'lucid', 'perspicuous', 'entertaining', 'brief'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['Even experts struggled → very hard to understand.', 'Abstruse and recondite both mean obscure, difficult to understand.'],
+    fastMethod: 'Predict "hard to understand"; lucid/perspicuous are the opposite pair.',
+    takeaway: '"So … that" gives a result that defines the blank.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Abstruse = hard to understand.',
+    B: 'Correct. Recondite = obscure, little known.',
+    C: 'Wrong. Lucid = clear; opposite of the clue.',
+    D: 'Wrong. Perspicuous = clearly expressed; the trap partner of lucid.',
+    E: 'Wrong. Entertaining does not explain why experts struggled.',
+    F: 'Wrong. Brevity would not make lectures hard to follow; no partner.'
+  },
+  likelyMistakeTags: ['Trap synonym pair', 'Vocab unknown'], targetTimeSec: 45
+},
+{
+  id: 'Q-SE-0020', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 4, trap: false, trapType: null,
+  stem: 'Though he continued to ______ the board\'s decision in every public statement, the CEO quietly worked to undermine it.',
+  choices: ['flout', 'champion', 'espouse', 'subvert', 'ignore', 'scrutinize'], answer: ['B', 'C'],
+  explanation: {
+    steps: ['"Though he X-ed it in public, he quietly worked to undermine it" → X contrasts with undermining: supporting.', 'Champion and espouse both mean to support or advocate.'],
+    fastMethod: '"Though" = contrast. Undermine ↔ support.',
+    takeaway: 'Do not pick the words that match the clue word itself when a pivot reverses it.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Flout (openly disregard) matches undermining, so "Though" would have no contrast.',
+    B: 'Correct. Champion = support publicly.',
+    C: 'Correct. Espouse = adopt and support.',
+    D: 'Wrong. Subvert = undermine; the trap partner of flout.',
+    E: 'Wrong. Ignoring is not the opposite of undermining; no partner.',
+    F: 'Wrong. Scrutinize has no partner and no contrast.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Trap synonym pair'], targetTimeSec: 50
+},
+{
+  id: 'Q-SE-0021', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 5, trap: false, trapType: null,
+  stem: 'The once-______ startup, now struggling to pay its staff, has become a cautionary tale for investors.',
+  choices: ['vaunted', 'celebrated', 'obscure', 'insolvent', 'profligate', 'nascent'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['"Once-X, now struggling" → X contrasts with failure: praised, admired.', 'Vaunted and celebrated both mean widely praised.'],
+    fastMethod: '"Once … now" is a time contrast.',
+    takeaway: 'A word that fits "now" (insolvent) is wrong when the blank describes "once".'
+  },
+  choiceExplanations: {
+    A: 'Correct. Vaunted = boasted about, highly praised.',
+    B: 'Correct. Celebrated = widely praised.',
+    C: 'Wrong. An obscure firm would not become a famous cautionary tale; no partner.',
+    D: 'Wrong. Insolvent describes its present, not its past.',
+    E: 'Wrong. Profligate (wasteful) might explain the fall but has no partner and no contrast.',
+    F: 'Wrong. Nascent (just beginning) has no partner.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Vocab nuance'], targetTimeSec: 55
+},
+{
+  id: 'Q-SE-0022', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 3, trap: false, trapType: null,
+  stem: 'His apology seemed ______: he repeated the same offensive remark the very next day.',
+  choices: ['perfunctory', 'heartfelt', 'cursory', 'sincere', 'belated', 'effusive'], answer: ['A', 'C'],
+  explanation: {
+    steps: ['Repeating the remark shows he did not mean it → done as a formality.', 'Perfunctory and cursory both mean done quickly without real care.'],
+    fastMethod: 'Predict "half-hearted"; heartfelt/sincere are the opposite pair.',
+    takeaway: 'The colon\'s evidence decides the charge of the blank.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Perfunctory = a mere formality.',
+    B: 'Wrong. Heartfelt contradicts the evidence.',
+    C: 'Correct. Cursory = hasty, superficial.',
+    D: 'Wrong. Sincere is the trap partner of heartfelt.',
+    E: 'Wrong. Belated (late) is not shown by the evidence; no partner.',
+    F: 'Wrong. Effusive (gushing) has no partner and does not fit.'
+  },
+  likelyMistakeTags: ['Trap synonym pair'], targetTimeSec: 45
+},
+{
+  id: 'Q-SE-0023', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 4, trap: false, trapType: null,
+  stem: 'Scholars have long debated whether the poet\'s ______ style reflects genuine simplicity of thought or a carefully cultivated pose.',
+  choices: ['unadorned', 'ornate', 'austere', 'florid', 'archaic', 'cryptic'], answer: ['A', 'C'],
+  explanation: {
+    steps: ['The debate: does the style reflect "simplicity of thought" or a pose? So the style is simple.', 'Unadorned and austere both mean plain, without decoration.'],
+    fastMethod: 'Predict "plain" from "simplicity"; ornate/florid are the opposite pair.',
+    takeaway: 'Both sides of a debate can share an assumption; here both assume the style is plain.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Unadorned = plain.',
+    B: 'Wrong. Ornate contradicts simplicity.',
+    C: 'Correct. Austere = severely plain.',
+    D: 'Wrong. Florid is the trap partner of ornate.',
+    E: 'Wrong. Archaic (old-fashioned) has no partner.',
+    F: 'Wrong. Cryptic does not suggest simplicity; no partner.'
+  },
+  likelyMistakeTags: ['Trap synonym pair', 'Vocab unknown'], targetTimeSec: 50
+},
+{
+  id: 'Q-SE-0024', section: 'verbal', domain: 'se', subtopic: 'se-pairs', format: 'se', difficulty: 4, trap: false, trapType: null,
+  stem: 'The mayor\'s proposal, though ______ in its ambitions, offered few concrete details about how its goals would be funded.',
+  choices: ['sweeping', 'expansive', 'modest', 'parochial', 'detailed', 'fiscal'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['"Though X in its ambitions, offered few details" → big goals vs thin specifics.', 'Sweeping and expansive both mean wide-ranging.'],
+    fastMethod: 'Predict "grand" for the ambitions.',
+    takeaway: 'Concessive "though" contrasts two aspects of the same thing.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Sweeping = wide-ranging.',
+    B: 'Correct. Expansive = broad in scope.',
+    C: 'Wrong. Modest removes the contrast.',
+    D: 'Wrong. Parochial (narrow) also removes the contrast; it is the near-partner trap of modest.',
+    E: 'Wrong. "Detailed in its ambitions" conflicts with "few concrete details".',
+    F: 'Wrong. Fiscal has no partner and no contrast.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Trap synonym pair'], targetTimeSec: 50
 }
 );
