@@ -186,6 +186,7 @@ window.GRE = window.GRE || {};
       '</div>' +
       '<section class="card"><h2>Study log entry</h2><p>Generates a Markdown row for the last 7 days (hours, accuracy, average time, mock scores, top 3 mistake tags, weak topics). Paste it into <code>STUDY_LOG.md</code>.</p>' +
       '<button class="btn" id="btnLog">Generate study log entry</button><div id="logOut"></div></section>' +
+      '<section class="card"><h2>Study-buddy summary</h2><p>A short, share-safe text of this week (no name, no targets) to post in a study group and keep each other accountable.</p><button class="btn" id="btnBuddy">Copy this week\'s summary</button><pre id="buddyOut" class="small" style="white-space:pre-wrap"></pre></section>' +
       '<section class="card"><h2>Settings</h2>' +
       '<h3>Theme</h3>' + G.themePicker(d.settings.theme) +
       '<h3>Your goals and plan</h3><div class="grid grid-3">' +
@@ -227,6 +228,16 @@ window.GRE = window.GRE || {};
       U.$('#logOut', main).innerHTML = '<textarea id="logText" rows="6" style="font-family:var(--font-mono);font-size:.8rem" aria-label="Study log Markdown">' + U.esc(md) + '</textarea><p><button class="btn sm" id="btnCopyLog">Copy</button> <button class="btn sm" id="btnDlLog">Download .md</button></p>';
       U.$('#btnCopyLog', main).onclick = function () { var t = U.$('#logText', main); t.select(); try { navigator.clipboard.writeText(t.value).then(function () { U.toast('Copied.', 'good'); }, function () { document.execCommand('copy'); U.toast('Copied.', 'good'); }); } catch (e) { document.execCommand('copy'); } };
       U.$('#btnDlLog', main).onclick = function () { U.download('study-log-' + U.today() + '.md', md, 'text/markdown'); };
+    };
+    U.$('#btnBuddy', main).onclick = function () {
+      var today = U.today(), from = U.addDays(today, -6), inW = function (iso) { var k = String(iso || '').slice(0, 10); return k >= from && k <= today; };
+      var att = d.attempts.filter(function (a) { return inW(a.date); }), acc = function (sec) { var x = att.filter(function (a) { return a.section === sec; }); return x.length ? U.pct(x.filter(function (a) { return a.correct; }).length, x.length) + '% (' + x.length + ' Q)' : '–'; };
+      var mins = 0; Object.keys(d.activity).forEach(function (k) { if (k >= from && k <= today) mins += d.activity[k] / 60; });
+      var lastMock = d.mocks.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).pop();
+      var day = G.Plan ? G.Plan.dayNum() : 0;
+      var txt = 'GRE prep, last 7 days\n' + (day >= 1 ? '• Plan: day ' + Math.min(day, G.Plan.totalDays()) + ' of ' + G.Plan.totalDays() + '\n' : '') + '• Study time: ' + Math.round(mins) + ' min\n• Quant: ' + acc('quant') + ' · Verbal: ' + acc('verbal') + '\n• Streak: ' + S.streakAlive() + ' days · words in review: ' + Object.keys(d.srs).length + '\n' + (lastMock ? '• Latest mock: V' + lastMock.verbal + ' Q' + lastMock.quant + '\n' : '') + '• Top mistake to fix: ' + ((S.topTags(25).list[0] || ['none yet'])[0]);
+      U.$('#buddyOut', main).textContent = txt;
+      try { navigator.clipboard.writeText(txt).then(function () { U.toast('Copied.', 'good'); }, function () {}); } catch (e) {}
     };
     U.$('#btnSaveSet', main).onclick = function () {
       var s = d.settings;

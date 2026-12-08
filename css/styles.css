@@ -478,3 +478,19 @@ details.solution summary { cursor: pointer; font-weight: 600; color: var(--prima
 .plan-day.deload { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 a.tab { text-decoration: none; }
+
+/* ---------- Tools and resources ---------- */
+.res-list { display: grid; gap: 10px; }
+.res-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: var(--gap); }
+.formula-table td { vertical-align: top; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+.formula-table td:first-child { font-family: var(--font-serif); }
+.hide-notes .fnote { color: transparent; }
+.mm-q { font-size: 2rem; font-weight: 700; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.good-text { color: var(--good); font-weight: 600; }
+.bad-text { color: var(--bad); font-weight: 600; }
+@media (max-width: 600px) { .formula-grid { grid-template-columns: 1fr; } }
+@media print {
+  .formula-card { break-inside: avoid; box-shadow: none; }
+  .no-print, .tabs { display: none !important; }
+}
