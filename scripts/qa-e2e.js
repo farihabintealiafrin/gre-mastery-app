@@ -24,8 +24,34 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   const go = async h => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(250); };
   const leave = async () => { await p.evaluate(() => { if (GRE.activeSession && GRE.activeSession.abort) GRE.activeSession.abort(); GRE.activeSession = null; }); };
 
+  /* 0. first-run setup, plan lengths, themes, dashboard order */
+  check('fresh browser opens first-run setup', (await p.evaluate(() => location.hash)) === '#/welcome');
+  await p.fill('#wStart', '2026-12-11'); await p.fill('#wTest', '2027-03-20'); await p.dispatchEvent('#wTest', 'change');
+  check('setup suggests a plan length from the test date', /Suggested/.test(await p.textContent('#wHint')), await p.textContent('#wHint'));
+  await p.check('input[name=wlen][value="12"]'); await p.fill('#wTQ', '160'); await p.fill('#wTV', '158');
+  await p.click('#wf button[type=submit]'); await p.waitForTimeout(300);
+  const st = await p.evaluate(() => GRE.State.data.settings);
+  check('setup saves start date, length and targets', st.onboarded && st.planStart === '2026-12-11' && st.planWeeks === 12 && st.targetQuant === '160' && st.targetVerbal === '158', JSON.stringify({ s: st.planStart, w: st.planWeeks }));
+  for (const w of [4, 8, 12, 16]) {
+    await p.evaluate(w => { GRE.State.data.settings.planWeeks = w; }, w); await go('#/plan/' + w);
+    const tabs = await p.$$eval('.tabs .tab', t => t.length - 1);
+    const end = await p.evaluate(() => GRE.Plan.endDate());
+    check('plan ' + w + ' weeks renders ' + w + ' week tabs, ends day ' + w * 7, tabs === w && end === (() => { const d = new Date(2026, 11, 11 + w * 7 - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(), tabs + ' tabs, ends ' + end);
+  }
+  await p.evaluate(() => { GRE.State.data.settings.planWeeks = 8; });
+  const themes = await p.evaluate(() => GRE.themes.map(t => t.id));
+  for (const t of themes) {
+    const r = await p.evaluate(t => { GRE.State.data.settings.theme = t; GRE.applyTheme(); const cs = getComputedStyle(document.body); return { th: document.documentElement.dataset.theme, tone: document.documentElement.dataset.tone, bg: cs.backgroundColor }; }, t);
+    check('theme ' + t + ' applies', !!r.th && (r.tone === 'light' || r.tone === 'dark'), JSON.stringify(r));
+  }
+  await p.evaluate(() => { GRE.State.data.settings.theme = 'light'; GRE.applyTheme(); });
+  await go('#/dashboard');
+  const order = await p.$$eval('#main h2', hs => hs.map(h => h.textContent.trim()));
+  check('dashboard: mock history and badges above topic mastery', order.indexOf('Mock score history') >= 0 && order.indexOf('Badges') < order.indexOf('Topic mastery') && order.indexOf('Mock score history') < order.indexOf('Topic mastery'), order.join(' | '));
+  check('dashboard greeting shows user-set target, no built-in profile', /Target: 318/.test(await p.textContent('.page-head p')));
+
   /* 1. every page */
-  const routes = ['#/dashboard', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
+  const routes = ['#/dashboard', '#/resources', '#/tools/formulas', '#/tools/mental', '#/tools/search?q=prime', '#/tools/saved', '#/welcome', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
     '#/learn/L-ARI-07', '#/learn/L-RC-07', '#/learn/L-AWA-04', '#/practice', '#/simulator', '#/vocab/study', '#/vocab/browse', '#/vocab/roots', '#/vocab/games', '#/vocab/nuance',
     '#/vocab/confusables', '#/awa/write', '#/awa/prompts', '#/awa/essays', '#/awa/guide', '#/errors', '#/progress', '#/help'];
   for (const r of routes) {
@@ -114,9 +140,21 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   await p.evaluate(() => GRE.activeSession.setElapsed(1799)); await p.waitForTimeout(1500);
   check('AWA auto-submits at 0:00 and opens self-grade', /#\/awa\/grade\//.test(await p.evaluate(() => location.hash)));
 
+  /* 4b. new tools: saved questions, weekly checkpoint save, mental math */
+  await leave(); await go('#/practice?ids=Q-ALG-0027&mode=learn');
+  await p.fill('.num-input', '4'); await p.click('[data-b="check"]'); await p.waitForTimeout(200);
+  await p.click('[data-save-q]'); await leave(); await go('#/tools/saved');
+  check('save for later appears under Tools → Saved', /Q-ALG-0027/.test(await p.$eval('#main', e => e.innerText)));
+  await go('#/plan/checkpoint'); await p.click('#saveCp'); await p.waitForTimeout(200);
+  check('weekly checkpoint saves', await p.evaluate(() => Array.isArray(GRE.State.data.checkpoints) && GRE.State.data.checkpoints.length === 1));
+  await go('#/tools/mental'); await p.click('#mmGo'); await p.waitForTimeout(100);
+  const mq = await p.textContent('#mmQ');
+  check('mental math sprint shows an item', /= \?$/.test(mq), mq);
+  await go('#/dashboard');
+
   /* 5. export → clear storage → import round trip */
   await leave(); await go('#/progress');
-  const before = await p.evaluate(() => ({ a: GRE.State.data.attempts.length, e: GRE.State.data.errors.length, es: GRE.State.data.essays.length, m: GRE.State.data.mocks.length, xp: GRE.State.data.xp }));
+  const before = await p.evaluate(() => ({ a: GRE.State.data.attempts.length, e: GRE.State.data.errors.length, es: GRE.State.data.essays.length, m: GRE.State.data.mocks.length, xp: GRE.State.data.xp, sv: Object.keys(GRE.State.data.saved).length, st: GRE.State.data.settings.planStart, w: GRE.State.data.settings.planWeeks }));
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#btnExport')]);
   const file = path.join(require('os').tmpdir(), 'gre-qa-backup.json'); await dl.saveAs(file);
   check('export file name is dated', /^gre-mastery-backup-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), dl.suggestedFilename());
@@ -128,7 +166,7 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   await p.click('#btnImport'); await p.waitForTimeout(200);
   const ok = await p.$('.modal .btn.primary'); if (ok) await ok.click();
   await p.waitForTimeout(300);
-  const after = await p.evaluate(() => ({ a: GRE.State.data.attempts.length, e: GRE.State.data.errors.length, es: GRE.State.data.essays.length, m: GRE.State.data.mocks.length, xp: GRE.State.data.xp }));
+  const after = await p.evaluate(() => ({ a: GRE.State.data.attempts.length, e: GRE.State.data.errors.length, es: GRE.State.data.essays.length, m: GRE.State.data.mocks.length, xp: GRE.State.data.xp, sv: Object.keys(GRE.State.data.saved).length, st: GRE.State.data.settings.planStart, w: GRE.State.data.settings.planWeeks }));
   check('import restores everything', JSON.stringify(before) === JSON.stringify(after), JSON.stringify(after));
   check('invalid backup is rejected', await p.evaluate(() => GRE.State.validateBackup({ app: 'other' }).length > 0));
 
