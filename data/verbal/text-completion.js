@@ -347,5 +347,169 @@ GRE.questions.push(
     A: 'Correct.', B: 'Wrong. Nostalgia is fond longing, not complaint.', C: 'Wrong. Whimsical = playful.', D: 'Wrong. Reverent = respectful.', E: 'Wrong. Phlegmatic = calm, unemotional; a list of grievances is not calm.'
   },
   likelyMistakeTags: ['Vocab unknown'], targetTimeSec: 55
+},
+{
+  id: 'Q-TC-0022', section: 'verbal', domain: 'tc', subtopic: 'tc-pivots', format: 'tc-1', difficulty: 3, trap: false, trapType: null,
+  stem: 'The scientist\'s early papers were models of {1}, but her later work, written for a popular audience, sometimes sacrificed precision for vividness.',
+  choices: ['rigor', 'whimsy', 'brevity', 'obscurity', 'flamboyance'], answer: 'A',
+  explanation: {
+    steps: ['Pivot "but": the early papers were the opposite of the later work.', 'The later work "sacrificed precision", so the early papers were precise and exacting.', 'Prediction: "precision" → rigor.'],
+    fastMethod: 'Contrast the blank with "sacrificed precision" → "precision".',
+    takeaway: 'With "but", the blank is the opposite of what follows the pivot.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Rigor = strict precision.',
+    B: 'Wrong. Whimsy (playfulness) belongs with the vivid popular work, not in contrast to it.',
+    C: 'Wrong. Brevity is unrelated to precision vs vividness.',
+    D: 'Wrong. Obscurity is a fault; "models of" signals praise.',
+    E: 'Wrong. Flamboyance fits the vivid later work, not the contrast.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed'], targetTimeSec: 50
+},
+{
+  id: 'Q-TC-0023', section: 'verbal', domain: 'tc', subtopic: 'tc-pivots', format: 'tc-1', difficulty: 4, trap: false, trapType: null,
+  stem: 'Far from being {1}, the negotiator\'s concessions were carefully calibrated: each was offered only after the other side had yielded something of equal value.',
+  choices: ['gratuitous', 'strategic', 'reciprocal', 'grudging', 'deliberate'], answer: 'A',
+  explanation: {
+    steps: ['"Far from being X" → the concessions were the opposite of X.', 'What they actually were: calibrated, given only in exchange for something.', 'Opposite: given freely, for nothing → gratuitous.'],
+    fastMethod: 'Three choices (strategic, reciprocal, deliberate) describe what the concessions WERE, so none can be the contrast.',
+    takeaway: '"Far from X, Y" means X is the opposite of Y; eliminate choices that restate Y.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Gratuitous = given freely, without return.',
+    B: 'Wrong. Strategic describes the calibrated concessions; no contrast.',
+    C: 'Wrong. Reciprocal restates "in exchange for something of equal value".',
+    D: 'Wrong. Grudging (reluctant) is not the opposite of calibrated exchange.',
+    E: 'Wrong. Deliberate agrees with "carefully calibrated".'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Vocab nuance'], targetTimeSec: 60
+},
+{
+  id: 'Q-TC-0024', section: 'verbal', domain: 'tc', subtopic: 'tc-predict', format: 'tc-1', difficulty: 2, trap: false, trapType: null,
+  stem: 'Because the documentary relied almost entirely on interviews with the director\'s close friends, critics found its portrait of him less than {1}.',
+  choices: ['impartial', 'flattering', 'lengthy', 'sympathetic', 'intimate'], answer: 'A',
+  explanation: {
+    steps: ['Cause: only friends were interviewed.', 'Effect: the portrait was "less than" something → it lacked balance.', 'Prediction: "objective" → impartial.'],
+    fastMethod: 'Friends-only sources → biased → "less than unbiased".',
+    takeaway: '"Less than X" means "not X": predict the quality the cause would destroy.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Friends-only sources make it not impartial.',
+    B: 'Wrong. Friends would make it MORE flattering.',
+    C: 'Wrong. Length has nothing to do with the sources.',
+    D: 'Wrong. Friends would make it more sympathetic.',
+    E: 'Wrong. Close friends would make it more intimate.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed'], targetTimeSec: 45
+},
+{
+  id: 'Q-TC-0025', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-2', difficulty: 3, trap: false, trapType: null,
+  stem: 'The committee\'s report was {1} in its praise of the program\'s goals but {2} about its results, noting that few of the promised improvements had materialized.',
+  choices: [['effusive', 'tepid', 'ambiguous'], ['sanguine', 'skeptical', 'ecstatic']], answer: ['A', 'E'],
+  explanation: {
+    steps: ['Second blank first (it has the clue): few improvements materialized → doubtful → skeptical.', '"but" → the first blank contrasts with skeptical: warm, generous praise → effusive.'],
+    fastMethod: 'Do the blank with the clearest clue first, then use the pivot for the other.',
+    takeaway: 'Start with the blank whose clue is explicit.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i). Effusive = gushing; contrasts with skeptical.', B: 'Wrong for (i). Tepid praise would not contrast with "but … skeptical".', C: 'Wrong for (i). "Ambiguous in its praise" does not set up the contrast.',
+    D: 'Wrong for (ii). Sanguine = optimistic; contradicts "few improvements".', E: 'Correct for (ii).', F: 'Wrong for (ii). Ecstatic is the opposite of the clue.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed'], targetTimeSec: 60
+},
+{
+  id: 'Q-TC-0026', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-2', difficulty: 4, trap: false, trapType: null,
+  stem: 'Although the novelist is often described as {1}, her letters reveal a writer who {2} every sentence, sometimes revising a single paragraph for weeks.',
+  choices: [['facile', 'meticulous', 'reclusive'], ['agonized over', 'dashed off', 'plagiarized']], answer: ['A', 'D'],
+  explanation: {
+    steps: ['Second blank: revising a paragraph for weeks → she agonized over every sentence.', '"Although" → her reputation is the opposite: writing easily, without effort → facile.'],
+    fastMethod: 'Clue for (ii) is explicit ("revising … for weeks"); reverse it for (i).',
+    takeaway: 'Trap: "meticulous" fits the letters, but "Although" demands the opposite.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i). Facile = working with (sometimes superficial) ease.', B: 'Wrong for (i). Meticulous agrees with the letters; no contrast.', C: 'Wrong for (i). Reclusive is unrelated to how she writes.',
+    D: 'Correct for (ii).', E: 'Wrong for (ii). Dashing off contradicts weeks of revision.', F: 'Wrong for (ii). Nothing suggests copying.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Vocab nuance'], targetTimeSec: 70
+},
+{
+  id: 'Q-TC-0027', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-2', difficulty: 4, trap: false, trapType: null,
+  stem: 'The new evidence did not so much {1} the theory as {2} it: the core claim survived, but several of its bolder predictions had to be abandoned.',
+  choices: [['overturn', 'corroborate', 'obscure'], ['refine', 'vindicate', 'popularize']], answer: ['A', 'D'],
+  explanation: {
+    steps: ['After the colon: the core survived but parts were dropped → the theory was adjusted, not destroyed.', '"Did not so much X as Y": Y is what happened (refine), X is the stronger thing that did not happen (overturn).'],
+    fastMethod: '"Not so much X as Y" → X is too strong, Y is accurate.',
+    takeaway: 'The colon gives the evidence; the "not so much … as" frame tells you which blank is the real result.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i). Overturn is the stronger outcome that did not happen.', B: 'Wrong for (i). Corroborate would not be contrasted with refining.', C: 'Wrong for (i). Obscure is unrelated to the colon\'s description.',
+    D: 'Correct for (ii). Keeping the core and dropping parts = refining.', E: 'Wrong for (ii). Abandoned predictions are not a vindication.', F: 'Wrong for (ii). Nothing about popularity.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Logic/argument structure'], targetTimeSec: 70
+},
+{
+  id: 'Q-TC-0028', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-3', difficulty: 5, trap: false, trapType: null,
+  stem: 'The historian\'s thesis is undeniably {1}: it overturns a century of scholarly consensus. Yet her evidence, drawn from a handful of {2} letters by writers unlike most of their contemporaries, is too {3} to bear the weight she places on it.',
+  choices: [['iconoclastic', 'derivative', 'modest'], ['representative', 'idiosyncratic', 'voluminous'], ['slender', 'robust', 'technical']], answer: ['A', 'E', 'G'],
+  explanation: {
+    steps: ['(i) The colon defines it: overturns consensus → iconoclastic.', '(ii) "writers unlike most of their contemporaries" → unusual, personal → idiosyncratic.', '(iii) "a handful" and "too … to bear the weight" → thin → slender.'],
+    fastMethod: 'Each blank has its own clue: colon for (i), "unlike most" for (ii), "handful … too … to bear the weight" for (iii).',
+    takeaway: 'In 3-blank items, find a separate clue for each blank before checking the whole sentence.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i).', B: 'Wrong for (i). Derivative = unoriginal; the opposite of overturning consensus.', C: 'Wrong for (i). A modest thesis would not overturn a century of consensus.',
+    D: 'Wrong for (ii). Contradicts "unlike most of their contemporaries".', E: 'Correct for (ii).', F: 'Wrong for (ii). "A handful" is not voluminous.',
+    G: 'Correct for (iii).', H: 'Wrong for (iii). Robust evidence could bear the weight.', I: 'Wrong for (iii). Technicality is not why evidence fails to support a claim.'
+  },
+  likelyMistakeTags: ['Vocab unknown', 'Pivot/trigger missed'], targetTimeSec: 90
+},
+{
+  id: 'Q-TC-0029', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-3', difficulty: 4, trap: false, trapType: null,
+  stem: 'Officials hoped the new regulations would {1} the industry\'s worst abuses without {2} legitimate businesses; critics, however, predicted that the rules would prove so {3} that only the largest firms could afford to comply.',
+  choices: [['curb', 'condone', 'publicize'], ['burdening', 'exempting', 'informing'], ['onerous', 'lenient', 'vague']], answer: ['A', 'D', 'G'],
+  explanation: {
+    steps: ['(i) Regulations aimed at abuses → curb (restrain) them.', '(ii) "without ___ legitimate businesses" → the harm they hoped to avoid → burdening.', '(iii) "only the largest firms could afford to comply" → costly, heavy → onerous.'],
+    fastMethod: 'The critics\' prediction (iii) is the feared version of (ii): burden → onerous.',
+    takeaway: 'Parallel structure links blanks: the critics predict exactly what the officials hoped to avoid.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i).', B: 'Wrong for (i). Regulations would not be hoped to condone abuses.', C: 'Wrong for (i). Publicizing is not the aim of regulation here.',
+    D: 'Correct for (ii).', E: 'Wrong for (ii). Exempting businesses would not be a harm to avoid.', F: 'Wrong for (ii). "Without informing" makes no sense as a hoped-for outcome.',
+    G: 'Correct for (iii).', H: 'Wrong for (iii). Lenient rules would be easy for everyone to follow.', I: 'Wrong for (iii). Vagueness does not explain why only large firms could afford compliance.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed'], targetTimeSec: 80
+},
+{
+  id: 'Q-TC-0030', section: 'verbal', domain: 'tc', subtopic: 'tc-pivots', format: 'tc-1', difficulty: 5, trap: false, trapType: null,
+  stem: 'It would be a mistake to read the senator\'s silence on the bill as {1}: she has rarely let a chance to attack a rival\'s proposal pass, so her uncharacteristic restraint more likely signals private approval.',
+  choices: ['acquiescence', 'disapproval', 'complicity', 'deference', 'candor'], answer: 'B',
+  explanation: {
+    steps: ['The author\'s view: the silence signals approval.', '"It would be a mistake to read it as X" → X is the opposite reading: disapproval.', 'Check: she usually attacks proposals she dislikes; silence = no attack = not disapproval.'],
+    fastMethod: 'Double negative: "a mistake to read as X" → the author believes not-X. The author believes approval → X = disapproval.',
+    takeaway: 'Rephrase double negatives in plain words before predicting.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Acquiescence (quiet acceptance) is close to the author\'s own reading, not the mistaken one.',
+    B: 'Correct. The mistaken reading is that silence means disapproval.',
+    C: 'Wrong. Complicity implies wrongdoing; nothing suggests it.',
+    D: 'Wrong. Deference is close to approval; it is not the rejected reading.',
+    E: 'Wrong. Silence is not candor, and candor is not the issue.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed', 'Logic/argument structure'], targetTimeSec: 70
+},
+{
+  id: 'Q-TC-0031', section: 'verbal', domain: 'tc', subtopic: 'tc-multi-blank', format: 'tc-2', difficulty: 3, trap: false, trapType: null,
+  stem: 'Once dismissed as a {1} pursuit fit only for hobbyists, amateur astronomy has become {2} to professional research: volunteers now discover a significant share of new comets.',
+  choices: [['frivolous', 'lucrative', 'rigorous'], ['peripheral', 'integral', 'antithetical']], answer: ['A', 'E'],
+  explanation: {
+    steps: ['(i) "dismissed … fit only for hobbyists" → unserious → frivolous.', '(ii) Volunteers discover many comets → essential to research → integral.'],
+    fastMethod: '"Once dismissed as X, has become Y" → X negative, Y positive.',
+    takeaway: 'Time contrasts ("once … now") are pivots too.'
+  },
+  choiceExplanations: {
+    A: 'Correct for (i).', B: 'Wrong for (i). Lucrative is not a reason to dismiss a hobby.', C: 'Wrong for (i). Rigorous is praise, not dismissal.',
+    D: 'Wrong for (ii). Peripheral contradicts "significant share".', E: 'Correct for (ii).', F: 'Wrong for (ii). Antithetical (opposed) does not fit contributing discoveries.'
+  },
+  likelyMistakeTags: ['Pivot/trigger missed'], targetTimeSec: 55
 }
 );

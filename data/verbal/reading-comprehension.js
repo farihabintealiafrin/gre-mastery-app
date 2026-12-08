@@ -450,3 +450,252 @@ GRE.questions.push(
   likelyMistakeTags: ['Logic/argument structure', 'RC scope/extreme answer'], targetTimeSec: 75
 }
 );
+
+/* ---- Added December 2026: two more passages, three more argument stimuli and 12 questions ---- */
+GRE.passages.push(
+{ id: 'P-RC-05', title: 'The resource curse', type: 'long', paragraphs: [
+  ['For several decades, economists have noted a puzzling pattern: countries rich in oil, minerals or other natural resources have often grown more slowly than countries with few such endowments.',
+   'The most influential explanation, often called the resource curse, holds that resource wealth itself causes the damage.',
+   'Booming exports drive up a country\'s currency, making its manufactured goods less competitive abroad, while easy revenue frees governments from the need to tax their citizens and therefore from the need to answer to them.'],
+  ['Yet the evidence for a curse has proved less robust than its popularity suggests.',
+   'Many early studies measured resource dependence as the share of a country\'s exports that came from oil or minerals, a figure that rises not only when resources are abundant but also when the rest of the economy is weak.',
+   'A poorly governed country with a stagnant manufacturing sector will appear highly "dependent" on its mines even if those mines are modest; in such cases, slow growth may produce dependence rather than the reverse.',
+   'When later researchers instead measured the resources themselves, such as known reserves per person, the negative relationship with growth weakened considerably and in some samples disappeared.'],
+  ['None of this shows that resource wealth is harmless.',
+   'Sudden windfalls still tempt governments into wasteful spending, and the volatility of commodity prices makes long-term planning difficult.',
+   'What the revised evidence suggests is that institutions decide whether resources become a blessing or a burden: some countries have managed large endowments prudently, while others with comparable wealth have not.',
+   'The curse, in other words, may be less a law of economics than a description of what happens when weak institutions meet sudden riches.']
+] },
+{ id: 'P-RC-06', title: 'The invisible translator', type: 'short', paragraphs: [
+  ['Reviewers of translated fiction have traditionally praised a translation by saying that it "reads as if it had been written in English."',
+   'The compliment rewards a translator for disappearing, for smoothing away whatever in the original might strike an English reader as strange.',
+   'Some translators have begun to resist this ideal, arguing that a text\'s unfamiliar rhythms and idioms are part of what it means, not obstacles to its meaning.',
+   'Their critics reply that a translation so faithful to its source that it reads awkwardly simply replaces one kind of distortion with another; the debate, then, is less about whether to alter the original than about which alterations a reader should be made to notice.']
+] },
+{ id: 'P-ARG-06', title: 'Standing desks at Kestrel', type: 'argument', paragraphs: [
+  ['After Kestrel Software gave every employee a standing desk, the number of sick days its employees took fell by 18 percent over the following year.',
+   'Kestrel\'s managers concluded that standing desks improve employee health and recommended that the company\'s other offices adopt them.']
+] },
+{ id: 'P-ARG-07', title: 'Tick-borne illness in Varn', type: 'argument', paragraphs: [
+  ['In the region of Varn, the number of reported cases of a certain tick-borne illness doubled over the past decade.',
+   'Over the same period, field surveys show that the population of the tick species that carries the illness declined by about a third.']
+] },
+{ id: 'P-ARG-08', title: 'Electric buses in Doran', type: 'argument', paragraphs: [
+  ['The city of Doran plans to replace its aging diesel buses with electric buses in order to reduce the city\'s greenhouse-gas emissions.',
+   '**In regions where electricity comes mostly from coal, an electric bus can be responsible for nearly as much emission over its lifetime as a diesel bus.**',
+   'But Doran\'s electricity supplier has committed to closing its last coal plant within three years, well before most of the new buses would be retired.',
+   '**The plan is therefore likely to reduce the city\'s emissions substantially over the life of the fleet.**']
+] }
+);
+GRE.questions.push(
+{
+  id: 'Q-RC-0028', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-05',
+  stem: 'The primary purpose of the passage is to',
+  choices: ['argue that natural resources reliably promote economic growth', 'reassess a widely accepted explanation in light of a criticism of how it was tested', 'describe how commodity booms affect the value of a country\'s currency', 'propose a new method for measuring a country\'s dependence on natural resources', 'explain why some governments manage resource wealth better than others'], answer: 'B',
+  explanation: {
+    steps: ['Map: P1 the pattern and the "curse" explanation. P2 a measurement problem weakens the evidence. P3 resources are not harmless; institutions decide the outcome.', 'The passage re-examines the curse explanation after showing how the early studies measured dependence.'],
+    fastMethod: 'Read the pivots: "Yet the evidence … has proved less robust" (P2) and "less a law of economics than …" (last line) → reassessment, not rejection.',
+    takeaway: 'A primary-purpose answer must cover the turn in the middle of the passage, not just one paragraph.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too extreme and reversed: the author says resources are not harmless and does not claim they reliably help.',
+    B: 'Correct. The curse is re-examined because of how early studies measured dependence.',
+    C: 'Wrong. Too narrow: the currency effect is one detail of the explanation in paragraph 1.',
+    D: 'Wrong. The author reports a measure later researchers used; the author proposes nothing new.',
+    E: 'Wrong. The passage says institutions matter but never explains why some are better.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0029', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-05',
+  stem: 'Which of the following can be inferred about the early studies that measured resource dependence as a share of exports?',
+  choices: ['may have mistaken a consequence of slow growth for one of its causes', 'probably overstated the strength of the link between resources and slow growth', 'were conducted mainly in countries with well-functioning institutions'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['Sentence 6: slow growth can produce "dependence" → the studies may have reversed cause and effect (A).', 'Sentence 7: with a better measure the relationship "weakened considerably" → the earlier measure made it look stronger than it is (B).', 'Nothing is said about the institutions of the countries studied (C).'],
+    fastMethod: 'For each choice, point to a sentence. A → S6, B → S7, C → no line.',
+    takeaway: 'Select-all inference answers must each be supported by a specific line.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Paragraph 2: "slow growth may produce dependence rather than the reverse".',
+    B: 'Correct. The relationship weakened when measured another way, so the early estimate was stronger than the evidence warrants.',
+    C: 'Wrong. Out of scope; the passage never describes where the studies were done.'
+  },
+  likelyMistakeTags: ['RC detail misread', 'RC scope/extreme answer'], targetTimeSec: 100
+},
+{
+  id: 'Q-RC-0030', section: 'verbal', domain: 'rc', subtopic: 'rc-select', format: 'rc-select-sentence', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-05',
+  stem: 'Select the sentence in the passage that explains how a way of measuring a variable could reverse the apparent direction of cause and effect.', answer: 5,
+  explanation: {
+    steps: ['Look for causal-direction language: "produce … rather than the reverse".', 'Sentence 6 (paragraph 2, third sentence) says a weak economy makes a country look dependent, so slow growth may cause dependence.'],
+    fastMethod: 'Keyword scan: "rather than the reverse" = reversed causation.',
+    takeaway: 'Translate the task into a signal phrase, then scan for it.'
+  },
+  choiceExplanations: {
+    S1: 'Wrong. States the observed pattern only.', S2: 'Wrong. Names the explanation.', S3: 'Wrong. Gives the mechanisms of the curse, not a measurement problem.',
+    S4: 'Wrong. A transition that announces doubt.', S5: 'Wrong. Describes the measure and why it is ambiguous, but the reversal of cause and effect is stated in the next sentence.',
+    S6: 'Correct. Slow growth may produce dependence rather than the reverse.', S7: 'Wrong. Reports what a different measure found.',
+    S8: 'Wrong. A concession.', S9: 'Wrong. Lists remaining dangers of windfalls.', S10: 'Wrong. States the role of institutions.', S11: 'Wrong. The concluding reinterpretation.'
+  },
+  likelyMistakeTags: ['RC detail misread'], targetTimeSec: 80
+},
+{
+  id: 'Q-RC-0031', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-05',
+  stem: 'The sentence "None of this shows that resource wealth is harmless" (paragraph 3) functions primarily to',
+  choices: ['concede that the curse explanation is entirely correct', 'prevent a reader from drawing a conclusion stronger than the evidence supports', 'introduce new statistical evidence for the resource curse', 'shift the discussion from economic growth to environmental damage', 'summarize the methodological criticism made in paragraph 2'], answer: 'B',
+  explanation: {
+    steps: ['Paragraph 2 weakens the evidence for the curse; a reader might conclude resources never cause harm.', 'The sentence blocks that over-reading, then lists real risks (windfalls, volatility).'],
+    fastMethod: '"None of this shows …" = a limit on the previous argument.',
+    takeaway: 'Function questions ask what a sentence DOES in the argument, not what it says.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too extreme: the author still doubts the curse is a law.',
+    B: 'Correct. It limits the conclusion drawn from paragraph 2.',
+    C: 'Wrong. No statistics follow; the next sentence gives general risks.',
+    D: 'Wrong. Out of scope: "harmless" refers to economic harm, not the environment.',
+    E: 'Wrong. It does not restate the criticism; it qualifies its implications.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 75
+},
+{
+  id: 'Q-RC-0032', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-05',
+  stem: 'The author\'s attitude toward the resource-curse explanation can best be described as',
+  choices: ['outright dismissal', 'enthusiastic endorsement', 'qualified skepticism', 'detached indifference', 'bewildered uncertainty'], answer: 'C',
+  explanation: {
+    steps: ['The author doubts the evidence ("less robust than its popularity suggests") but grants real risks ("None of this shows … harmless").', 'Doubt + concession = qualified skepticism.'],
+    fastMethod: 'Tone answers on the GRE are usually moderate; eliminate the extremes first (A, B).',
+    takeaway: 'Match both halves of the author\'s stance: the doubt and the concession.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too extreme: the author keeps part of the explanation.',
+    B: 'Wrong. Reversed: the author questions the evidence.',
+    C: 'Correct. Doubtful, with concessions.',
+    D: 'Wrong. The author takes a clear position.',
+    E: 'Wrong. The author reaches a confident reinterpretation.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer'], targetTimeSec: 60
+},
+{
+  id: 'Q-RC-0033', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-06',
+  stem: 'The critics mentioned in the last sentence would most likely agree with which of the following?',
+  choices: ['Every translation alters its original in some way.', 'Translators should always remove unfamiliar idioms.', 'Reviewers are the best judges of a translation\'s accuracy.', 'An awkward translation is more faithful than a smooth one.', 'Readers of translations rarely notice changes to the original.'], answer: 'A',
+  explanation: {
+    steps: ['The critics say an overly faithful translation "replaces one kind of distortion with another".', 'So both smooth and faithful translations distort: every translation alters the original.'],
+    fastMethod: '"One kind of distortion with another" → distortion is unavoidable.',
+    takeaway: 'Inference answers stay close to the text; a modest restatement usually wins.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Follows from "replaces one kind of distortion with another".',
+    B: 'Wrong. Too extreme ("always"); the critics only object to awkwardness.',
+    C: 'Wrong. Out of scope.',
+    D: 'Wrong. The critics deny that awkwardness is a gain in fidelity.',
+    E: 'Wrong. Not discussed; the passage is about which changes readers SHOULD notice.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'Logic/argument structure'], targetTimeSec: 80
+},
+{
+  id: 'Q-RC-0034', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-06',
+  stem: 'The final clause of the passage ("the debate, then, is less about … notice") serves primarily to',
+  choices: ['reject the position of the translators who resist the traditional ideal', 'recast a disagreement as a question of emphasis rather than of principle', 'argue that readers should be told about every change a translator makes', 'concede that reviewers have judged translations correctly', 'introduce evidence that smooth translations are more popular'], answer: 'B',
+  explanation: {
+    steps: ['Both sides accept that a translation changes the original.', 'The clause reframes the dispute: not whether to alter, but which alterations to make visible.'],
+    fastMethod: '"less about X than about Y" = a reframing.',
+    takeaway: '"Less about X than Y" signals the author\'s own interpretation of a debate.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The author takes neither side.',
+    B: 'Correct. Both sides alter the text; they differ on which changes readers notice.',
+    C: 'Wrong. Too extreme; the author does not prescribe disclosure.',
+    D: 'Wrong. Nothing endorses the reviewers.',
+    E: 'Wrong. No evidence about popularity appears.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 75
+},
+{
+  id: 'Q-RC-0035', section: 'verbal', domain: 'rc', subtopic: 'rc-select', format: 'rc-select-sentence', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-06',
+  stem: 'Select the sentence that presents a claim about what belongs to a text\'s meaning.', answer: 2,
+  explanation: {
+    steps: ['Scan for "meaning".', 'Sentence 3: unfamiliar rhythms and idioms "are part of what it means, not obstacles to its meaning".'],
+    fastMethod: 'Keyword: "part of what it means".',
+    takeaway: 'Select-in-passage: find the exact wording the task paraphrases.'
+  },
+  choiceExplanations: {
+    S1: 'Wrong. Reports a reviewers\' compliment.',
+    S2: 'Wrong. Interprets the compliment as rewarding invisibility.',
+    S3: 'Correct. Claims that strangeness is part of the meaning.',
+    S4: 'Wrong. Gives the critics\' reply and the author\'s reframing.'
+  },
+  likelyMistakeTags: ['RC detail misread'], targetTimeSec: 50
+},
+{
+  id: 'Q-RC-0036', section: 'verbal', domain: 'rc', subtopic: 'rc-argument', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-ARG-06',
+  stem: 'Which of the following, if true, most seriously weakens the managers\' conclusion?',
+  choices: ['Employees at Kestrel spend most of their working day at their desks.', 'During the same year, Kestrel began docking pay for any sick day taken without a doctor\'s note.', 'Some employees used their standing desks only while sitting.', 'Standing desks cost more than traditional desks.', 'Kestrel\'s other offices have more employees than its headquarters.'], answer: 'B',
+  explanation: {
+    steps: ['Conclusion: standing desks improved health (because sick days fell 18%).', 'Gap: sick days could fall for reasons other than better health.', 'B gives an alternative cause: employees were penalized for taking sick days, so they took fewer even if no healthier.'],
+    fastMethod: 'Before reading choices, predict an alternative cause for fewer sick days.',
+    takeaway: 'Cause-and-effect conclusions are weakened by a plausible alternative cause.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. If anything, it makes a desk effect more plausible.',
+    B: 'Correct. A new penalty explains the drop without any change in health.',
+    C: 'Wrong. "Some" is too weak to overturn the conclusion; most may have stood.',
+    D: 'Wrong. Cost is irrelevant to whether the desks improve health.',
+    E: 'Wrong. Office size does not bear on the causal claim.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 80
+},
+{
+  id: 'Q-RC-0037', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-06',
+  stem: 'Which of the following would be most useful to know in order to evaluate the managers\' argument?',
+  choices: ['Whether employees preferred standing desks to their old desks', 'Whether sick days at comparable companies without standing desks also fell during that year', 'How much Kestrel paid for the standing desks', 'How many of Kestrel\'s employees work remotely part of the week', 'Whether Kestrel\'s managers use standing desks themselves'], answer: 'B',
+  explanation: {
+    steps: ['Evaluate questions: find the fact whose answer would strengthen OR weaken the argument.', 'If similar firms also saw an 18% drop (a mild flu season, say), the desks probably did not cause it; if not, the desk explanation gains support.'],
+    fastMethod: 'Look for a control group: the same outcome without the cause.',
+    takeaway: 'For cause-and-effect arguments, the most useful evaluation is a comparison group.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Preference says nothing about health.',
+    B: 'Correct. A comparison group tests the causal claim either way.',
+    C: 'Wrong. Cost does not affect whether the desks improved health.',
+    D: 'Wrong. Partly relevant at most; it does not separate the desk effect from other causes.',
+    E: 'Wrong. Irrelevant to the employees\' health.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 80
+},
+{
+  id: 'Q-RC-0038', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-07',
+  stem: 'Which of the following, if true, most helps to explain the apparent discrepancy described above?',
+  choices: ['The illness can also be transmitted by a second, much rarer tick species.', 'Over the decade, a far more accurate test for the illness became widely available to doctors in Varn.', 'Most people who contract the illness recover fully within a month.', 'The population of Varn grew by about 5 percent over the decade.', 'Ticks of the carrier species are most active in late spring.'], answer: 'B',
+  explanation: {
+    steps: ['Paradox: fewer carrier ticks, yet twice as many REPORTED cases.', 'B: better detection means many cases that were once missed are now reported, so reported cases can rise even if infections do not.'],
+    fastMethod: 'Spot the word "reported": the gap between actual and reported cases is the classic way to resolve it.',
+    takeaway: 'Paradox answers explain how both facts can be true at once.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. A "much rarer" species is unlikely to account for a doubling.',
+    B: 'Correct. Better diagnosis raises reported cases without more infections.',
+    C: 'Wrong. Recovery does not affect how many cases are reported.',
+    D: 'Wrong. A 5% population rise cannot explain a 100% rise in cases.',
+    E: 'Wrong. Seasonality was the same throughout the decade.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 75
+},
+{
+  id: 'Q-RC-0039', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-ARG-08',
+  stem: 'In the argument, the two portions in boldface play which of the following roles?',
+  choices: ['The first is the main conclusion; the second is evidence offered in support of it.', 'The first is a consideration that weighs against the argument\'s conclusion; the second is that conclusion.', 'The first is evidence supporting the conclusion; the second is an intermediate conclusion drawn from it.', 'The first is a position the argument rejects; the second is evidence against that position.', 'Both are considerations that the argument ultimately rejects.'], answer: 'B',
+  explanation: {
+    steps: ['Find the conclusion: "therefore … likely to reduce the city\'s emissions" = the second bold, the main conclusion.', 'First bold: electric buses on coal power emit nearly as much as diesel, which cuts AGAINST the plan; the "But …" sentence then defuses it.', 'Roles: a consideration against the conclusion; the conclusion.'],
+    fastMethod: 'Label the conclusion first ("therefore"), then ask whether the other bold helps or hurts it.',
+    takeaway: 'In boldface questions, the sentence after "But" usually answers an objection raised just before it.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Reversed: the second bold is the conclusion.',
+    B: 'Correct. The first raises a problem; the argument answers it and concludes in the second.',
+    C: 'Wrong. The first does not support the conclusion.',
+    D: 'Wrong. The argument does not reject the first as false; it shows it will not apply to Doran. And the second is a conclusion, not evidence.',
+    E: 'Wrong. The argument endorses the second.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 90
+}
+);
