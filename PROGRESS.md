@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 4 Dec 2026, after the full build (steps 1–10) and QA.
+Last updated: 8 Dec 2026, after the "shareable and customizable" update (step 11) and QA.
 
 Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/verify-quant.js`. Browser QA: `node scripts/qa-e2e.js` (needs Playwright).
 
@@ -16,6 +16,20 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 - [x] 8. Diagnostic (20 Q), 8-week plan (56 days, 360 tasks, de-load every 7th day, ETS markers, weekly checkpoint), Test Simulator (exact sections, full mock with adaptive Section 2, PowerPrep entry, mock history)
 - [x] 9. Docs: README (incl. Design decisions), docs/CONTENT_GUIDE.md, STUDY_LOG.md, PROGRESS.md
 - [x] 10. QA (below)
+- [x] 11. Shareable and customizable (8 Dec 2026): personal details removed; first-run setup (plan length, start date, test date, optional targets and name, theme); plan generator for 1/2/3/4-month plans; 10 colour themes; dashboard reorder (goal tracker, mock history and badges above topic mastery); Free resources page; Tools (formula sheet, mental-math sprint, search, saved questions); study-buddy summary; 62 new original questions; fix: saving a weekly checkpoint threw an error
+
+## Step 11 checklist (requests → status)
+
+| Request | Status |
+|---|---|
+| Study starts the day after a set date | done: start date is a setting (first-run setup, Settings, Plan page); all plan dates derive from it |
+| Remove name, school, targets and other personal details | done: no profile in data, README, STUDY_LOG or UI; targets and name are optional per-browser settings |
+| Several selectable themes | done: Follow system, Light, Dark, Sepia, Ocean, Forest, Lavender, Midnight, Plum, High contrast |
+| Mock score history and badges above topic mastery | done (QA checks the order) |
+| Plan length 1, 2, 3 or 4 months | done: `GRE.buildPlan(4/8/12/16)`, chosen at setup and changeable; validator checks all four |
+| "More questions from the web" | done the legitimate way: 62 new original questions + Free resources page with checked official links (no copied questions) |
+| Research popular prep apps, brainstorm, build the useful ideas | done: see README Design decisions 18–20 |
+
 
 ## Features checklist (spec section → status)
 
@@ -37,42 +51,39 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 
 | Content | Count |
 |---|---|
-| Practice questions | 160 [150+] |
-| Quant | 96 [90+]: Arithmetic 25 [22], Algebra 25 [24], Geometry 21 [20], Data 25 [24] |
-| Quant formats | QC 31 [30+], MC-single 30 [25+], MC-multi 15 [15+], numeric 15 + fraction 5 [15+ incl. 4+ fraction] |
-| Trap QCs with plug-in tables | 16 [15+] |
+| Practice questions | 222 [150+] |
+| Quant | 128 [90+]: Arithmetic 33 [22], Algebra 33 [24], Geometry 29 [20], Data 33 [24] |
+| Quant formats | QC 40 [30+], MC-single 40 [25+], MC-multi 19 [15+], numeric 22 + fraction 7 [15+ incl. 4+ fraction] |
+| Trap QCs with plug-in tables | 19 [15+] |
 | Data Interpretation | 9 on 3 chart sets [8+ on 2–3] |
-| Verbal | 64 [60+]: TC 21 (tc-1 8, tc-2 8, tc-3 5) [20+], SE 16 [15+], RC 27 [25+] |
-| RC passages | 9 incl. 5 argument [6+, 3+ argument]; select-in-passage 3 [2+] |
-| Difficulty mix | 24% L1–2, 43% L3, 33% L4–5 [≈25/45/30] |
+| Verbal | 94 [60+]: TC 31 (tc-1 12, tc-2 12, tc-3 7) [20+], SE 24 [15+], RC 39 [25+] |
+| RC passages | 14 incl. 8 argument [6+, 3+ argument]; select-in-passage 5 [2+] |
+| Difficulty mix | 18% L1–2, 42% L3, 40% L4–5 [≈25/45/30] — skewed hard on purpose (README decision 21) |
 | Diagnostic | 10 Quant + 5 TC/SE + 5 RC [≈10/5/5], 2 own passages |
 | Lessons | 53: Quant 36, Verbal 12, AWA 5 (one per taxonomy subtopic) |
 | Vocabulary words | 1,064 [1,000+] in 58 clusters, 12 files |
 | Roots / prefixes / suffixes | 74 [60+] |
 | Sentence-fit items | 66 [60+] |
-| Confusable pairs | 54 [50+] (all pairs named in the spec included) |
+| Confusable pairs | 54 [50+] |
 | AWA prompts | 10 [10], each with model outline, nuance, counterargument, 4/5/6 notes |
-| Plan | 8 weeks, 56 days, 360 tasks |
+| Plans | 4 weeks / 214 tasks, 8 weeks / 370, 12 weeks / 556, 16 weeks / 761 |
+| Formula sheet | 8 sections, 57 rules |
+| Free resources | 15 links (9 official ETS, 5 other free, 1 community), checked Dec 2026 |
 
-## QA results (4 Dec 2026)
+## QA results (8 Dec 2026)
 
-- `node scripts/validate-data.js`: **All data files valid** (unique IDs, valid answers, an explanation for every choice, complete fields, trap plug-in tables, a lesson for every subtopic, vocab/roots/confusables/sentence-fit/AWA/plan shapes).
-- `node scripts/verify-quant.js`: **32 answer keys recomputed independently, all match** (22 of 96 practice Quant questions = 23%, seeded random sample, plus all 10 diagnostic Quant items). QC items are brute-forced over plug-in values; others are computed directly (counting by enumeration, probability by enumeration).
-- `node scripts/qa-e2e.js` (headless Chromium): **all checks passed**, no console errors or warnings:
-  - every page and all 53 lessons render;
-  - Transfer Display fills single-box numeric entry; calculator 2+3×4 = 14; 1÷0 shows Error;
-  - review screen shows not answered / marked / incomplete counts;
-  - multi-select scoring: exact set right, partial and superset wrong; fraction entry accepts equivalent fractions (e.g. 3/6 for 1/2);
-  - auto-submit at 0:00 and correct scoring of answered / unanswered / incomplete items;
-  - full simulation: AWA + sections of 12/12/15/15; 100% on Section 1 → harder Section 2, 0% → easier (average difficulty 4.2/4.1 vs 2.5/1.9); random order with each Section 1 before its Section 2;
-  - AWA word count, spellcheck off, auto-submit at 0:00 → self-grade;
-  - export → clear storage → import (replace) restores attempts, errors, essays, mocks and XP exactly; invalid backup rejected.
-- Mobile (390 px) check: no horizontal overflow on Dashboard, Plan, Simulator, AWA, Vocab, Error Log, Test Mode. Dark theme checked.
+- `node scripts/validate-data.js`: **All data files valid**, including all four plan lengths (7 × weeks days, de-load every 7th day, wind-down, wind-down, rest at the end, no mock in the last three days).
+- `node scripts/verify-quant.js`: **64 answer keys recomputed independently, all match**: all 32 new Quant questions (each by brute force or enumeration where possible, separately from the written explanation, which itself shows two methods), 22 of the original 96 (seeded sample), and all 10 diagnostic items. 54 of 128 practice Quant = 42%.
+- `node scripts/qa-e2e.js` (headless Chromium): **78 checks pass**, no console errors or warnings. New checks: fresh browser opens setup; setup suggests a length from the test date and saves start date, length and targets; 4/8/12/16-week plans render the right number of weeks and end dates; all 10 themes apply; dashboard order (mock history and badges above topic mastery); greeting uses the user's targets; Free resources and all Tools tabs render; save for later; weekly checkpoint saves; mental-math sprint; export → clear → import also restores saved questions, start date and plan length. Earlier checks (Test Mode, calculator, Transfer Display, fraction entry, multi-select scoring, auto-submit, adaptive Section 2, AWA) still pass.
+
+Earlier QA (4 Dec 2026): mobile (390 px) overflow check on all main pages; dark theme check.
 
 ## Remaining (for a later session)
 
-1. **Question bank depth for mocks.** Each full simulation uses 27 Quant + 27 Verbal questions; the bank (96 Q / 64 V) gives about 3 Quant and 2 Verbal mocks before repeats (unseen questions are used first). Add about 60 Verbal (especially RC passages and SE) and 30 Quant level 4–5 questions so weeks 7–8 mocks stay fresh.
-2. **Extend `verify-quant.js` to 100% of Quant.** It currently re-solves 23% of the bank plus the diagnostic. Every new Quant question should get a check.
-3. **Score model.** Simulator scaled scores use a simple weighted-accuracy model (README, Design decision 8). Recalibrate after the first two PowerPrep scores are entered (compare app vs PowerPrep for the same week).
-4. **Vocab clusters.** 58 clusters; a few (e.g. "Skeptical and doubtful", 6 words) are small. Optional: merge small clusters or add words so every deck has 15+.
-5. **Optional:** printable formula sheet page; per-question "report a problem" note; offline install as a PWA for phone use (would need a service worker, which does not run from file://).
+1. **Extend `verify-quant.js` to 100% of Quant.** 74 of the original 96 practice Quant questions still rely on the written two-method explanation only. Add a recomputation for each.
+2. **Easier items.** The new questions skew hard (decision 21). If the bank grows again, add level 1–2 items (especially Verbal) to bring the mix back toward 25/45/30.
+3. **More Data Interpretation.** Still 9 items on 3 chart sets; add one or two new chart sets (6–8 items) so 15-question Quant sections rarely repeat DI.
+4. **Score model.** Simulator scaled scores use a simple weighted-accuracy model (README, decision 8). Recalibrate against official POWERPREP scores once users log a few.
+5. **Vocab clusters.** 58 clusters; a few are small (e.g. "Skeptical and doubtful", 6 words). Optional: merge or grow them to 15+.
+6. **Resource links.** Re-check the Free resources links every few months (ETS moves pages); update `GRE.resourcesChecked`.
+7. **Optional:** per-question "report a problem" note; mobile screenshot check of the new setup and Tools pages on a real phone; PWA (needs a service worker, which does not run from file://).

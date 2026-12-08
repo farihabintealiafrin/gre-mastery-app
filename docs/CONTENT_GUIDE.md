@@ -32,7 +32,9 @@ Every question must be original. Official ETS material is for calibration only; 
 | `GRE.sentenceFit` | `data/vocab/sentence-fit.js` | nuance drill items |
 | `GRE.awaPrompts` | `data/awa/prompts.js` | Issue prompts with model outlines |
 | `GRE.awaRubric` | `data/awa/rubric.js` | self-grading checklist, bands, time plan |
-| `GRE.plan`, `GRE.profile` | `data/plan.js` | the 8-week plan and the learner profile |
+| `GRE.buildPlan`, `GRE.planLengths`, `GRE.plan` | `data/plan.js` | plan templates and the generator for 4/8/12/16-week plans |
+| `GRE.resources`, `GRE.resourceNotes` | `data/resources.js` | Free resources page (links, cost, what, when) |
+| `GRE.formulas` | `data/formulas.js` | Tools → Formula sheet (`{ title, rows: [[rule, note]] }`) |
 | `GRE.badges` | `data/badges.js` | badge definitions |
 | `GRE.helpContent` | `data/help.js` | Help page text |
 
@@ -237,16 +239,14 @@ Do not put `|`, backticks or `${` inside a row.
 
 ## 8. Plan (`data/plan.js`)
 
-`GRE.plan = { title, principle, defaultStart: 'YYYY-MM-DD', weeks: [ { n, title, phase, days: [ { id, day, title, type, note, tasks: [ { id, text, link, kind, ets } ] } ] } ] }`
+`GRE.buildPlan(weeks)` returns `{ title, weeksCount, totalDays, principle, weeks: [ { n, title, phase, days: [ { id, day, title, type, note, tasks: [ { id, text, link, kind, ets } ] } ] } ] }` for `weeks` = 4, 8, 12 or 16 (`GRE.planLengths` lists the options shown in setup, with label, blurb and minutes per day). `GRE.plan` is the 8-week default for tools; the app builds the length chosen in Settings. Dates are not stored in the plan: day N is `settings.planStart + (N − 1)`.
 
 * `type`: `diagnostic | study | deload | mock | review | winddown`.
-* `link`: an app hash such as `#/learn/L-ARI-01`, `#/practice?go=1&mode=learn&subtopic=ratios&count=8`, `#/simulator/section/quant-1`, `#/awa/run?p=AWA-03`, `#/vocab/nuance`; empty for offline/ETS tasks.
-* `ets: true` marks official-material tasks.
+* `link`: an app hash such as `#/learn/L-ARI-01`, `#/practice?go=1&mode=learn&subtopic=ratios&count=8`, `#/simulator/section/quant-1`, `#/awa/run?p=AWA-03`, `#/vocab/nuance`, `#/tools/mental`, `#/resources`.
+* `ets: true` marks official-material tasks (they link to the Free resources page).
 * Lesson IDs written in task text (e.g. `Quant lesson: L-ARI-01`) are replaced by the lesson title on screen.
 
-The file builds the 56 days with small helper functions so that each week's pattern is easy to change. `GRE.profile` (name, target) feeds the dashboard greeting.
-
----
+Templates you can edit without touching app code: `QUANT_MODULES` (16 Quant sub-modules), `VERBAL_STEPS` (16), `AWA_FOUNDATION` (6) and `AWA_EXTRA`, `HARD` (6 hard-drill day templates), `SPLIT` (foundation / hard / mock weeks per length) and the mock cycle in `mockDay` / `drillDay`. Rules the validator enforces for every length: exactly 7 × weeks days numbered without gaps, every 7th day a de-load day (except the last), the last three days wind-down, wind-down, rest, and no full mock in them.
 
 ## 9. Taxonomy (`data/taxonomy.js`)
 

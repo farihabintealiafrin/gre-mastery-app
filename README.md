@@ -1,6 +1,8 @@
-# GRE 335 Mastery
+# GRE Mastery
 
-An offline GRE prep web app and study game: lessons, a 160-question original practice bank, a GRE-style Test Mode with calculator and adaptive sections, an error log with mistake taxonomy, spaced-repetition vocabulary (1,064 words), an AWA writing module and an 8-week plan.
+An offline GRE prep web app and study game: lessons, a 222-question original practice bank, a GRE-style Test Mode with calculator and adaptive sections, an error log with mistake taxonomy, spaced-repetition vocabulary (1,064 words), an AWA writing module and a 1-, 2-, 3- or 4-month study plan.
+
+It is written for anyone preparing for the current (shorter) GRE General Test: nothing in it is tied to one person. On first open, a short setup asks for the plan length, start date, optional test date and optional target scores; everything stays in that browser.
 
 It is plain HTML, CSS and JavaScript: no framework, no build step, no backend, no external CDN.
 
@@ -12,12 +14,17 @@ It is plain HTML, CSS and JavaScript: no framework, no build step, no backend, n
 
 Your progress lives in the browser you use (localStorage), so use one browser, and export a backup weekly (see below).
 
+**Sharing with friends:** send them the GitHub Pages link (or the repository zip). Each person's progress, targets and settings stay in their own browser; nothing is uploaded and nobody sees anyone else's data. The Progress page has a *Study-buddy summary* that copies a short, share-safe weekly update (no name, no targets) for a study group.
+
+**Updating your copy on GitHub:** merge the pull request on GitHub, or download the repository as a zip (Code → Download ZIP) and replace your local folder. Your progress is not in the files, so updating the app never touches it.
+
 ## Features
 
 | Page | What it does |
 |---|---|
-| **Dashboard** | Today's plan with tick boxes, streak (with one rest-day freeze per week), XP and level, Quant/Verbal accuracy, vocab due, weakness tracker (subtopics under 80% with 5+ attempts) with a "Fix my weaknesses" drill, accuracy by domain, pacing vs benchmark and calculator overuse, topic mastery bars, mock score history, badges |
-| **Plan** | 8-week, 56-day calendar starting 7 Dec 2026 (changeable): baseline diagnostic, foundations (weeks 1–3), hard drills and RC (weeks 4–6), mocks and review (weeks 7–8), a de-load day every 7th day, a wind-down before the test. Every task links into a module; ETS tasks are marked. Weekly checkpoint compares this week with last (accuracy, pacing, top mistake tags) and suggests an adjustment |
+| **First-run setup** | Plan length (1, 2, 3 or 4 months), start date, optional test date (suggests the plan length that fits), optional Quant/Verbal/AWA targets, optional display name, colour theme. Re-run any time from Progress → Settings |
+| **Dashboard** | Today's plan with tick boxes, streak (with one rest-day freeze per week), XP and level, Quant/Verbal accuracy, vocab due, weakness tracker (subtopics under 80% with 5+ attempts) with a "Fix my weaknesses" drill, accuracy by domain, pacing vs benchmark and calculator overuse, goal tracker (latest mock vs your targets), mock score history and badges, then topic mastery bars |
+| **Plan** | Generated from `data/plan.js` for the length you choose: 4, 8, 12 or 16 weeks. Every plan has a baseline diagnostic, foundations, hard drills and RC, mocks with review days, a de-load day every 7th day and a 3-day wind-down before the test (no full mock the day before). Longer plans add "deepen" days (harder timed practice on the topic just learned) and cumulative reviews; the 1-month plan teaches two Quant topics a day. Start date and length are changeable on the Plan page; ticks are kept by day number. Every task links into a module; ETS tasks are marked. Weekly checkpoint compares this week with last and suggests an adjustment; a callout shows how the plan's end lines up with your test date |
 | **Learn** | 53 lessons, one per subtopic: Definition, Explanation, Key rules, 2–3 worked examples with step-by-step and fastest method, Common traps, Practice link, Takeaway |
 | **Practice** | Learning mode (instant feedback, full explanations, "I guessed" box) or timed drills; filters by section, domain, subtopic, format, difficulty, traps, charts, unseen; quick drills (QC trap set, Data Interpretation, level 4–5, arguments); weakness drill |
 | **Test Simulator** | Exact sections (Quant 12 Q/21 min and 15 Q/26 min; Verbal 12 Q/18 min and 15 Q/23 min) and a full simulation: AWA 30 min first, then the four sections in random order with section-level adaptive Section 2 (65%+ on Section 1 → harder pool). Estimated scaled scores, PowerPrep score entry, mock history |
@@ -27,7 +34,9 @@ Your progress lives in the browser you use (localStorage), so use one browser, a
 | **Vocab** | 1,064 words in 58 semantic clusters; SM-2 flashcards (Again/Hard/Good/Easy, daily due queue, 30 new/day); deck browser; 74 roots/prefixes/suffixes with quiz; games: match pairs, odd one out, 60-second synonym sprint, SE-style pick-2; nuance drill (66 sentence-fit items); 54 confusable pairs with hooks and quiz. Misses feed the error log |
 | **AWA** | 30-minute timer, plain editor with spellcheck off, live word count, autosave and resume, Cut/Paste/Undo/Redo; Outline Builder (position, nuance, counterargument, rebuttal, examples bank); self-grading checklist converted to an estimated band; 10 original annotated prompts with model outlines and 4/5/6 notes; essay library with .txt/.md export |
 | **Error Log** | Every miss or "I guessed" item gets 1–2 click tags from the taxonomy plus an optional note; filterable table; one-click redo; "retry misses older than 3 days" queue; pattern insights (top 3 tags over the last 10/25/50 misses, each with a concrete fix); manual entry for misses on official ETS material (PowerPrep, Official Guide) so they share the same tags and insights; CSV and JSON export |
-| **Progress / Backup** | Export everything to a dated JSON file; Import (validated; Merge or Replace); backup banner when the last export is over 7 days old; "Generate study log entry" (Markdown row for STUDY_LOG.md); settings |
+| **Tools** | Formula sheet (printable, with a "hide notes" self-test), 3-minute mental-math sprint (fraction↔percent, squares, powers, quick products; best score kept), search across lessons, vocabulary and questions, and saved questions (☆ Save for later in learning mode, with your own note) |
+| **Free resources** | Checked links to free official ETS material (2 free POWERPREP Online tests, Math Review, Math Conventions, Issue topic pool and scored samples, Khan Academy video map, Mini Quiz) and good free third-party material, with when to use each |
+| **Progress / Backup** | Export everything to a dated JSON file; Import (validated; Merge or Replace); backup banner when the last export is over 7 days old; "Generate study log entry" (Markdown row for STUDY_LOG.md); study-buddy summary; settings (10 colour themes, plan length, dates, targets, daily goal, practice options) |
 | **Help** | Current GRE format, Test Mode buttons and shortcuts, calculator, pacing, error log, App vs ETS material, backups, test-day checklist, scoring estimates |
 
 Keyboard shortcuts in Test Mode: **N** next, **B** back, **M** mark, **R** review. Flashcards: **Space** flips, **1–4** grade.
@@ -68,14 +77,14 @@ Progress is stored in `localStorage` under `greMastery.state.v1`. It disappears 
 
 | Content | Count | Target |
 |---|---|---|
-| Practice questions | **160** | 150+ |
-| Quant | 96 (Arithmetic 25, Algebra 25, Geometry 21, Data 25) | 90+ (22/24/20/24) |
-| Quant formats | QC 31, MC-single 30, MC-multi 15, numeric 15 + fraction 5 | 30+/25+/15+/15+ incl. 4+ fraction |
-| Trap QCs with plug-in tables | 16 | 15+ |
+| Practice questions | **222** | 150+ |
+| Quant | 128 (Arithmetic 33, Algebra 33, Geometry 29, Data 33) | 90+ (22/24/20/24) |
+| Quant formats | QC 40, MC-single 40, MC-multi 19, numeric 22 + fraction 7 | 30+/25+/15+/15+ incl. 4+ fraction |
+| Trap QCs with plug-in tables | 19 | 15+ |
 | Data Interpretation | 9 on 3 chart sets | 8+ on 2–3 sets |
-| Verbal | 64 (TC 21: 8 one-blank, 8 two-blank, 5 three-blank; SE 16; RC 27) | 60+ (20+/15+/25+) |
-| RC passages | 9 (5 argument), 3 select-in-passage items | 6+ (3+ argument), 2+ |
-| Difficulty | 24% level 1–2 · 43% level 3 · 33% level 4–5 | ≈25 / 45 / 30 |
+| Verbal | 94 (TC 31: 12 one-blank, 12 two-blank, 7 three-blank; SE 24; RC 39) | 60+ (20+/15+/25+) |
+| RC passages | 14 (8 argument), 5 select-in-passage items | 6+ (3+ argument), 2+ |
+| Difficulty | 18% level 1–2 · 42% level 3 · 40% level 4–5 | ≈25 / 45 / 30 (see Design decision 21) |
 | Diagnostic | 10 Quant + 5 TC/SE + 5 RC (2 passages) | ≈10 + 5 + 5 |
 | Lessons | 53 (36 Quant, 12 Verbal, 5 AWA) | one per subtopic |
 | Vocabulary words | 1,064 in 58 clusters | 1,000+ |
@@ -83,7 +92,8 @@ Progress is stored in `localStorage` under `greMastery.state.v1`. It disappears 
 | Sentence-fit nuance items | 66 | 60+ |
 | Confusable pairs | 54 | 50+ |
 | AWA prompts | 10, each with model outline and 4/5/6 notes | 10 |
-| Plan | 8 weeks, 56 days, 360 tasks | 8 weeks |
+| Plans | 4 weeks (214 tasks), 8 weeks (370), 12 weeks (556), 16 weeks (761) | 8 weeks |
+| Formula sheet / free resources | 8 sections, 57 rules / 15 checked links | – |
 
 `node scripts/validate-data.js` prints the live counts.
 
@@ -102,11 +112,16 @@ Choices made where the specification left room, so a later session can follow or
 9. **Adaptive Section 2.** 65% or more on Section 1 of a measure draws Section 2 from difficulty 3–5 (sorted toward 4–5); otherwise from difficulty 1–3. Unseen questions are used first. Standalone Section 2 practice lets you choose the route.
 10. **Full simulation order.** AWA first; then the four sections in random order with each measure's Section 1 before its Section 2 (the shorter GRE varies section order). Interstitial screens between sections have no timer; there are no scheduled breaks.
 11. **AWA self-grade.** A 7-item weighted checklist (12 points) maps to bands 1.0–2.5 / 3.0–3.5 / 4.0–4.5 / 5.0 / 5.5–6.0. It is deliberately strict about following task instructions, specific examples and a real concession, which separate 4 from 5. Spellcheck is off in the editor, as on the test. Cut/Paste use the editor's own clipboard, like the ETS editor.
-12. **Plan dates.** The plan starts Monday 7 Dec 2026 (the day after IELTS) and runs 56 days to 31 Jan 2027, assuming a test date in early February 2027. The start date can be changed on the Plan page. The weekly study-log row reports plan weeks.
-13. **Plan structure.** Weeks 1–3 bundle the 36 Quant lessons into 16 one-day sub-modules so that "one Quant sub-module per day" fits the 18 study days around the diagnostic and de-load days. Mocks in weeks 7–8: app simulation (day 43), PowerPrep (day 46), app simulation (day 50), PowerPrep (day 52), each followed by a review day; days 54–56 are wind-down with no mock the day before the test.
+12. **Plan dates.** The start date is a user setting chosen in first-run setup (default: tomorrow) and changeable on the Plan page; every date in the calendar derives from it. Older saved data that still had the original fixed start date (7 Dec 2026) is treated as "not chosen yet", so setup asks again.
+13. **Plan structure and lengths.** `GRE.buildPlan(weeks)` in `data/plan.js` builds the calendar from templates: 16 Quant sub-modules, 16 Verbal steps, 6 AWA steps, 6 hard-drill templates and a mock cycle. Phase split (foundations / hard drills / mocks) is 2/1/1 weeks for 1 month, 3/3/2 for 2 months, 5/4/3 for 3 months and 7/6/3 for 4 months. Short plans merge topics into one day; long plans add a "deepen" day after a topic and then cumulative reviews. Mocks alternate in-app simulation and official ETS tests, each followed by a review day; the 2 free POWERPREP tests are scheduled first, later official mocks are marked optional (POWERPREP PLUS is paid). Every 7th day is de-load and the last 3 days are always wind-down, wind-down, rest. `validate-data.js` checks all four lengths.
 14. **Diagnostic.** 20 questions in one 34-minute Test Mode block (10 Quant first, then Verbal), kept out of the practice bank so the baseline is not seen in practice.
-15. **Accessibility.** Semantic landmarks, labelled controls, focus management in modals, `aria-live` timers and counts, keyboard shortcuts, reduced-motion friendly; light/dark theme follows the system unless set.
-16. **Content originality.** All questions, passages, examples, prompts and outlines were written for this app. ETS material is referenced only as calibration (tasks marked ETS).
+15. **Accessibility.** Semantic landmarks, labelled controls, focus management in modals, `aria-live` timers and counts, keyboard shortcuts, reduced-motion friendly; 10 colour themes (Follow system, Light, Dark, Sepia, Ocean, Forest, Lavender, Midnight, Plum, High contrast); each theme only overrides CSS variables, and a `data-tone` attribute carries the light/dark base so dark-mode contrast fixes apply to every dark theme.
+16. **Content originality.** All questions, passages, examples, prompts and outlines were written for this app. ETS material is referenced only as calibration (tasks marked ETS). Asked to add "questions from the web", we did not copy any: ETS and commercial questions are copyrighted, and the project rules forbid it. Instead we wrote 62 more original questions in the real style and added a Free resources page that links to the legitimate free sources.
+17. **Shareable by default.** No name, school, target or date is built in. Targets and a display name are optional settings stored only in the browser; the dashboard shows "Set your target scores" until they are set. The study-buddy summary deliberately leaves out name and targets.
+18. **Research: what popular GRE prep products offer (Dec 2026).** Magoosh: video lessons, curated 1-/3-/6-month schedules, score prediction, free vocab flashcards. GregMat: structured study plans, "Vocab Mountain", strategy videos, many quizzes. Manhattan Prep: drills, flashcards, large question bank, harder-than-real practice tests. Target Test Prep: personalised plan, custom quiz builder, easy/medium/hard practice, analytics. Kaplan: customisable Qbank, detailed score reports. Achievable: spaced-repetition review, interactive planner, vocab memory tracking. ETS: 2 free POWERPREP tests, Math Review, Issue pool. (Sources: provider pages and comparison guides; see the Free resources page for links.)
+19. **Brainstorm (tutor and student view, three rounds).** *Tutor:* Are students choosing a plan length that fits their test date? (→ test-date-aware setup and end-date callout.) Do they over-rely on the calculator? (→ mental-math sprint.) Do they forget formulas under pressure? (→ formula sheet with self-test.) Are they using official tests at the right time? (→ resources page tied to plan tasks; free POWERPREP saved for the mock phase.) Do mocks repeat questions? (→ 62 new questions, mostly level 3–5.) *Student:* "How far am I from my goal?" (→ goal tracker.) "Where was that lesson about remainders?" (→ search.) "I want to revisit a clever question." (→ save for later with a note.) "My friends and I want to keep each other going." (→ study-buddy summary.) "This looks the same every day." (→ 10 themes.) "I only have a month / I have four months." (→ plan generator.)
+20. **Built vs not built.** Built: everything in decision 19. Not built (needs a server, accounts or paid licences, or does not work from `file://`): video lessons, live classes, AI essay scoring, cross-device sync, leaderboards between friends, a service-worker PWA, official ETS questions.
+21. **Difficulty mix.** The new questions are mostly level 3–5, because the earlier bank ran short of hard items for the adaptive Section 2 and the mock phase. The bank is now 18% / 42% / 40% (level 1–2 / 3 / 4–5) against the ≈25 / 45 / 30 target; the easier pool is still large enough for the easier Section 2 route (difficulty 1–3: 133 questions).
 
 ## Adding content
 
