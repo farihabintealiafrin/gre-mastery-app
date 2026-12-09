@@ -17,7 +17,7 @@ GRE.resources = [
   ] },
   { group: 'Free practice from other providers', items: [
     { name: 'Khan Academy', url: 'https://www.khanacademy.org/', cost: 'Free', what: 'General math courses (pre-algebra to statistics). Not GRE-specific, but excellent for rebuilding a weak foundation topic.', when: 'Concept gaps' },
-    { name: 'GregMat', url: 'https://www.gregmat.com/', cost: 'Free resources + low-cost membership', what: 'Free full-length practice test, a free day-by-day study plan, "Vocab Mountain", and many free strategy videos on the YouTube channel (youtube.com/@gregmattesting).', when: 'Strategy videos and extra vocab' },
+    { name: 'GregMat', url: 'https://www.gregmat.com/', cost: 'Free account; GregMat+ $11.99/month (Dec 2026)', what: 'Free full-length practice test, a free day-by-day study plan, "Vocab Mountain", and many free strategy videos on the YouTube channel (youtube.com/@gregmattesting).', when: 'Strategy videos and extra vocab' },
     { name: 'Magoosh vocabulary flashcards', url: 'https://gre.magoosh.com/flashcards/vocabulary', cost: 'Free', what: 'About 1,000 GRE words as online flashcards. A second deck if you finish the one here.', when: 'Vocab, any phase' },
     { name: 'Magoosh free practice test', url: 'https://gre.magoosh.com/practice_tests/free', cost: 'Free', what: 'A free full-length practice test with explanations.', when: 'Extra mock if you run out of official tests' },
     { name: 'Manhattan Prep free practice test', url: 'https://www.manhattanprep.com/gre/free-gre-practice-test/', cost: 'Free with an account', what: 'One free full-length adaptive test plus free flashcards. Known for being harder than the real Quant; good for stamina, not for predicting your score.', when: 'Mock phase, optional' }

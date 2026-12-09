@@ -29,8 +29,17 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   await p.fill('#wStart', '2026-12-11'); await p.fill('#wTest', '2027-03-20'); await p.dispatchEvent('#wTest', 'change');
   check('setup suggests a plan length from the test date', /Suggested/.test(await p.textContent('#wHint')), await p.textContent('#wHint'));
   await p.check('input[name=wlen][value="12"]'); await p.fill('#wTQ', '160'); await p.fill('#wTV', '158');
+  await p.check('input[name=mybook][value="m5lb"]'); await p.check('input[name=mybook][value="ets-vpq"]');
   await p.click('#wf button[type=submit]'); await p.waitForTimeout(300);
   const st = await p.evaluate(() => GRE.State.data.settings);
+  check('setup saves the books you own', JSON.stringify(st.books) === '["ets-vpq","m5lb"]' || JSON.stringify(st.books.slice().sort()) === '["ets-vpq","m5lb"]', JSON.stringify(st.books));
+  await go('#/plan/1');
+  const bookTxt = await p.$eval('#main', e => e.innerText);
+  check('plan shows chapter tasks for owned books', /Book \(Manhattan 5 lb\): ch\. 13 Divisibility & Primes/.test(bookTxt) && (await p.$$('.pill.book')).length > 0);
+  check('plan schedules ETS Verbal practice-question sets as calibration', /ETS Verbal Practice Questions\): ch\. 4 Text Completion, Practice Set 1 \(Easy\)/.test(await p.$eval('#main', e => e.innerText)));
+  await p.evaluate(() => { GRE.State.data.settings.books = []; });
+  await go('#/plan/3'); await go('#/plan/1');
+  check('no book tasks when no books are ticked', (await p.$$('.pill.book')).length === 0);
   check('setup saves start date, length and targets', st.onboarded && st.planStart === '2026-12-11' && st.planWeeks === 12 && st.targetQuant === '160' && st.targetVerbal === '158', JSON.stringify({ s: st.planStart, w: st.planWeeks }));
   for (const w of [4, 8, 12, 16]) {
     await p.evaluate(w => { GRE.State.data.settings.planWeeks = w; }, w); await go('#/plan/' + w);
@@ -53,7 +62,7 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   /* 1. every page */
   const routes = ['#/dashboard', '#/resources', '#/tools/formulas', '#/tools/mental', '#/tools/search?q=prime', '#/tools/saved', '#/welcome', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
     '#/learn/L-ARI-07', '#/learn/L-RC-07', '#/learn/L-AWA-04', '#/practice', '#/simulator', '#/vocab/study', '#/vocab/browse', '#/vocab/roots', '#/vocab/games', '#/vocab/nuance',
-    '#/vocab/confusables', '#/awa/write', '#/awa/prompts', '#/awa/essays', '#/awa/guide', '#/errors', '#/progress', '#/help'];
+    '#/vocab/confusables', '#/awa/write', '#/awa/prompts', '#/awa/essays', '#/awa/guide', '#/errors', '#/progress', '#/help', '#/feedback'];
   for (const r of routes) {
     await go(r);
     const t = await p.$eval('#main', e => e.innerText);
@@ -143,10 +152,21 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   /* 4b. new tools: saved questions, weekly checkpoint save, mental math */
   await leave(); await go('#/practice?ids=Q-ALG-0027&mode=learn');
   await p.fill('.num-input', '4'); await p.click('[data-b="check"]'); await p.waitForTimeout(200);
+  check('explanation offers "Report a problem with this question"', !!(await p.$('a[href="#/feedback?q=Q-ALG-0027"]')));
   await p.click('[data-save-q]'); await leave(); await go('#/tools/saved');
   check('save for later appears under Tools → Saved', /Q-ALG-0027/.test(await p.$eval('#main', e => e.innerText)));
   await go('#/plan/checkpoint'); await p.click('#saveCp'); await p.waitForTimeout(200);
   check('weekly checkpoint saves', await p.evaluate(() => Array.isArray(GRE.State.data.checkpoints) && GRE.State.data.checkpoints.length === 1));
+  await leave(); await p.evaluate(() => { GRE.State.data.settings.displayName = 'QA Person'; }); await go('#/feedback?q=Q-ALG-0027');
+  check('feedback page prefills the question', (await p.inputValue('#fbWhere')) === 'Question Q-ALG-0027' && (await p.inputValue('#fbType')) === 'question-error');
+  await p.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; }; });
+  await p.fill('#fbTitle', 'Typo in step 2'); await p.fill('#fbMsg', 'Step 2 says 3x but means 2x.');
+  await p.click('#fbForm button[type=submit]'); await p.waitForTimeout(100);
+  const fbUrl = await p.evaluate(() => window.__opened[0] || '');
+  check('feedback opens a prefilled GitHub issue', /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new\?title=%5BFeedback%5D%20Typo%20in%20step%202&body=.*Q-ALG-0027.*Step%202%20says/.test(fbUrl), fbUrl.slice(0, 160));
+  check('feedback text carries no personal settings', !/QA Person|Target/.test(decodeURIComponent(fbUrl)));
+  await go('#/errors?add=1');
+  check('error log ?add=1 opens the book/ETS miss form', await p.$eval('#extBox', e => e.open));
   await go('#/tools/mental'); await p.click('#mmGo'); await p.waitForTimeout(100);
   const mq = await p.textContent('#mmQ');
   check('mental math sprint shows an item', /= \?$/.test(mq), mq);

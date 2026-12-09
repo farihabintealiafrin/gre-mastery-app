@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 8 Dec 2026, after the "shareable and customizable" update (step 11) and QA.
+Last updated: 9 Dec 2026, after the "feedback, my books and plan upgrades" update (step 12) and QA.
 
 Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/verify-quant.js`. Browser QA: `node scripts/qa-e2e.js` (needs Playwright).
 
@@ -17,6 +17,17 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 - [x] 9. Docs: README (incl. Design decisions), docs/CONTENT_GUIDE.md, STUDY_LOG.md, PROGRESS.md
 - [x] 10. QA (below)
 - [x] 11. Shareable and customizable (8 Dec 2026): personal details removed; first-run setup (plan length, start date, test date, optional targets and name, theme); plan generator for 1/2/3/4-month plans; 10 colour themes; dashboard reorder (goal tracker, mock history and badges above topic mastery); Free resources page; Tools (formula sheet, mental-math sprint, search, saved questions); study-buddy summary; 62 new original questions; fix: saving a weekly checkpoint threw an error
+
+- [x] 12. Feedback, my books, plan upgrades (9 Dec 2026): Feedback page + "Report a problem with this question" (prefilled GitHub issue or copy text) and an issue template; "My books" setting (11 books) that adds chapter-referenced Book tasks to every plan length, ETS practice books scheduled easy → hard as calibration; checkpoint mocks in the hard-drill phase of 2–4-month plans; Help: Section 1 priority and the three-pass method; Error Log: log misses from books, opened straight from Book tasks
+
+## Step 12 checklist (requests → status)
+
+| Request | Status |
+|---|---|
+| Friends can leave comments and suggestions | done: Feedback page, per-question report link, GitHub issue template (README decision 22) |
+| Use my downloaded books and AI notes to improve the app | done: books referenced by chapter in the plan (decision 23); strategy ideas adopted or rejected with reasons (decision 24). Not done: copying their questions, passages or word lists (copyright; public repo). Word Smart PDFs are scanned images with no text, so only the title is referenced |
+| Is GregMat worth it? | answered in the thread; GregMat stays an optional resource (decision 25) |
+| Make the plan as strong as possible | done: book tasks, ETS calibration ladder, checkpoint mocks, three-pass strategy |
 
 ## Step 11 checklist (requests → status)
 
@@ -70,6 +81,12 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 | Formula sheet | 8 sections, 57 rules |
 | Free resources | 15 links (9 official ETS, 5 other free, 1 community), checked Dec 2026 |
 
+## QA results (9 Dec 2026, step 12)
+
+- `validate-data.js`: all valid. New checks: every book id in `GRE.bookMap`/`GRE.bookPriority` is known; each plan length builds with no books, all books and ETS-only books, with unique task ids, and owning books never shifts ordinary task ids. Book tasks with every book ticked: 48 (1 month), 89 (2 months), 125 (3 months), 169 (4 months).
+- `verify-quant.js`: 64 keys, all match (no Quant items changed).
+- `qa-e2e.js`: **87 checks pass**, no console errors. New: setup saves ticked books; the plan shows Manhattan chapter and ETS Verbal Easy-set tasks; none when no books are ticked; Feedback page renders, prefills a question ID, and opens a GitHub new-issue URL with title and body and no personal settings; the per-question report link; `#/errors?add=1` opens the book/ETS miss form.
+
 ## QA results (8 Dec 2026)
 
 - `node scripts/validate-data.js`: **All data files valid**, including all four plan lengths (7 × weeks days, de-load every 7th day, wind-down, wind-down, rest at the end, no mock in the last three days).
@@ -86,4 +103,5 @@ Earlier QA (4 Dec 2026): mobile (390 px) overflow check on all main pages; dark 
 4. **Score model.** Simulator scaled scores use a simple weighted-accuracy model (README, decision 8). Recalibrate against official POWERPREP scores once users log a few.
 5. **Vocab clusters.** 58 clusters; a few are small (e.g. "Skeptical and doubtful", 6 words). Optional: merge or grow them to 15+.
 6. **Resource links.** Re-check the Free resources links every few months (ETS moves pages); update `GRE.resourcesChecked`.
-7. **Optional:** per-question "report a problem" note; mobile screenshot check of the new setup and Tools pages on a real phone; PWA (needs a service worker, which does not run from file://).
+7. **Book map.** Chapter numbers come from the editions listed in `data/books.js` (Manhattan 5 lb 4th ed., Kaplan Prep Plus 2024, ETS practice books). If someone owns another edition, add it as a separate book rather than changing these.
+8. **Optional:** mobile screenshot check of the new setup and Tools pages on a real phone; PWA (needs a service worker, which does not run from file://).

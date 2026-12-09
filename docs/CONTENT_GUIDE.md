@@ -33,6 +33,8 @@ Every question must be original. Official ETS material is for calibration only; 
 | `GRE.awaPrompts` | `data/awa/prompts.js` | Issue prompts with model outlines |
 | `GRE.awaRubric` | `data/awa/rubric.js` | self-grading checklist, bands, time plan |
 | `GRE.buildPlan`, `GRE.planLengths`, `GRE.plan` | `data/plan.js` | plan templates and the generator for 4/8/12/16-week plans |
+| `GRE.books`, `GRE.bookMap`, `GRE.bookPriority` | `data/books.js` | prep books (titles, chapter names only) and where each fits in the plan |
+| `GRE.feedbackConfig` | `data/feedback.js` | repository and feedback types for the Feedback page |
 | `GRE.resources`, `GRE.resourceNotes` | `data/resources.js` | Free resources page (links, cost, what, when) |
 | `GRE.formulas` | `data/formulas.js` | Tools → Formula sheet (`{ title, rows: [[rule, note]] }`) |
 | `GRE.badges` | `data/badges.js` | badge definitions |
@@ -246,7 +248,9 @@ Do not put `|`, backticks or `${` inside a row.
 * `ets: true` marks official-material tasks (they link to the Free resources page).
 * Lesson IDs written in task text (e.g. `Quant lesson: L-ARI-01`) are replaced by the lesson title on screen.
 
-Templates you can edit without touching app code: `QUANT_MODULES` (16 Quant sub-modules), `VERBAL_STEPS` (16), `AWA_FOUNDATION` (6) and `AWA_EXTRA`, `HARD` (6 hard-drill day templates), `SPLIT` (foundation / hard / mock weeks per length) and the mock cycle in `mockDay` / `drillDay`. Rules the validator enforces for every length: exactly 7 × weeks days numbered without gaps, every 7th day a de-load day (except the last), the last three days wind-down, wind-down, rest, and no full mock in them.
+Templates you can edit without touching app code: `QUANT_MODULES` (16 Quant sub-modules), `VERBAL_STEPS` (16), `AWA_FOUNDATION` (6) and `AWA_EXTRA`, `HARD` (6 hard-drill day templates), `SPLIT` (foundation / hard / mock weeks per length) and the mock cycle in `mockDay` / `drillDay`. **Books.** `GRE.buildPlan(weeks, { books: ['m5lb', 'ets-vpq', …] })` adds tasks with `kind: 'book'` and `book: <id>` for owned books; their ids are `D12-b1`, `D12-b2`… so plain task ids never change. To add a book: add an entry to `GRE.books` (`id, short, title, group, role, warn`), then its chapters to `GRE.bookMap.quant[i]` (same order as `QUANT_MODULES`), `bookMap.verbal.tc|se|rc|arg`, `hardQuant`, `hardVerbal`, `awa` or `vocab`, and its id to the right list in `GRE.bookPriority`. List chapter names and numbers only, never questions or passages. The validator checks that every id in the map is a known book and that owning books does not shift other task ids.
+
+Rules the validator enforces for every length: exactly 7 × weeks days numbered without gaps, every 7th day a de-load day (except the last), the last three days wind-down, wind-down, rest, and no full mock in them.
 
 ## 9. Taxonomy (`data/taxonomy.js`)
 

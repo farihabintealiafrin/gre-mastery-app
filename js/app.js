@@ -198,7 +198,8 @@ window.GRE = window.GRE || {};
       '<div class="field"><label for="setStart">Plan start date</label><input type="date" id="setStart" value="' + U.esc(d.settings.planStart) + '"></div>' +
       '<div class="field"><label for="setTest">Test date (optional)</label><input type="date" id="setTest" value="' + U.esc(d.settings.testDate) + '"></div>' +
       '<div class="field"><label for="setGoal">Daily study goal (minutes)</label><input type="number" min="15" max="480" id="setGoal" value="' + d.settings.dailyGoalMin + '"></div>' +
-      '</div><h3>Practice</h3><div class="grid grid-3">' +
+      '</div><h3>My books</h3>' + G.booksPicker(d.settings.books) +
+      '<h3>Practice</h3><div class="grid grid-3">' +
       '<div class="field"><label for="setNew">New vocab words per day</label><input type="number" min="0" max="100" id="setNew" value="' + d.settings.newPerDay + '"></div>' +
       '<div class="field"><label for="setTwo">"2-minute rule" prompt after (seconds)</label><input type="number" min="45" max="600" id="setTwo" value="' + d.settings.twoMinSec + '"></div>' +
       '<div class="field"><label class="row"><input type="checkbox" id="setTwoOn" ' + (d.settings.twoMinOn ? 'checked' : '') + '> Show the 2-minute prompt</label>' +
@@ -245,6 +246,7 @@ window.GRE = window.GRE || {};
       s.displayName = U.$('#setName', main).value.trim().slice(0, 40);
       s.targetQuant = clampScore(U.$('#setTQ', main).value, 130, 170); s.targetVerbal = clampScore(U.$('#setTV', main).value, 130, 170); s.targetAwa = clampScore(U.$('#setTA', main).value, 0, 6);
       s.planWeeks = parseInt(U.$('#setWeeks', main).value, 10) || 8;
+      s.books = G.readBooks(main);
       s.dailyGoalMin = Math.max(15, Math.min(480, parseInt(U.$('#setGoal', main).value, 10) || 105));
       s.newPerDay = Math.max(0, Math.min(100, parseInt(U.$('#setNew', main).value, 10) || 0));
       s.twoMinSec = Math.max(45, Math.min(600, parseInt(U.$('#setTwo', main).value, 10) || 120));
@@ -266,6 +268,20 @@ window.GRE = window.GRE || {};
     return parts.length ? (tot ? tot + ' (' + parts.join(' · ') + ')' : parts.join(' · ')) : '';
   };
 
+  /* ---------- "My books": tick owned prep books; the plan adds chapter tasks for them ---------- */
+  G.booksPicker = function (sel) {
+    sel = sel || []; var groups = {};
+    (G.books || []).forEach(function (b) { (groups[b.group] = groups[b.group] || []).push(b); });
+    return '<p class="small muted">Tick the books you own. The plan then adds a "Book" task on the right days that names the chapter to do. Nothing from the books is copied into the app.</p><div class="books-picker">' +
+      Object.keys(groups).map(function (g) {
+        return '<fieldset class="books-group"><legend>' + U.esc(g) + '</legend>' + groups[g].map(function (b) {
+          return '<label class="book-opt"><input type="checkbox" name="mybook" value="' + b.id + '"' + (sel.indexOf(b.id) >= 0 ? ' checked' : '') + '> <span><b>' + U.esc(b.title) + '</b><br><span class="tiny muted">' + U.esc(b.role) + '</span>' +
+            (b.warn ? '<br><span class="tiny warn-text">⚠ ' + U.esc(b.warn) + '</span>' : '') + '</span></label>';
+        }).join('') + '</fieldset>';
+      }).join('') + '</div>';
+  };
+  G.readBooks = function (root) { return Array.prototype.map.call(root.querySelectorAll('input[name=mybook]:checked'), function (c) { return c.value; }); };
+
   /* ---------- First-run setup ---------- */
   G.Views.welcome = function (main) {
     var s = S.data.settings, tomorrow = U.addDays(U.today(), 1);
@@ -280,7 +296,8 @@ window.GRE = window.GRE || {};
       '<div class="field"><label for="wTV">Verbal (130–170)</label><input type="number" min="130" max="170" id="wTV" value="' + U.esc(s.targetVerbal) + '"></div>' +
       '<div class="field"><label for="wTA">AWA (0–6)</label><input type="number" min="0" max="6" step="0.5" id="wTA" value="' + U.esc(s.targetAwa) + '"></div>' +
       '<div class="field"><label for="wName">Name for greetings (optional)</label><input type="text" id="wName" maxlength="40" value="' + U.esc(s.displayName) + '"></div></div>' +
-      '<h2>4. Pick a look</h2>' + G.themePicker(s.theme) +
+      '<h2>4. Books you own (optional)</h2>' + G.booksPicker(s.books) +
+      '<h2>5. Pick a look</h2>' + G.themePicker(s.theme) +
       '<p style="margin-top:16px"><button class="btn primary" type="submit">Build my plan →</button></p></form>';
     var f = U.$('#wf', main);
     G.bindThemePicker(main);
@@ -300,6 +317,7 @@ window.GRE = window.GRE || {};
       s.planStart = U.$('#wStart', main).value || tomorrow; s.testDate = U.$('#wTest', main).value;
       s.targetQuant = clampScore(U.$('#wTQ', main).value, 130, 170); s.targetVerbal = clampScore(U.$('#wTV', main).value, 130, 170); s.targetAwa = clampScore(U.$('#wTA', main).value, 0, 6);
       s.displayName = U.$('#wName', main).value.trim().slice(0, 40);
+      s.books = G.readBooks(main);
       s.onboarded = true; S.save(true);
       U.toast('Plan ready: ' + G.Plan.lengthLabel() + ' starting ' + U.parseDate(s.planStart).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.', 'good');
       G.navigate('#/plan');
@@ -340,7 +358,7 @@ window.GRE = window.GRE || {};
     S.on('change', renderTopStats); S.on('attempt', renderTopStats);
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', '#/dashboard');
-    if (!S.data.settings.onboarded && !/^#\/(welcome|help|resources)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
+    if (!S.data.settings.onboarded && !/^#\/(welcome|help|resources|feedback)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
     lastHash = location.hash;
     route();
   }

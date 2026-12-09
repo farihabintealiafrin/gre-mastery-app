@@ -10,8 +10,10 @@ window.GRE = window.GRE || {};
   var cache = { n: null, plan: null };
   function plan() {
     var n = (S.data && S.data.settings.planWeeks) || 8;
+    var books = ((S.data && S.data.settings.books) || []).slice().sort();
     if (!G.buildPlan) return G.plan || { weeks: [] };
-    if (cache.n !== n) { cache.n = n; cache.plan = G.buildPlan(n); }
+    var key = n + '|' + books.join(',');
+    if (cache.n !== key) { cache.n = key; cache.plan = G.buildPlan(n, { books: books }); }
     return cache.plan;
   }
   Plan.plan = plan;
@@ -34,6 +36,7 @@ window.GRE = window.GRE || {};
     return '<ul class="task-list">' + d.tasks.map(function (t) {
       return '<li class="task' + (isDone(t) ? ' done' : '') + '"><label><input type="checkbox" data-task="' + t.id + '"' + (isDone(t) ? ' checked' : '') + '> <span>' + taskText(t) + '</span></label>' +
         (t.ets ? ' <span class="pill ets" title="Official ETS material">ETS</span>' : '') +
+        (t.kind === 'book' ? ' <span class="pill book" title="From a book you own (Settings → My books). Log misses in the Error Log.">Book</span>' : '') +
         (t.link ? ' <a class="small" href="' + U.esc(t.link) + '">' + (compact ? 'Go' : 'Open') + ' →</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -152,7 +155,8 @@ window.GRE = window.GRE || {};
       '<div class="row"><label for="plen" class="small">Plan length</label><select id="plen">' + (G.planLengths || []).map(function (o) { return '<option value="' + o.weeks + '"' + (o.weeks === P.weeks.length ? ' selected' : '') + '>' + U.esc(o.label) + '</option>'; }).join('') + '</select>' +
       '<label for="pstart" class="small">Start date</label><input type="date" id="pstart" value="' + Plan.start() + '"></div></div>' +
       testDateNote() +
-      '<div class="callout ets small"><b>' + U.esc(P.principle || '') + '</b> Tasks marked <span class="pill ets">ETS</span> use official material (PowerPrep Online, the Official Guide and official practice books).</div>' +
+      '<div class="callout ets small"><b>' + U.esc(P.principle || '') + '</b> Tasks marked <span class="pill ets">ETS</span> use official material (PowerPrep Online, the Official Guide and official practice books). ' +
+        ((S.data.settings.books || []).length ? 'Tasks marked <span class="pill book">Book</span> name a chapter in a book you own; log those misses in the Error Log.' : 'Own prep books? Tick them in <a href="#/progress">Progress → Settings → My books</a> and the plan names the chapter to do each day.') + '</div>' +
       '<div class="tabs" role="tablist">' + P.weeks.map(function (w) { return '<a role="tab" class="tab' + (w.n === showWeek ? ' active' : '') + '" aria-selected="' + (w.n === showWeek) + '" href="#/plan/' + w.n + '">W' + w.n + (w.n === cw ? ' •' : '') + '</a>'; }).join('') +
       '<a role="tab" class="tab' + (showWeek === null ? ' active' : '') + '" href="#/plan/checkpoint">Weekly checkpoint</a></div>';
     if (showWeek === null) {

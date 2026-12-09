@@ -30,6 +30,19 @@ GRE.helpContent = {
         '**2-minute rule**: past 2:00 on a question a small prompt asks "Flag it and move on?". The app records whether you moved on. Change the threshold in Progress/Backup → Settings.',
         'After each set: time vs benchmark chart, time sinks (over 2× benchmark), and an accuracy-vs-time grid: fast & wrong = careless, slow & right = needs speed, slow & wrong = concept gap.'
       ] },
+    { title: 'Section strategy: Section 1 first, three passes',
+      body: 'Each measure is adaptive by section: how well you do in Section 1 decides whether Section 2 is the easier or the harder version, and only the harder version reaches the top of the 130–170 scale. So **Section 1 accuracy matters most**: slow down there, re-check QC cases and reread TC sentences before you submit. ETS does not publish the exact cut-off (numbers quoted online are estimates; the app uses 65%).',
+      list: [
+        '**Pass 1**: go through the whole section answering everything you can do with confidence (about 1 minute each). Anything that will take more than about 2 minutes: pick a provisional answer, Mark it and move on.',
+        '**Pass 2**: open the Review screen and return to the marked questions, easiest-looking first.',
+        '**Pass 3** (last 1–2 minutes): make sure no question is blank. There is no penalty for wrong answers, so a blank is always a lost point.',
+        'Every question in a section is worth the same. A hard question you skip costs no more than an easy one you rush and miss.',
+        'Use the calculator only when arithmetic is truly messy; estimation and number sense are faster on most GRE questions.'
+      ] },
+    { title: 'My books and calibration',
+      body: 'Tick the prep books you own in **Progress → Settings → My books** (or at first-run setup). The plan then adds "Book" tasks naming the chapter to do on that day: a drill-book chapter for each Quant topic, the matching ETS Math Review section, ETS practice-question chapters as calibration, verbal method chapters, and mixed sets in the mock weeks. Nothing from the books is copied into the app. Log every book or ETS miss under **Error Log → Log a miss from official ETS material or a book** so it shows up in your mistake patterns. Pre-2023 books are marked: skip their Argument-essay chapters and ignore their old section lengths and timings.' },
+    { title: 'Feedback',
+      body: 'The **Feedback** page (and "Report a problem with this question" under each explanation) turns your comment into a public GitHub issue on the app\'s repository, so the person who shared the app sees it. You need a free GitHub account to post; otherwise use **Copy text** and send it to them directly. Leave out anything private.' },
     { title: 'Error log and mistake tags',
       body: 'Every miss and every "I guessed" question goes to the Error Log. Tag each one in one or two clicks with WHY it happened. The Error Log shows your top 3 mistake tags over the last 10/25/50 misses with a concrete fix, and a "retry misses older than 3 days" queue for spaced review.' },
     { title: 'App vs official ETS material',
