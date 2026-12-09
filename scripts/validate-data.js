@@ -72,8 +72,29 @@ words.forEach(w => { S.validateWord(w).forEach(e => errors.push(`word "${w.word}
 (G.awaPrompts || []).forEach(p => { ['id', 'prompt', 'instructions', 'outline', 'nuance', 'counter', 'scoring'].forEach(k => { if (!p[k]) errors.push(`AWA ${p.id}: missing ${k}`); }); });
 // ---- plan: every length the app offers must build cleanly
 if (G.buildPlan) {
-  (G.planLengths || []).forEach(o => {
-    const P = G.buildPlan(o.weeks), days = [].concat(...P.weeks.map(w => w.days));
+  const allBooks = (G.books || []).map(b => b.id);
+  // ---- books: every key in the book map must name a known book; one quant entry per Quant module
+  const known = new Set(allBooks);
+  const bm = G.bookMap || {};
+  if (!G.books || !G.books.length) errors.push('data/books.js: GRE.books missing');
+  (bm.quant || []).forEach((m, i) => Object.keys(m).forEach(k => { if (!known.has(k)) errors.push(`bookMap.quant[${i}]: unknown book "${k}"`); }));
+  ['verbal'].forEach(g => Object.keys(bm[g] || {}).forEach(sk => Object.keys(bm[g][sk]).forEach(k => { if (!known.has(k)) errors.push(`bookMap.${g}.${sk}: unknown book "${k}"`); })));
+  ['hardQuant', 'hardVerbal', 'awa', 'vocab'].forEach(g => Object.keys(bm[g] || {}).forEach(k => { if (!known.has(k)) errors.push(`bookMap.${g}: unknown book "${k}"`); }));
+  Object.values(G.bookPriority || {}).forEach(list => list.forEach(k => { if (!known.has(k)) errors.push(`bookPriority: unknown book "${k}"`); }));
+  // Each length is checked with no books, with every book, and with only the ETS books.
+  const bookSets = [[], allBooks, allBooks.filter(b => /^ets-/.test(b))];
+  (G.planLengths || []).forEach(o => bookSets.forEach((bs, bi) => {
+    const P = G.buildPlan(o.weeks, { books: bs }), days = [].concat(...P.weeks.map(w => w.days));
+    const ids = new Set();
+    days.forEach(d => (d.tasks || []).forEach(t => { if (ids.has(t.id)) errors.push(`plan ${o.weeks}w (books set ${bi}): duplicate task id ${t.id}`); ids.add(t.id); if (t.kind === 'book' && !known.has(t.book)) errors.push(`plan ${o.weeks}w ${t.id}: book task without a known book`); }));
+    if (bi === 0 && days.some(d => d.tasks.some(t => t.kind === 'book'))) errors.push(`plan ${o.weeks}w: book tasks appear with no books owned`);
+    if (bi === 1 && !days.some(d => d.tasks.some(t => t.kind === 'book'))) errors.push(`plan ${o.weeks}w: no book tasks with every book owned`);
+    if (bi === 1) {
+      // ticking books on must not shift the ids of the ordinary tasks
+      const plain = G.buildPlan(o.weeks, { books: [] }), pd = [].concat(...plain.weeks.map(w => w.days));
+      pd.forEach((d, i) => { const a = d.tasks.map(t => t.id).join('|'), b2 = days[i].tasks.filter(t => t.kind !== 'book').map(t => t.id).join('|'); if (a !== b2) errors.push(`plan ${o.weeks}w ${d.id}: non-book tasks change when books are owned`); });
+    }
+    if (bi) return;
     if (P.weeks.length !== o.weeks) errors.push(`plan ${o.weeks}w: built ${P.weeks.length} weeks`);
     if (days.length !== o.weeks * 7) errors.push(`plan ${o.weeks}w: ${days.length} days (expected ${o.weeks * 7})`);
     days.forEach((d, i) => {
@@ -85,8 +106,8 @@ if (G.buildPlan) {
     const tail = days.slice(-3).map(d => d.type).join(',');
     if (tail !== 'winddown,winddown,deload') errors.push(`plan ${o.weeks}w: last three days must be wind-down, wind-down, rest (got ${tail})`);
     if (days.slice(-3).some(d => d.tasks.some(t => /simulation|mock/i.test(t.text) && t.kind === 'test'))) errors.push(`plan ${o.weeks}w: full mock in the final three days`);
-    planInfo[o.weeks + 'w'] = `${days.length} days, ${days.reduce((n, d) => n + d.tasks.length, 0)} tasks`;
-  });
+    planInfo[o.weeks + 'w'] = `${days.length} days, ${days.reduce((n, d) => n + d.tasks.length, 0)} tasks; with every book: ${[].concat(...G.buildPlan(o.weeks, { books: allBooks }).weeks.map(w => w.days)).reduce((n, d) => n + d.tasks.filter(t => t.kind === 'book').length, 0)} book tasks`;
+  }));
 } else errors.push('data/plan.js: GRE.buildPlan missing');
 
 // ---- summary

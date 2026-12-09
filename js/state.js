@@ -16,7 +16,7 @@ window.GRE = window.GRE || {};
       settings: {
         theme: 'auto', newPerDay: 30, twoMinOn: true, twoMinSec: 120, calcNudge: true,
         planStart: '', planWeeks: 8, testDate: '', dailyGoalMin: 105,
-        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false
+        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false, books: []
       },
       xp: 0,
       xpLog: [],          // [{date, amount, reason}] (last 300)
@@ -65,6 +65,7 @@ window.GRE = window.GRE || {};
     // so the first-run setup asks for a real start date.
     if (!Array.isArray(S.data.checkpoints)) S.data.checkpoints = Object.keys(S.data.checkpoints || {}).map(function (k) { return S.data.checkpoints[k]; }).filter(function (c) { return c && typeof c === 'object'; });
     if (S.data.settings.planStart === '2026-12-07' && !S.data.settings.onboarded) S.data.settings.planStart = '';
+    if (!Array.isArray(S.data.settings.books)) S.data.settings.books = [];
     S.data.version = VERSION;
   };
   var saveTimer = null;

@@ -99,8 +99,8 @@ window.GRE = window.GRE || {};
     // manual entry for misses on official ETS material (PowerPrep, Official Guide)
     var tax = G.taxonomy.curriculum;
     var subOpts = function (sec) { var o = ''; Object.keys(tax[sec].domains).forEach(function (d) { var D = tax[sec].domains[d]; o += '<optgroup label="' + U.esc(D.label) + '">' + Object.keys(D.subtopics).map(function (k) { return '<option value="' + d + '|' + k + '">' + U.esc(D.subtopics[k]) + '</option>'; }).join('') + '</optgroup>'; }); return o; };
-    h += '<details class="card" id="extBox"><summary><b>Log a miss from official ETS material</b> <span class="small muted">(PowerPrep, Official Guide): same tags, same insights</span></summary>' +
-      '<div class="form-grid" style="margin-top:10px"><label>Source <input type="text" id="xRef" placeholder="e.g. PowerPrep 1 · Quant S2 · Q7"></label>' +
+    h += '<details class="card" id="extBox"><summary><b>Log a miss from official ETS material or a book</b> <span class="small muted">(PowerPrep, Official Guide, ETS practice books, your prep books): same tags, same insights</span></summary>' +
+      '<div class="form-grid" style="margin-top:10px"><label>Source <input type="text" id="xRef" placeholder="e.g. PowerPrep 1 · Quant S2 · Q7, or Manhattan 5 lb ch. 13 #12"></label>' +
       '<label>Section <select id="xSec"><option value="quant">Quant</option><option value="verbal">Verbal</option></select></label>' +
       '<label>Subtopic <select id="xSub">' + subOpts('quant') + '</select></label>' +
       '<label>My answer <input type="text" id="xMine"></label><label>Correct answer <input type="text" id="xRight"></label>' +
@@ -128,6 +128,7 @@ window.GRE = window.GRE || {};
     };
     U.$('#xCsv', main).onclick = exportCSV; U.$('#xJson', main).onclick = exportJSON;
     if (query.tag) U.$('#fT', main).value = query.tag;
+    if (query.add) { var xb = U.$('#extBox', main); xb.open = true; setTimeout(function () { xb.scrollIntoView({ block: 'start' }); U.$('#xRef', main).focus(); }, 0); }
     function draw() {
       var fs = U.$('#fS', main).value, ft = U.$('#fT', main).value, fsrc = U.$('#fSrc', main).value, fq = U.$('#fQ', main).value.toLowerCase(), fo = U.$('#fOpen', main).checked;
       var rows = errs.filter(function (e) {
