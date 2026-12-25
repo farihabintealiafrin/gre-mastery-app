@@ -16,7 +16,9 @@ window.GRE = window.GRE || {};
       settings: {
         theme: 'auto', newPerDay: 30, twoMinOn: true, twoMinSec: 120, calcNudge: true,
         planStart: '', planWeeks: 8, testDate: '', dailyGoalMin: 105,
-        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false, books: []
+        displayName: '', targetQuant: '', targetVerbal: '', targetAwa: '', onboarded: false, books: [],
+        reviewDay: '',      // weekly review weekday: '' = the plan's de-load day, or '0' (Sunday) to '6'
+        quiz: { mode: 'choice', scope: 'today', size: 40 }
       },
       xp: 0,
       xpLog: [],          // [{date, amount, reason}] (last 300)
@@ -37,6 +39,10 @@ window.GRE = window.GRE || {};
       checkpoints: [],    // saved weekly checkpoints [{id, date, label, ...}]
       saved: {},          // qid -> {date, note} (Tools → Saved questions)
       mental: [],         // mental-math sprint results [{date, correct, total}]
+      myWords: {},        // your own imported words: word -> {def, group, added}
+      wordNotes: {},      // word -> memory hook
+      reviews: [],        // finished weekly mistake reviews (js/review.js)
+      reviewSnooze: '',   // date key: hide the weekly-review banner until then
       lastExport: null,
       diagnosticDone: null
     };
@@ -155,7 +161,7 @@ window.GRE = window.GRE || {};
         correctAnswer: G.Engine ? G.Engine.answerText(q) : '',
         correct: a.correct, guessed: a.guessed, tags: [], note: '', nextTime: '', timeSec: a.timeSec, redo: []
       };
-      if (a.calcOpens >= 2 && q.section === 'quant') err.suggested = ['Overused calculator'];
+      if (G.ErrorLog && G.ErrorLog.suggest) { var sg = G.ErrorLog.suggest(q, a); err.suggested = sg.tags; err.evidence = sg.why; }
       S.data.errors.push(err);
       a.errorId = err.id;
     }
@@ -203,8 +209,12 @@ window.GRE = window.GRE || {};
       .map(function (k) { return { subtopic: k, n: by[k].n, acc: by[k].acc }; })
       .sort(function (a, b) { return a.acc - b.acc; });
   };
+  // Tagged misses on questions. Flashcard misses stay out: a few dozen a week would bury the real patterns.
+  S.patternErrors = function (section) {
+    return S.data.errors.filter(function (e) { return e.tags.length && e.source !== 'vocab' && (!section || e.section === section); });
+  };
   S.topTags = function (n, errors) {
-    errors = errors || S.data.errors.filter(function (e) { return e.tags.length; });
+    errors = errors || S.patternErrors();
     var recent = errors.slice(-n);
     return { total: recent.length, list: U.sortedCounts(U.countBy(recent, function (e) { return e.tags; })) };
   };
@@ -252,8 +262,8 @@ window.GRE = window.GRE || {};
     if (obj.app !== 'gre-mastery') errs.push('Missing app marker "gre-mastery" (is this a GRE Mastery backup?).');
     if (typeof obj.version !== 'number') errs.push('Missing numeric "version".');
     if (obj.version > VERSION) errs.push('Backup is from a newer app version (' + obj.version + ').');
-    ['attempts', 'errors', 'essays', 'mocks'].forEach(function (k) { if (obj[k] !== undefined && !Array.isArray(obj[k])) errs.push('"' + k + '" must be an array.'); });
-    ['srs', 'settings', 'plan'].forEach(function (k) { if (obj[k] !== undefined && (typeof obj[k] !== 'object' || Array.isArray(obj[k]))) errs.push('"' + k + '" must be an object.'); });
+    ['attempts', 'errors', 'essays', 'mocks', 'reviews'].forEach(function (k) { if (obj[k] !== undefined && !Array.isArray(obj[k])) errs.push('"' + k + '" must be an array.'); });
+    ['srs', 'settings', 'plan', 'myWords', 'wordNotes'].forEach(function (k) { if (obj[k] !== undefined && (typeof obj[k] !== 'object' || Array.isArray(obj[k]))) errs.push('"' + k + '" must be an object.'); });
     return errs;
   };
   function unionById(a, b) {
@@ -269,13 +279,13 @@ window.GRE = window.GRE || {};
     } else {
       var d = S.data, o = merge(defaults(), JSON.parse(JSON.stringify(obj)));
       if (!Array.isArray(o.checkpoints)) o.checkpoints = [];
-      ['attempts', 'errors', 'essays', 'mocks', 'sessions', 'vocabGames', 'xpLog', 'checkpoints'].forEach(function (k) { d[k] = unionById(d[k] || [], o[k] || []); });
+      ['attempts', 'errors', 'essays', 'mocks', 'sessions', 'vocabGames', 'xpLog', 'checkpoints', 'reviews'].forEach(function (k) { d[k] = unionById(d[k] || [], o[k] || []); });
       var seenM = {}; d.mental = (d.mental || []).concat(o.mental || []).filter(function (m) { var k = m.date + '|' + m.correct; if (seenM[k]) return false; seenM[k] = 1; return true; });
       Object.keys(o.srs).forEach(function (w) {
         var mine = d.srs[w], theirs = o.srs[w];
         if (!mine || String(theirs.last || '') > String(mine.last || '')) d.srs[w] = theirs;
       });
-      ['lessonsRead', 'badges', 'saved'].forEach(function (k) { Object.keys(o[k]).forEach(function (x) { if (!d[k][x]) d[k][x] = o[k][x]; }); });
+      ['lessonsRead', 'badges', 'saved', 'myWords', 'wordNotes'].forEach(function (k) { Object.keys(o[k]).forEach(function (x) { if (!d[k][x]) d[k][x] = o[k][x]; }); });
       Object.keys(o.plan.done).forEach(function (t) { if (!d.plan.done[t]) d.plan.done[t] = o.plan.done[t]; });
       Object.keys(o.activity).forEach(function (day) { d.activity[day] = Math.max(d.activity[day] || 0, o.activity[day]); });
       d.xp = Math.max(d.xp, o.xp);
@@ -303,7 +313,7 @@ window.GRE = window.GRE || {};
     var secs = 0; Object.keys(d.activity).forEach(function (k) { if (k >= start && k <= today) secs += d.activity[k]; });
     var avgT = att.length ? att.reduce(function (s, a) { return s + a.timeSec; }, 0) / att.length : 0;
     var mocks = d.mocks.filter(function (m) { return inWeek(m.date); }).map(function (m) { return (m.source === 'app' ? 'App' : 'PowerPrep') + ' V' + m.verbal + '/Q' + m.quant; });
-    var errs = d.errors.filter(function (e) { return inWeek(e.date) && e.tags.length; });
+    var errs = d.errors.filter(function (e) { return inWeek(e.date) && e.tags.length && e.source !== 'vocab'; });
     var tags = U.sortedCounts(U.countBy(errs, function (e) { return e.tags; })).slice(0, 3).map(function (t) { return t[0] + ' (' + t[1] + ')'; });
     var weak = S.weakSubtopics().slice(0, 4).map(function (w) { return G.labelFor ? G.labelFor(w.subtopic) : w.subtopic; });
     var week = G.Plan && G.Plan.currentWeek ? G.Plan.currentWeek() : '?';

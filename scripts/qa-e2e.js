@@ -41,7 +41,7 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   await go('#/plan/3'); await go('#/plan/1');
   check('no book tasks when no books are ticked', (await p.$$('.pill.book')).length === 0);
   check('setup saves start date, length and targets', st.onboarded && st.planStart === '2026-12-11' && st.planWeeks === 12 && st.targetQuant === '160' && st.targetVerbal === '158', JSON.stringify({ s: st.planStart, w: st.planWeeks }));
-  for (const w of [4, 8, 12, 16]) {
+  for (const w of [4, 8, 12, 16, 20, 24]) {
     await p.evaluate(w => { GRE.State.data.settings.planWeeks = w; }, w); await go('#/plan/' + w);
     const tabs = await p.$$eval('.tabs .tab', t => t.length - 1);
     const end = await p.evaluate(() => GRE.Plan.endDate());
@@ -61,7 +61,7 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
 
   /* 1. every page */
   const routes = ['#/dashboard', '#/resources', '#/tools/formulas', '#/tools/mental', '#/tools/search?q=prime', '#/tools/saved', '#/welcome', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
-    '#/learn/L-ARI-07', '#/learn/L-RC-07', '#/learn/L-AWA-04', '#/practice', '#/simulator', '#/vocab/study', '#/vocab/browse', '#/vocab/roots', '#/vocab/games', '#/vocab/nuance',
+    '#/learn/L-ARI-07', '#/learn/L-RC-07', '#/learn/L-AWA-04', '#/practice', '#/simulator', '#/vocab/study', '#/vocab/quiz', '#/vocab/mywords', '#/errors/review', '#/vocab/browse', '#/vocab/roots', '#/vocab/games', '#/vocab/nuance',
     '#/vocab/confusables', '#/awa/write', '#/awa/prompts', '#/awa/essays', '#/awa/guide', '#/errors', '#/progress', '#/help', '#/feedback'];
   for (const r of routes) {
     await go(r);

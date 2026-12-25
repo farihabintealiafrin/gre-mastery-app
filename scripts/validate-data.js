@@ -25,6 +25,11 @@ for (const f of dataFiles) {
 vm.runInContext(fs.readFileSync(path.join(root, 'js/schema.js'), 'utf8'), sandbox, { filename: 'js/schema.js' });
 const G = sandbox.GRE, S = G.Schema, tax = G.taxonomy;
 
+// ---- mistake tags: every tag needs its texts and kind
+[].concat(tax.mistakeTags.quant, tax.mistakeTags.verbal, tax.mistakeTags.both).forEach(t => {
+  ['fixes', 'tagHelp', 'reviewPrompts'].forEach(k => { if (!tax[k][t]) errors.push(`tag "${t}": missing in taxonomy.${k}`); });
+  if (['process', 'knowledge', 'timing'].indexOf(tax.tagKinds[t]) < 0) errors.push(`tag "${t}": tagKinds must be process|knowledge|timing`);
+});
 // ---- passages
 const passages = {};
 (G.passages || []).forEach(p => {

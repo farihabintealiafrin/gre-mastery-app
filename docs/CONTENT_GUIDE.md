@@ -261,6 +261,8 @@ Rules the validator enforces for every length: exactly 7 × weeks days numbered 
 
 ---
 
+Adding a mistake tag: put it in `mistakeTags`, then add the same key to `fixes`, `tagHelp`, `tagKinds` (`process`, `knowledge` or `timing`) and `reviewPrompts`. If no question lists it in `likelyMistakeTags`, give it a drill pool in `tagPools` (`section`, `domains`, `subtopics`, `minDifficulty`, `mentalMath`). `scripts/validate-data.js` checks the maps.
+
 ## 10. Prompts for adding content with an AI assistant
 
 Paste the relevant schema section above, then for example:

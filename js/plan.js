@@ -1,4 +1,4 @@
-/* plan.js — study-plan page (1-, 2-, 3- or 4-month plan built by GRE.buildPlan) (calendar with tick boxes linking into modules), today's tasks
+/* plan.js — study-plan page (1- to 6-month plan built by GRE.buildPlan) (calendar with tick boxes linking into modules), today's tasks
    for the dashboard, the baseline diagnostic runner and the weekly checkpoint
    (this week vs last: accuracy, pacing, top mistake tags, suggested adjustment). */
 window.GRE = window.GRE || {};
@@ -81,7 +81,7 @@ window.GRE = window.GRE || {};
     if (!range) return null;
     var inR = function (iso) { var k = String(iso).slice(0, 10); k = /T/.test(iso) ? U.dateKey(new Date(iso)) : k; return k >= range[0] && k <= range[1]; };
     var att = S.data.attempts.filter(function (a) { return inR(a.date); });
-    var errs = S.data.errors.filter(function (e) { return inR(e.date) && e.tags.length; });
+    var errs = S.data.errors.filter(function (e) { return inR(e.date) && e.tags.length && e.source !== 'vocab'; });
     function acc(sec) { var x = att.filter(function (a) { return a.section === sec; }); return x.length ? { acc: x.filter(function (a) { return a.correct; }).length / x.length, n: x.length } : null; }
     var timed = att.filter(function (a) { return a.target; });
     var pace = timed.length ? timed.reduce(function (s, a) { return s + a.timeSec; }, 0) / timed.reduce(function (s, a) { return s + a.target; }, 0) : null;
@@ -154,7 +154,7 @@ window.GRE = window.GRE || {};
       (n < 1 ? 'starts in ' + (1 - n) + ' day' + (1 - n === 1 ? '' : 's') : n > total ? 'finished' : 'today is Day ' + n + ' (Week ' + cw + ')') + '</p></div>' +
       '<div class="row"><label for="plen" class="small">Plan length</label><select id="plen">' + (G.planLengths || []).map(function (o) { return '<option value="' + o.weeks + '"' + (o.weeks === P.weeks.length ? ' selected' : '') + '>' + U.esc(o.label) + '</option>'; }).join('') + '</select>' +
       '<label for="pstart" class="small">Start date</label><input type="date" id="pstart" value="' + Plan.start() + '"></div></div>' +
-      testDateNote() +
+      (G.Review ? G.Review.banner() : '') + testDateNote() +
       '<div class="callout ets small"><b>' + U.esc(P.principle || '') + '</b> Tasks marked <span class="pill ets">ETS</span> use official material (PowerPrep Online, the Official Guide and official practice books). ' +
         ((S.data.settings.books || []).length ? 'Tasks marked <span class="pill book">Book</span> name a chapter in a book you own; log those misses in the Error Log.' : 'Own prep books? Tick them in <a href="#/progress">Progress → Settings → My books</a> and the plan names the chapter to do each day.') + '</div>' +
       '<div class="tabs" role="tablist">' + P.weeks.map(function (w) { return '<a role="tab" class="tab' + (w.n === showWeek ? ' active' : '') + '" aria-selected="' + (w.n === showWeek) + '" href="#/plan/' + w.n + '">W' + w.n + (w.n === cw ? ' •' : '') + '</a>'; }).join('') +

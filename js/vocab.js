@@ -1,6 +1,7 @@
-/* vocab.js — SRS flashcards (SM-2 with Again/Hard/Good/Easy), deck browser, roots,
+/* vocab.js — SRS scheduling (SM-2 with Again/Hard/Good/Easy), deck browser, roots,
    synonym games (match pairs, odd-one-out, sprint, pick-2), nuance drills
-   (sentence-fit) and confusable pairs. Misses feed the error log. */
+   (sentence-fit) and confusable pairs. Misses feed the error log.
+   The quizzer itself (all daily reviews) and your own word groups live in js/quizzer.js. */
 window.GRE = window.GRE || {};
 (function (G) {
   'use strict';
@@ -9,7 +10,7 @@ window.GRE = window.GRE || {};
 
   /* ---------- SRS (SM-2 variant) ---------- */
   var GRADES = { again: 0, hard: 3, good: 4, easy: 5 };
-  V.schedule = function (card, grade) {
+  V.schedule = function (card, grade, salt) {
     var q = GRADES[grade], c = Object.assign({ ef: 2.5, interval: 0, reps: 0, lapses: 0 }, card || {});
     if (q < 3) { c.reps = 0; c.interval = 0; c.lapses++; }
     else {
@@ -22,22 +23,39 @@ window.GRE = window.GRE || {};
     c.ef = Math.max(1.3, c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
     c.last = U.today();
     c.due = U.addDays(c.last, c.interval);
+    // With a test date set, no card may skip past it: cards due later come back once in the last 10 days, spread out.
+    var td = S.data.settings.testDate;
+    if (td && c.due >= td) {
+      var last = U.addDays(td, -1 - (c.reps * 3 + c.lapses + Math.round(c.ef * 100) + c.interval + (salt || 0)) % 10);
+      if (last > c.last) c.due = last;
+    }
     return c;
   };
-  V.preview = function (card, grade) { var c = V.schedule(card, grade); return c.interval === 0 ? '<1d' : c.interval + 'd'; };
+  V.salt = function (word) { var n = 0; for (var i = 0; i < word.length; i++) n += word.charCodeAt(i); return n; };
+  V.preview = function (card, grade, word) { var c = V.schedule(card, grade, V.salt(word || '')); return c.interval === 0 ? 'soon' : U.daysBetween(c.last, c.due) + 'd'; };
+  // One lookup for app words and your own imported words. Your definition wins; the rest comes from the app when it knows the word.
+  V.info = function (word) {
+    var app = has(G.Data.wordMap, word) ? G.Data.wordMap[word] : null, mine = has(S.data.myWords, word) ? S.data.myWords[word] : null;
+    if (!app && !mine) return null;
+    return { word: word, app: app, mine: mine, def: (mine && mine.def) || (app && app.def) || '', group: mine ? mine.group : null, pos: app ? app.pos : '' };
+  };
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   V.dueList = function () {
     var srs = S.data.srs, t = U.today();
-    return Object.keys(srs).filter(function (w) { return srs[w].due <= t && G.Data.wordMap[w]; }).sort(function (a, b) { return srs[a].due < srs[b].due ? -1 : 1; });
+    return Object.keys(srs).filter(function (w) { return srs[w].due <= t && V.info(w); }).sort(function (a, b) { return srs[a].due < srs[b].due ? -1 : 1; });
   };
   V.dueCount = function () { return S.data ? V.dueList().length : 0; };
   V.newLeft = function () {
     var n = S.data.srsNew, t = U.today();
     return Math.max(0, S.data.settings.newPerDay - (n.date === t ? n.count : 0));
   };
-  function newWords(deck, n) {
-    var srs = S.data.srs;
-    return (deck ? G.Data.words : mixedOrder()).filter(function (w) { return !srs[w.word] && (!deck || w.cluster === deck); }).slice(0, n).map(function (w) { return w.word; });
-  }
+  // Next unseen words: your own groups first, in order, then the app's words.
+  V.newWords = function (n) {
+    var srs = S.data.srs, my = S.data.myWords;
+    var mine = Object.keys(my).filter(function (w) { return !srs[w] && V.info(w).def; }).sort(function (a, b) { return my[a].group - my[b].group; });
+    var app = mixedOrder().map(function (w) { return w.word; }).filter(function (w) { return !srs[w] && !has(my, w); });
+    return mine.concat(app).slice(0, n);
+  };
   // "All decks": interleave clusters round-robin so a day's new words span many themes
   var _mixed = null;
   function mixedOrder() {
@@ -47,6 +65,7 @@ window.GRE = window.GRE || {};
     _mixed = { n: G.Data.words.length, list: list };
     return list;
   }
+  V.logMiss = logVocabMiss;
   function logVocabMiss(word, tag, detail) {
     var t = U.today();
     var dup = S.data.errors.some(function (e) { return e.source === 'vocab' && e.word === word && e.date.slice(0, 10) === t && e.tags[0] === tag; });
@@ -64,69 +83,15 @@ window.GRE = window.GRE || {};
   V.wordBack = wordBack;
 
   /* ---------- Views ---------- */
-  var TABS = [['study', 'Flashcards'], ['browse', 'Word decks'], ['roots', 'Roots'], ['games', 'Games'], ['nuance', 'Nuance drill'], ['confusables', 'Confusables']];
+  var TABS = [['quiz', 'Quizzer'], ['mywords', 'My words'], ['browse', 'Word decks'], ['roots', 'Roots'], ['games', 'Games'], ['nuance', 'Nuance drill'], ['confusables', 'Confusables']];
   G.Views.vocab = function (main, parts, query) {
-    var tab = parts[0] || 'study';
+    var tab = parts[0] || 'quiz';
+    if (tab === 'study') tab = 'quiz'; // old flashcard links
     main.innerHTML = '<div class="page-head"><div><h1>Vocabulary</h1><p>' + G.Data.words.length + ' words · ' + (G.roots || []).length + ' roots · ' + (G.sentenceFit || []).length + ' nuance items · ' + (G.confusables || []).length + ' confusable pairs</p></div></div>' +
       '<div class="tabs" role="tablist">' + TABS.map(function (t) { return '<a class="tab" role="tab" aria-selected="' + (t[0] === tab) + '" href="#/vocab/' + t[0] + '">' + t[1] + '</a>'; }).join('') + '</div><div id="vbody"></div>';
     var body = U.$('#vbody', main);
-    ({ study: study, browse: browse, roots: roots, games: games, nuance: nuance, confusables: confusables }[tab] || study)(body, query);
+    ({ quiz: V.quizView, mywords: V.myWordsView, browse: browse, roots: roots, games: games, nuance: nuance, confusables: confusables }[tab] || V.quizView)(body, query);
   };
-
-  /* ----- Flashcards ----- */
-  function study(body, query) {
-    var deck = query.deck || '';
-    var clusters = Array.from(new Set(G.Data.words.map(function (w) { return w.cluster; }))).sort();
-    var due = V.dueList();
-    var fresh = newWords(deck, V.newLeft());
-    var queue = due.map(function (w) { return { w: w, isNew: false }; }).concat(fresh.map(function (w) { return { w: w, isNew: true }; }));
-    var learned = Object.keys(S.data.srs).length, mature = Object.keys(S.data.srs).filter(function (w) { return S.data.srs[w].interval >= 21; }).length;
-    body.innerHTML = '<div class="grid grid-4">' + G.statCard('Due now', due.length) + G.statCard('New today', fresh.length, 'limit ' + S.data.settings.newPerDay + '/day (Settings)') +
-      G.statCard('Started', learned + ' / ' + G.Data.words.length) + G.statCard('Mature (21d+)', mature) + '</div>' +
-      '<div class="row" style="margin-bottom:12px"><label for="deckSel">New words from deck:</label><select id="deckSel"><option value="">All decks (in order)</option>' + clusters.map(function (c) { return '<option' + (c === deck ? ' selected' : '') + '>' + U.esc(c) + '</option>'; }).join('') + '</select></div>' +
-      '<div id="cardHost"></div>';
-    U.$('#deckSel', body).onchange = function () { G.navigate('#/vocab/study?deck=' + encodeURIComponent(this.value)); };
-    var host = U.$('#cardHost', body), i = 0, done = 0, t0 = Date.now();
-    function next() {
-      if (i >= queue.length) {
-        S.logTime(Math.round((Date.now() - t0) / 1000));
-        host.innerHTML = '<div class="flashcard"><div class="word">All done 🎉</div><p>You reviewed ' + done + ' card(s). Come back tomorrow, or play a game to reinforce today\'s words.</p><p><a class="btn" href="#/vocab/games">Games</a> <a class="btn" href="#/vocab/nuance">Nuance drill</a></p></div>';
-        G.refreshChrome(); return;
-      }
-      var item = queue[i], w = G.Data.wordMap[item.w], card = S.data.srs[item.w];
-      host.innerHTML = '<p class="small muted center">Card ' + (i + 1) + ' of ' + queue.length + (item.isNew ? ' · <span class="pill info">new</span>' : '') + '</p>' +
-        '<div class="flashcard" aria-live="polite"><div class="word">' + U.esc(w.word) + '</div><div class="muted">' + U.esc(w.pos) + '</div>' +
-        '<p class="small muted">Say the meaning out loud, then reveal.</p><button class="btn primary" id="reveal">Show answer (space)</button></div><div id="grades"></div>';
-      var reveal = function () {
-        U.$('.flashcard', host).innerHTML = '<div class="word">' + U.esc(w.word) + '</div>' + wordBack(w);
-        U.$('#grades', host).innerHTML = '<div class="srs-btns">' + ['again', 'hard', 'good', 'easy'].map(function (g, k) {
-          return '<button class="btn ' + (g === 'again' ? 'danger' : g === 'good' ? 'primary' : '') + '" data-g="' + g + '">' + g[0].toUpperCase() + g.slice(1) + ' <small>' + (k + 1) + ' · ' + V.preview(card, g) + '</small></button>';
-        }).join('') + '</div>';
-        U.$$('[data-g]', host).forEach(function (b) { b.onclick = function () { grade(b.getAttribute('data-g')); }; });
-      };
-      var grade = function (g) {
-        if (item.isNew && !S.data.srs[item.w]) {
-          var n = S.data.srsNew; if (n.date !== U.today()) { n.date = U.today(); n.count = 0; } n.count++;
-        }
-        S.data.srs[item.w] = V.schedule(card, g);
-        if (g === 'again') {
-          queue.push({ w: item.w, isNew: false });
-          if (!item.isNew) logVocabMiss(item.w, 'Vocab unknown', { note: 'Flashcard: forgot the meaning' });
-        }
-        S.addXP(1, 'Vocab review'); done++; i++; S.checkBadges(); S.save(); next();
-      };
-      U.$('#reveal', host).onclick = reveal;
-      host.onkeydown = null;
-      document.onkeydown = function (e) {
-        if (!U.$('#cardHost')) { document.onkeydown = null; return; }
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-        if (e.key === ' ' && U.$('#reveal', host)) { e.preventDefault(); reveal(); }
-        else if (/^[1-4]$/.test(e.key) && U.$('[data-g]', host)) grade(['again', 'hard', 'good', 'easy'][+e.key - 1]);
-      };
-    }
-    if (!queue.length) host.innerHTML = '<div class="flashcard"><div class="word">Nothing due</div><p>No reviews are due and today\'s new-word limit is used up. Raise the limit in Progress/Backup → Settings, or play a game.</p></div>';
-    else next();
-  }
 
   /* ----- Browse decks ----- */
   function browse(body, query) {

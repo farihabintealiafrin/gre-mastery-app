@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 9 Dec 2026, after the "feedback, my books and plan upgrades" update (step 12) and QA.
+Last updated: 25 Dec 2026, after the "mistake patterns, weekly review and vocab quizzer" update (step 13) and QA.
 
 Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/verify-quant.js`. Browser QA: `node scripts/qa-e2e.js` (needs Playwright).
 
@@ -19,6 +19,14 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 - [x] 11. Shareable and customizable (8 Dec 2026): personal details removed; first-run setup (plan length, start date, test date, optional targets and name, theme); plan generator for 1/2/3/4-month plans; 10 colour themes; dashboard reorder (goal tracker, mock history and badges above topic mastery); Free resources page; Tools (formula sheet, mental-math sprint, search, saved questions); study-buddy summary; 62 new original questions; fix: saving a weekly checkpoint threw an error
 
 - [x] 12. Feedback, my books, plan upgrades (9 Dec 2026): Feedback page + "Report a problem with this question" (prefilled GitHub issue or copy text) and an issue template; "My books" setting (11 books) that adds chapter-referenced Book tasks to every plan length, ETS practice books scheduled easy → hard as calibration; checkpoint mocks in the hard-drill phase of 2–4-month plans; Help: Section 1 priority and the three-pass method; Error Log: log misses from books, opened straight from Book tasks
+
+- [x] 13. Mistake patterns, weekly review, vocab quizzer (25 Dec 2026): three new tags (Algebra slip, Wrong setup, Time trap), evidence-based tag suggestions, Quant/Verbal patterns with hot spots and avoidable misses, drill per reason, retry ladder (3 then 7 days), automatic weekly review with a rule of the week and calendar file; keyboard quizzer (3 modes) replacing the old flashcards, import for the learner's own word groups; test-date-aware SRS; 5- and 6-month plans
+
+## QA results (25 Dec 2026, step 13)
+
+- `validate-data.js`: all valid (new: every mistake tag has its texts and kind; all six plan lengths). Task ids of the 4 existing plan lengths are unchanged, so ticks are kept.
+- `verify-quant.js`: 64 keys, all match (no Quant items changed).
+- `qa-e2e.js`: 93 checks pass. `qa-review-vocab.js` (new): 38 checks pass. No console errors.
 
 ## Step 12 checklist (requests → status)
 
@@ -77,7 +85,7 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 | Sentence-fit items | 66 [60+] |
 | Confusable pairs | 54 [50+] |
 | AWA prompts | 10 [10], each with model outline, nuance, counterargument, 4/5/6 notes |
-| Plans | 4 weeks / 214 tasks, 8 weeks / 370, 12 weeks / 556, 16 weeks / 761 |
+| Plans | 4 weeks / 214 tasks, 8 / 363, 12 / 541, 16 / 738, 20 / 931, 24 / 1,124 |
 | Formula sheet | 8 sections, 57 rules |
 | Free resources | 15 links (9 official ETS, 5 other free, 1 community), checked Dec 2026 |
 
