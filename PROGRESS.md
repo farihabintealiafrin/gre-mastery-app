@@ -21,12 +21,13 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 - [x] 12. Feedback, my books, plan upgrades (9 Dec 2026): Feedback page + "Report a problem with this question" (prefilled GitHub issue or copy text) and an issue template; "My books" setting (11 books) that adds chapter-referenced Book tasks to every plan length, ETS practice books scheduled easy → hard as calibration; checkpoint mocks in the hard-drill phase of 2–4-month plans; Help: Section 1 priority and the three-pass method; Error Log: log misses from books, opened straight from Book tasks
 
 - [x] 13. Mistake patterns, weekly review, vocab quizzer (25 Dec 2026): three new tags (Algebra slip, Wrong setup, Time trap), evidence-based tag suggestions, Quant/Verbal patterns with hot spots and avoidable misses, drill per reason, retry ladder (3 then 7 days), automatic weekly review with a rule of the week and calendar file; keyboard quizzer (3 modes) replacing the old flashcards, import for the learner's own word groups; test-date-aware SRS; 5- and 6-month plans
+- [x] 14. Advice page (25 Dec 2026): next steps from the learner's progress, what helps / what does not, score-target tips, booking and test day, study-together sites
 
-## QA results (25 Dec 2026, step 13)
+## QA results (25 Dec 2026, steps 13 and 14)
 
 - `validate-data.js`: all valid (new: every mistake tag has its texts and kind; all six plan lengths). Task ids of the 4 existing plan lengths are unchanged, so ticks are kept.
 - `verify-quant.js`: 64 keys, all match (no Quant items changed).
-- `qa-e2e.js`: 93 checks pass. `qa-review-vocab.js` (new): 38 checks pass. No console errors.
+- `qa-e2e.js`: 94 checks pass. `qa-review-vocab.js` (new): 42 checks pass. No console errors.
 
 ## Step 12 checklist (requests → status)
 

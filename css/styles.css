@@ -520,3 +520,14 @@ a.tab { text-decoration: none; }
 .btn.primary kbd { background: transparent; color: inherit; border-color: currentColor; opacity: .8; }
 .chip[aria-pressed="true"] kbd { background: transparent; color: inherit; border-color: currentColor; }
 .tag-row { grid-template-columns: minmax(130px, 1.3fr) 1.6fr 92px; }
+
+/* Advice page */
+.next-steps li { margin: 8px 0; }
+.next-steps .btn { margin-left: 6px; }
+.advice.good { border-top: 4px solid var(--good); }
+.advice.bad { border-top: 4px solid var(--bad); }
+.advice.info { border-top: 4px solid var(--primary); }
+.advice-item h3 { margin: 0 0 2px; font-size: 1rem; }
+.advice-item p { margin: 0; }
+#together .res-list + h3 { margin-top: 16px; }
+#together:focus { outline: none; }

@@ -359,7 +359,7 @@ window.GRE = window.GRE || {};
     S.on('change', renderTopStats); S.on('attempt', renderTopStats);
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', '#/dashboard');
-    if (!S.data.settings.onboarded && !/^#\/(welcome|help|resources|feedback)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
+    if (!S.data.settings.onboarded && !/^#\/(welcome|help|advice|resources|feedback)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
     lastHash = location.hash;
     route();
   }

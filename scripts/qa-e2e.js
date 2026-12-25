@@ -60,7 +60,7 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   check('dashboard greeting shows user-set target, no built-in profile', /Target: 318/.test(await p.textContent('.page-head p')));
 
   /* 1. every page */
-  const routes = ['#/dashboard', '#/resources', '#/tools/formulas', '#/tools/mental', '#/tools/search?q=prime', '#/tools/saved', '#/welcome', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
+  const routes = ['#/dashboard', '#/advice', '#/resources', '#/tools/formulas', '#/tools/mental', '#/tools/search?q=prime', '#/tools/saved', '#/welcome', '#/plan', '#/plan/1', '#/plan/4', '#/plan/8', '#/plan/checkpoint', '#/plan/diagnostic', '#/learn', '#/learn?s=verbal', '#/learn?s=awa',
     '#/learn/L-ARI-07', '#/learn/L-RC-07', '#/learn/L-AWA-04', '#/practice', '#/simulator', '#/vocab/study', '#/vocab/quiz', '#/vocab/mywords', '#/errors/review', '#/vocab/browse', '#/vocab/roots', '#/vocab/games', '#/vocab/nuance',
     '#/vocab/confusables', '#/awa/write', '#/awa/prompts', '#/awa/essays', '#/awa/guide', '#/errors', '#/progress', '#/help', '#/feedback'];
   for (const r of routes) {

@@ -115,6 +115,10 @@ if (G.buildPlan) {
   }));
 } else errors.push('data/plan.js: GRE.buildPlan missing');
 
+// ---- advice page
+(G.advice.groups || []).forEach(g => g.items.forEach(x => { if (!x.t || !x.d || (x.link && !x.label) || (x.url && !x.src)) errors.push(`advice "${x.t || g.title}": needs t, d, and a label for each link`); }));
+G.advice.next.forEach(n => { if (!n.when || !n.text || !n.link || !n.label) errors.push(`advice next step "${n.when}": needs when, text, link, label`); });
+
 // ---- summary
 const bank = G.questions || [];
 const by = (arr, f) => arr.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {});

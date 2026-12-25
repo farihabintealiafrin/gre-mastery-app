@@ -152,8 +152,16 @@ const check = (name, ok, info) => { console.log((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('backup: reviews, own words and hooks survive merge and replace', rt.a === rt.m && rt.a === rt.r && !rt.e.length && rt.a === '1,3,1', JSON.stringify(rt));
   if (process.env.SHOTS) { await p.setViewportSize({ width: 390, height: 800 }); await go('#/errors'); await shot('m-errors'); await go('#/vocab'); await shot('m-quiz'); await go('#/vocab/mywords'); await shot('m-words'); }
+  await go('#/advice');
+  const adv = await txt('#main');
+  check('advice page: next steps, both lists, study-together links', /Take the 20-question diagnostic/.test(await txt('#nextSteps')) && /What helps most/.test(adv) && /What does not help/.test(adv) && (await p.$$('#together .res-item a[target=_blank]')).length === 3);
+  check('advice: every next step has a test and at most three show', await p.evaluate(() => GRE.advice.next.every(n => GRE.Advice.TESTS[n.when]) && GRE.Advice.next().length <= 3));
+  const dead = await p.evaluate(() => { const out = []; document.querySelectorAll('#main a[href^="#/"]').forEach(a => { const v = a.getAttribute('href').slice(2).split(/[/?]/)[0]; if (!GRE.Views[v]) out.push(v); }); return out; });
+  check('advice: in-app links point to real pages', !dead.length, dead.join());
+  await shot('advice'); await p.click('#toTogether');
+  check('advice: jump button reaches the study-together section', await p.evaluate(() => document.activeElement.id === 'together' && location.hash === '#/advice'));
   await go('#/help'); check('help shows keys, not raw tags', !/<kbd>/.test(await txt('#main')));
-  check('no sideways scroll on a phone', await (async () => { await p.setViewportSize({ width: 390, height: 800 }); for (const r of ['#/errors', '#/errors/review', '#/vocab', '#/vocab/mywords']) { await go(r); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) return false; } return true; })());
+  check('no sideways scroll on a phone', await (async () => { await p.setViewportSize({ width: 390, height: 800 }); for (const r of ['#/errors', '#/errors/review', '#/vocab', '#/vocab/mywords', '#/advice']) { await go(r); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) return false; } return true; })());
   check('no console errors or warnings', !errs.length, errs.slice(0, 5).join(' | '));
   await b.close();
   console.log('\n' + (fails.length ? fails.length + ' FAILED: ' + fails.join('; ') : 'All review and vocab checks passed.'));
