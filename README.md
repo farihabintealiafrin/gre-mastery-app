@@ -1,6 +1,6 @@
 # GRE Mastery
 
-An offline GRE prep web app and study game: lessons, a 222-question original practice bank, a GRE-style Test Mode with calculator and adaptive sections, an error log with mistake taxonomy, spaced-repetition vocabulary (1,064 words), an AWA writing module and a 1- to 6-month study plan.
+An offline GRE prep web app and study game: lessons, a 328-question original practice bank, a GRE-style Test Mode with calculator and adaptive sections, an error log with mistake taxonomy, spaced-repetition vocabulary (1,064 words), an AWA writing module and a 1- to 6-month study plan.
 
 It is written for anyone preparing for the current (shorter) GRE General Test: nothing in it is tied to one person. On first open, a short setup asks for the plan length, start date, optional test date and optional target scores; everything stays in that browser.
 
@@ -81,14 +81,14 @@ Progress is stored in `localStorage` under `greMastery.state.v1`. It disappears 
 
 | Content | Count | Target |
 |---|---|---|
-| Practice questions | **222** | 150+ |
-| Quant | 128 (Arithmetic 33, Algebra 33, Geometry 29, Data 33) | 90+ (22/24/20/24) |
-| Quant formats | QC 40, MC-single 40, MC-multi 19, numeric 22 + fraction 7 | 30+/25+/15+/15+ incl. 4+ fraction |
-| Trap QCs with plug-in tables | 19 | 15+ |
-| Data Interpretation | 9 on 3 chart sets | 8+ on 2–3 sets |
+| Practice questions | **328** | 150+ |
+| Quant | 234 (Arithmetic 53, Algebra 59, Geometry 52, Data 70) | 90+ (22/24/20/24) |
+| Quant formats | QC 65, MC-single 73, MC-multi 35, numeric 47 + fraction 14 | 30+/25+/15+/15+ incl. 4+ fraction |
+| Trap QCs with plug-in tables | 21 | 15+ |
+| Data Interpretation | 31 on 7 chart sets | 8+ on 2–3 sets |
 | Verbal | 94 (TC 31: 12 one-blank, 12 two-blank, 7 three-blank; SE 24; RC 39) | 60+ (20+/15+/25+) |
 | RC passages | 14 (8 argument), 5 select-in-passage items | 6+ (3+ argument), 2+ |
-| Difficulty | 18% level 1–2 · 42% level 3 · 40% level 4–5 | ≈25 / 45 / 30 (see Design decision 21) |
+| Difficulty | 12% level 1–2 · 35% level 3 · 53% level 4–5 | ≈25 / 45 / 30 (see Design decision 21) |
 | Diagnostic | 10 Quant + 5 TC/SE + 5 RC (2 passages) | ≈10 + 5 + 5 |
 | Lessons | 53 (36 Quant, 12 Verbal, 5 AWA) | one per subtopic |
 | Vocabulary words | 1,064 in 58 clusters | 1,000+ |
@@ -125,7 +125,7 @@ Choices made where the specification left room, so a later session can follow or
 18. **Research: what popular GRE prep products offer (Dec 2026).** Magoosh: video lessons, curated 1-/3-/6-month schedules, score prediction, free vocab flashcards. GregMat: structured study plans, "Vocab Mountain", strategy videos, many quizzes. Manhattan Prep: drills, flashcards, large question bank, harder-than-real practice tests. Target Test Prep: personalised plan, custom quiz builder, easy/medium/hard practice, analytics. Kaplan: customisable Qbank, detailed score reports. Achievable: spaced-repetition review, interactive planner, vocab memory tracking. ETS: 2 free POWERPREP tests, Math Review, Issue pool. (Sources: provider pages and comparison guides; see the Free resources page for links.)
 19. **Brainstorm (tutor and student view, three rounds).** *Tutor:* Are students choosing a plan length that fits their test date? (→ test-date-aware setup and end-date callout.) Do they over-rely on the calculator? (→ mental-math sprint.) Do they forget formulas under pressure? (→ formula sheet with self-test.) Are they using official tests at the right time? (→ resources page tied to plan tasks; free POWERPREP saved for the mock phase.) Do mocks repeat questions? (→ 62 new questions, mostly level 3–5.) *Student:* "How far am I from my goal?" (→ goal tracker.) "Where was that lesson about remainders?" (→ search.) "I want to revisit a clever question." (→ save for later with a note.) "My friends and I want to keep each other going." (→ study-buddy summary.) "This looks the same every day." (→ 10 themes.) "I only have a month / I have four months." (→ plan generator.)
 20. **Built vs not built.** Built: everything in decision 19. Not built (needs a server, accounts or paid licences, or does not work from `file://`): video lessons, live classes, AI essay scoring, cross-device sync, leaderboards between friends, a service-worker PWA, official ETS questions.
-21. **Difficulty mix.** The new questions are mostly level 3–5, because the earlier bank ran short of hard items for the adaptive Section 2 and the mock phase. The bank is now 18% / 42% / 40% (level 1–2 / 3 / 4–5) against the ≈25 / 45 / 30 target; the easier pool is still large enough for the easier Section 2 route (difficulty 1–3: 133 questions).
+21. **Difficulty mix.** The new questions are mostly level 3–5, because the earlier bank ran short of hard items for the adaptive Section 2 and the mock phase. After the harder Quant set (decision 34) the bank is 12% / 35% / 53% (level 1–2 / 3 / 4–5) against the ≈25 / 45 / 30 target; the easier pool is still large enough for the easier Section 2 route (difficulty 1–3: 155 questions).
 
 22. **Feedback without a backend.** The app is static (no server, works from `file://`), so it cannot store comments itself. The Feedback page turns a comment into a prefilled GitHub "new issue" link on the repository (`data/feedback.js`; on GitHub Pages it detects its own repository, so a fork gets feedback on the fork). GitHub notifies the owner, issues are public so friends can see and add to each other's ideas, and nothing is sent until the person presses Submit on GitHub. Without a GitHub account, "Copy text" lets them send it by any messenger. We chose this over a mailto link (would publish the owner's email in a public repo) and over a third-party form service (external dependency, privacy). An issue template (`.github/ISSUE_TEMPLATE/feedback.md`) gives the same structure to people who open an issue directly.
 23. **Prep books: referenced, never copied.** `data/books.js` lists common prep books with chapter names and section numbers only, and `GRE.bookMap` maps each to the plan's Quant modules and Verbal skills. Owned books (Settings → My books) add "Book" tasks; their task ids (`D12-b1`) are separate from ordinary task ids, so ticking books on or off never moves existing ticks (the validator checks this for every length). Questions, passages and word lists from the books are not copied: they are copyrighted, the repository is public and the app is meant to be shared. Priority when several books fit: Quant drills Manhattan 5 lb → Kaplan Math Workbook → Kaplan Prep Plus → GRE Math Book; Verbal method Kaplan Verbal Workbook → Kaplan Prep Plus → Manhattan → Magoosh. ETS books are scheduled as calibration: Verbal practice-question sets go Easy (de-load days in foundations) → Medium/Hard (hard drills) → Mixed sets (mock weeks); Quant practice-question chapters at the end of each content area, then mixed sets. Pre-2023 books are flagged in the picker (removed Argument essay, old section lengths) and "GRE Math Book v0.2" is flagged as unofficial.
@@ -139,6 +139,8 @@ Choices made where the specification left room, so a later session can follow or
 31. **Quizzer grading.** Pick-the-meaning grades Good, or Hard after 8 seconds, never Easy, because recognising is easier than recalling. Typing grades Easy when exact and Hard with one typo. Wrong options are never listed synonyms or near-matches of the word.
 32. **5- and 6-month plans.** Same foundations as the 4-month plan with longer hard-drill phases, so someone moving up from 4 months keeps their foundation ticks.
 33. **Advice page.** General advice only, so it suits anyone the app is shared with. Study-together sites were checked in Dec 2026: Focusmate (video pairs) and StudyStream (video rooms; StudyTogether merged into it). GregMat's Discord was shut down (their staff said so in June 2026), so it is not listed.
+34. **Harder Quant set and key checks.** 106 new Quant questions, mostly level 4–5, because a high Quant score is decided in the harder Section 2 and that pool repeated too soon. Every Quant answer key, old and new, is now recomputed in code by a different route from the written solution, and `verify-quant.js` fails if a Quant question has no check. Chart checks read the numbers from the chart itself, so a chart edit cannot silently break a key.
+35. **One chart per section.** Simulated Quant sections now take their Data Interpretation questions from a single chart, as the real test does, instead of mixing charts.
 
 ## Adding content
 
@@ -146,7 +148,7 @@ See [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) for every schema and step-by-
 
 1. Add the item to the right `data/` file (copy a neighbour of the same format).
 2. Run `node scripts/validate-data.js` and fix every failure.
-3. For Quant, solve the question twice; add a check to `scripts/verify-quant.js` where possible and run it.
+3. For Quant, solve the question twice; add a check to `scripts/verify-quant.js` (it fails if a Quant question has none) and run it.
 
 ## Development checks
 

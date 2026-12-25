@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* verify-quant.js — recomputes Quant answer keys independently of the written explanations.
    Each check solves the problem from scratch (brute force over plug-in values for QC, direct
-   computation otherwise) and compares with the stored answer. The set covers a seeded random
-   sample of more than 20% of the Quant bank plus all diagnostic Quant items.
+   computation otherwise) and compares with the stored answer. Every practice and diagnostic
+   Quant item needs a check here; the script fails if one is missing.
    Usage: node scripts/verify-quant.js            (exit code 1 on any mismatch) */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -58,6 +58,7 @@ const closest = (q, v) => letter(q.choices.map(c => Math.abs(val(c) - v)).reduce
 const chart = id => G.charts.find(c => c.id === id), col = (id, k) => chart(id).series[k].values;
 const REV = { 2022: col('CH-REV', 0), 2023: col('CH-REV', 1) }, MUS = { A: col('CH-MUS', 0), B: col('CH-MUS', 1) };
 const EMP = { pct: chart('CH-EMP').parts[0].slices.map(s => s.value), rem: chart('CH-EMP').parts[1].rows[0].slice(1).map(parseFloat) };
+const SHOP = () => chart('CH-SHOP').rows.map(r => ({ n: +r[1].replace(',', ''), v: +r[2].slice(1), r: parseFloat(r[3]) }));
 
 /* ---------- checks: id -> function returning the recomputed answer ---------- */
 const checks = {
@@ -202,6 +203,113 @@ const checks = {
   'Q-DAT-0023': () => subsets(10, 3).filter(s => s.some(i => i >= 6)).length,
   'Q-DAT-0024': () => { for (let x = 0; x <= 30; x += 0.5) if (14 * x + 8 * (30 - x) === 300) return x; },
   'Q-DAT-0025': () => { const p = subsets(8, 2); return { value: p.filter(s => s.filter(i => i < 3).length === 1).length / p.length }; },
+  // harder set
+  'Q-ARI-0034': q=>{const r=new Set();for(let n=7;n<5000;n+=12)r.add(n%18);return many(q,v=>r.has(v));},
+  'Q-ARI-0035': ()=>{let k=0;for(let i=1;i<=50;i++){let m=i;while(m%3===0){m/=3;k++;}}return k;},
+  'Q-ARI-0036': q=>{for(let n=1;;n++)if(Number.isInteger(Math.sqrt(504*n)))return one(q,n);},
+  'Q-ARI-0037': ()=>{const s=[];for(let a=1;a<=240;a++)if(240%a===0&&gcd(a,240/a)===4)s.push({l:lcm(a,240/a)});return qc(s,o=>o.l,()=>60);},
+  'Q-ARI-0038': ()=>{const t=Array(6).fill(true);for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)for(let c=-4;c<=4;c++)if((b+c)%2===0&&(a*b+c)%2!==0)[a,b+1,b*c,a+c,a*b*c,b-c+1].forEach((v,i)=>{if(v%2!==0)t[i]=false;});return t.map((v,i)=>v?letter(i):null).filter(Boolean);},
+  'Q-ARI-0039': ()=>{for(let n=1;n<40;n++)for(let d=1;d<40;d++){const x=n/d;if(Math.abs(1/(1+1/(2+1/x))-8/11)<1e-12)return{value:x};}},
+  'Q-ARI-0040': q=>one(q,100*(100*1.5*0.8/100-1)),
+  'Q-ARI-0041': ()=>{const s=[];for(let p=1;p<100;p++)s.push({p});return qc(s,o=>200*(1+o.p/100)*(1-o.p/100),()=>200);},
+  'Q-ARI-0042': q=>{for(let k=1;k<200;k++)if(5*k-12===3*k+12)return one(q,8*k);},
+  'Q-ARI-0043': q=>{const x=Math.log2(3),y=Math.log2(5);return one(q,2**(2*x+y-1));},
+  'Q-ARI-0044': ()=>qc([{}],()=>Math.sqrt(50)+Math.sqrt(18),()=>Math.sqrt(128)),
+  'Q-ARI-0045': q=>one(q,String(5n**21n*2n**18n).length),
+  'Q-ARI-0046': ()=>{const s=[];for(let k=-400;k<=400;k++){const x=k/4;if(Math.abs(Math.abs(x-4)-3*Math.abs(x))<1e-12)s.push({x});}return qc(s,o=>o.x,()=>0);},
+  'Q-ARI-0047': q=>many(q,x=>Math.abs(x+2)+Math.abs(x-4)===6),
+  'Q-ARI-0048': ()=>{const s=[];for(let x=1;x<40;x++)for(let y=x+1;y<40;y++)s.push({x:x/40,y:y/40});return qc(s,o=>o.x/o.y,o=>o.x*o.y);},
+  'Q-ARI-0049': ()=>{const a=[3,5];while(a.length<100)a.push(a[a.length-1]-a[a.length-2]);return a[99];},
+  'Q-ARI-0050': ()=>{let s=0;for(let i=1;i<=200;i++)if(i%3===0&&i%6)s+=i;return s;},
+  'Q-ARI-0051': ()=>{const s=[];for(let k=1;k<20;k++){const d=[0,k,k+3,2*k+7],f=4/sd(d),S=d.map(x=>x*f);s.push({T:S.map(x=>-2*x+5)});}return qc(s,o=>sd(o.T),()=>8);},
+  'Q-ARI-0052': q=>closest(q,2000*(1-Phi(1))),
+  'Q-ARI-0053': ()=>Number(2n**50n%7n),
+  'Q-ALG-0034': ()=>{const f=x=>(2*x-1)/3-(x+2)/4-2;let a=-100,b=100;for(let i=0;i<200;i++){const m=(a+b)/2;f(m)<0?a=m:b=m;}return Math.round(a*1e6)/1e6;},
+  'Q-ALG-0035': ()=>{const s=[];for(let y=-10;y<=10;y+=0.5)s.push({x:(5*y+10)/5,y});return qc(s,o=>o.x-o.y,()=>2);},
+  'Q-ALG-0036': q=>many(q,k=>k<0&&k*k-144===0)[0],
+  'Q-ALG-0037': ()=>{const d=Math.sqrt(33),r=(7+d)/2,s=(7-d)/2;return Math.round((r*r+s*s)*1e9)/1e9;},
+  'Q-ALG-0038': q=>many(q,k=>36-4*k>0),
+  'Q-ALG-0039': ()=>qc(xs(x=>x*x>x),s=>s.x,()=>1),
+  'Q-ALG-0040': q=>{let m=-1;for(let x=-2;x<=5;x+=0.25)for(let y=-4;y<=3;y+=0.25)m=Math.max(m,(x-y)**2);return one(q,m);},
+  'Q-ALG-0041': ()=>{const t=Array(6).fill(true);for(let a=-8;a<0;a+=0.25)for(let b=0.25;b<-a;b+=0.25)[a+b<0,a*b<0,a*a>b*b,1/a>1/b,a/b<-1,b-a<0].forEach((v,i)=>{if(!v)t[i]=false;});return t.map((v,i)=>v?letter(i):null).filter(Boolean);},
+  'Q-ALG-0042': ()=>{for(let x=-50;x<=50;x+=0.5){const y=14-x,z=21-y;if(x+z===17)return x+y+z;}},
+  'Q-ALG-0043': q=>many(q,k=>3*-10-k*6===0&&3*5-6*8!==0)[0],
+  'Q-ALG-0044': q=>{const f=x=>x*x-4*x,g=[a=>-8,a=>2*a-8,a=>4*a-8,a=>4*a,a=>4*a+8];return letter(g.findIndex(h=>[-3,0,1,2.5,7].every(a=>Math.abs(h(a)-(f(a+1)-f(a-1)))<1e-9)));},
+  'Q-ALG-0045': ()=>{for(let a=-20;a<=20;a++)for(let b=-50;b<=50;b++)if(2*a+b===7&&5*a+b===16)return -4*a+b;},
+  'Q-ALG-0046': q=>many(q,k=>Math.abs((k-5)/6-(-6/3))<1e-9)[0],
+  'Q-ALG-0047': ()=>shoelace([[-3,0],[6,0],[0,6]].filter(([x,y])=>[y===2*x+6,y===-x+6,y===0].filter(Boolean).length===2)),
+  'Q-ALG-0048': ()=>{const f=x=>(x-3)**2-4,r=[];for(let x=-20;x<=20;x++)if(f(x)===0)r.push(x);return r.length===2?qc([{}],()=>r[0]*r[1],()=>f(0)):'?';},
+  'Q-ALG-0049': q=>q.choices.map((c,i)=>{const m=c.replace(/−/g,'-').match(/\((-?\d+), (-?\d+)\)/);return (m[1]-1)**2+(+m[2]+2)**2===25?letter(i):null;}).filter(Boolean),
+  'Q-ALG-0050': q=>{const T=300/100;return one(q,300-(45+55)*(T-1));},
+  'Q-ALG-0051': ()=>{let done=0,min=0;while(done<60*60-1e-9){done+=min<240?6:8;min++;}return min/60;},
+  'Q-ALG-0052': ()=>{for(let b=1;b<30;b+=0.5)for(let c=0;c<b;c+=0.5)if(24/(b-c)===3&&24/(b+c)===2)return qc([{c}],s=>s.c,()=>2.5);},
+  'Q-ALG-0053': q=>many(q,x=>Math.abs((60-x)*0.3/60-0.2)<1e-9)[0],
+  'Q-ALG-0054': ()=>{for(let n=1;n<100;n++)for(let o=1;o<100;o++)if(2*n===3*o&&4*(n+8)===5*(o+8))return n;},
+  'Q-ALG-0055': q=>one(q,Math.round((60*1.4+40*0.75-100)*1e6)/1e6),
+  'Q-ALG-0056': ()=>{const s=[];for(let P=1;P<2000;P+=333)for(let r=0.5;r<60;r+=3.5)s.push({P,r});return qc(s,o=>o.P*(1+o.r/100)**2-o.P,o=>2*o.P*o.r/100);},
+  'Q-ALG-0057': ()=>{const s=[];for(let x=-20;x<=20;x++)for(let y=-20;y<=20;y++)if(x*x-5*x+6===0&&y*y-7*y+12===0)s.push({x,y});return qc(s,o=>o.x,o=>o.y);},
+  'Q-ALG-0058': q=>one(q,ints(-100,100).filter(({x})=>(x-2)*(x+5)<=0&&x*x>4).length),
+  'Q-ALG-0059': q=>many(q,x=>Math.abs(Math.abs(x-1)-x+1)<1e-9),
+  'Q-GEO-0030': q=>{let a=0,b=100;for(let i=0;i<200;i++){const m=(a+b)/2;Math.sqrt(m*m-m*m/4)<9?a=m:b=m;}return one(q,a*9/2);},
+  'Q-GEO-0031': ()=>qc([{}],()=>Math.acos((36+49-100)/(2*6*7))*180/Math.PI,()=>90),
+  'Q-GEO-0032': ()=>{const B=[-3,-10],C=[7,-10],k=0.4,D=B.map(v=>v*k),E=C.map(v=>v*k);const t=shoelace([[0,0],D,E]);return Math.round(shoelace([D,B,C,E])*12/t*1e6)/1e6;},
+  'Q-GEO-0033': ()=>Math.sqrt(625-(Math.sqrt(625-49)-4)**2)-7,
+  'Q-GEO-0034': q=>many(q,x=>x>3&&x<13&&[[5,8,x],[5,x,8],[8,x,5]].every(([a,b,c])=>(a*a+b*b-c*c)/(2*a*b)>1e-9)),
+  'Q-GEO-0035': ()=>{const s=[];for(let ax=-5;ax<9;ax+=1.5)for(let ay=1;ay<9;ay+=2)for(let k=1;k<4;k++)s.push({A:[ax,ay],k});return qc(s,o=>shoelace([o.A,[0,0],[2*o.k,0]]),o=>2*shoelace([o.A,[2*o.k,0],[3*o.k,0]]));},
+  'Q-GEO-0036': q=>{let s=0;const n=200000,a=0,b=6;for(let i=0;i<n;i++){const x=(i+.5)*6/n;s+=(Math.sqrt(36-x*x)-(6-x))*6/n;}return closest(q,s);},
+  'Q-GEO-0037': q=>one(q,[1,3,6,15].map(r=>Math.PI*((r*r+64)-r*r)).reduce((a,b)=>Math.abs(a-b)<1e-9?a:NaN)),
+  'Q-GEO-0038': ()=>{const d=Math.hypot(5,12);let m=1e9;for(let i=0;i<3600;i++){const t=i*Math.PI/1800;m=Math.min(m,Math.hypot(5*Math.cos(t)-d,5*Math.sin(t)));}return Math.round(m*1e9)/1e9;},
+  'Q-GEO-0039': ()=>qc(ints(1,50),s=>s.x*s.x/(4*Math.PI),s=>(s.x/4)**2),
+  'Q-GEO-0040': q=>one(q,72/360*2*Math.PI*10+20),
+  'Q-GEO-0041': q=>{const a=10,b=24,c=26,s=30,K=Math.sqrt(s*(s-a)*(s-b)*(s-c)),R=a*b*c/(4*K);return one(q,Math.PI*R*R-K);},
+  'Q-GEO-0042': ()=>{const p=Math.round((Math.PI*6*6*7.5/(Math.PI*25*10)-1)*1e6)/1e4;return ({'-10':'A','-5':'B','0':'C','8':'D','15':'E'})[p]||'?'+p;},
+  'Q-GEO-0043': ()=>{let v=0;const n=20000;for(let i=0;i<n;i++){const z=-3+(i+.5)*6/n;v+=Math.PI*(9-z*z)*6/n;}return Math.round(v/(Math.PI*16)*1e5)/1e5;},
+  'Q-GEO-0044': ()=>{const s=[];for(let a=1;a<=24;a++)for(let b=1;b<=24;b++)if(24%(a*b)===0)s.push({a,b,c:24/a/b});return qc(s,o=>2*(o.a*o.b+o.b*o.c+o.a*o.c),()=>52);},
+  'Q-GEO-0045': q=>{let lo=0,hi=10;for(let i=0;i<200;i++){const m=(lo+hi)/2;Math.PI*m*m*7/3<Math.PI*7?lo=m:hi=m;}return one(q,lo);},
+  'Q-GEO-0046': ()=>{let n=3;while((n-2)*180!==1800)n++;return subsets(n,2).filter(([a,b])=>{const d=b-a;return d!==1&&d!==n-1;}).length;},
+  'Q-GEO-0047': q=>{const t=150*Math.PI/180,u=[6*Math.cos(t),6*Math.sin(t)];return one(q,shoelace([[0,0],[10,0],[10+u[0],u[1]],u]));},
+  'Q-GEO-0048': q=>many(q,p=>divisors(48).some(d=>2*(d+48/d)===p)),
+  'Q-GEO-0049': ()=>{for(let x=0;x<90;x+=0.5){const A=2*x,B=3*x+10,C=180-130;if(A+B+C===180)return B;}},
+  'Q-GEO-0050': ()=>qc([{}],()=>{const m=30*6,h=(3*60+30)*0.5,d=Math.abs(m-h);return Math.min(d,360-d);},()=>90),
+  'Q-GEO-0051': ()=>{const s=[];for(let d=10;d<=170;d+=10)s.push({t:d*Math.PI/180});return qc(s,o=>shoelace([[0,0],[5,0],[5+5*Math.cos(o.t),5*Math.sin(o.t)],[5*Math.cos(o.t),5*Math.sin(o.t)]]),()=>25);},
+  'Q-GEO-0052': ()=>{const m=P=>P.map((p,i)=>{const r=P[(i+1)%4];return[(p[0]+r[0])/2,(p[1]+r[1])/2];}),s=[[0,0],[4,0],[4,4],[0,4]];return{value:shoelace(m(m(s)))/shoelace(s)};},
+  'Q-DAT-0034': ()=>{let m=0;for(let a=1;a<=14;a++)for(let b=a;b<=14;b++)for(let d=14;d<=60;d++){const e=60-a-b-14-d;if(e>=d)m=Math.max(m,e);}return m;},
+  'Q-DAT-0035': ()=>{const s=[[7,8,9,10,11,12,13],[1,2,3,10,11,12,13],[7,8,9,10,11,12,100]].filter(l=>median(l)===10&&new Set(l).size===7).map(l=>({l}));return qc(s,o=>mean(o.l),()=>10);},
+  'Q-DAT-0036': q=>{const p=Array.from({length:400},(_,i)=>(i+.5)/4);return one(q,p.filter(x=>x>70&&x<85).length);},
+  'Q-DAT-0037': ()=>{const d=Array.from({length:20},(_,i)=>i*i+i/7+1),e=d.map(x=>3*x+10),r=a=>Math.max(...a)-Math.min(...a),iq=a=>{const s=a.slice().sort((x,y)=>x-y);return median(s.slice(10))-median(s.slice(0,10));};return [mean,median,r,iq,sd].map((f,i)=>Math.abs(f(e)-3*f(d))<1e-9?letter(i):null).filter(Boolean);},
+  'Q-DAT-0038': ()=>{for(let n=1;n<=60;n++)for(let m=0;m<=n;m++)if(90*m+50*(n-m)===58*n)return{value:m/n};},
+  'Q-DAT-0039': ()=>{for(let x=0;x<=200;x+=0.5)if((4*78+2*x)/6===82)return x;},
+  'Q-DAT-0040': ()=>{for(let t=0;t<=80;t++){const one=80-20-t;if(one>=0&&one+2*20+3*t===45+40+35)return t;}},
+  'Q-DAT-0041': q=>many(q,b=>70-b>=0&&60-b>=0&&100-(70+60-b)>=0),
+  'Q-DAT-0042': q=>{const P=a=>a.length<2?[a]:a.flatMap((x,i)=>P([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));return one(q,P([...'GRADE']).filter(p=>Math.abs(p.indexOf('A')-p.indexOf('E'))>1).length);},
+  'Q-DAT-0043': ()=>subsets(7,4).filter(s=>!(s.includes(0)&&s.includes(1))).length,
+  'Q-DAT-0044': ()=>qc([{}],()=>subsets(10,2).length,()=>subsets(10,2).filter(([a,b])=>b-a>1&&b-a<9).length),
+  'Q-DAT-0045': q=>{let n=0;for(let i=0;i<10;i++)for(let j=0;j<10;j++)if((i<7)!==(j<4))n++;return one(q,n/100);},
+  'Q-DAT-0046': ()=>{const s=[];for(let b=0;b<=10;b++)if(7-b>=0&&5-b>=0&&10-(12-b)>=0)s.push({b:b/10});return qc(s,o=>o.b,()=>0.2);},
+  'Q-DAT-0047': ()=>{let n=0;for(let a=1;a<7;a++)for(let b=1;b<7;b++)if((a+b)%4===0)n++;return{value:n/36};},
+  'Q-DAT-0048': q=>{const d=[10,12,14,16,18];return many(q,x=>sd(d.concat(x))<sd(d)-1e-9);},
+  'Q-DAT-0049': ()=>{const v=chart('CH-ENG').parts[0].series[0].values,p=v.slice(1).map((x,i)=>x/v[i]-1);return letter(p.indexOf(Math.max(...p)));},
+  'Q-DAT-0050': ()=>{const p=chart('CH-ENG').parts,s=p[0].series[0].values[5]*p[1].slices.find(x=>x.label==='Solar').value/100;return Math.round(s/1.6*1e9)/1e9;},
+  'Q-DAT-0051': q=>{const p=chart('CH-ENG').parts;return q.choices.map((c,i)=>p[1].slices.find(s=>s.label===c).value/100*p[0].series[0].values[5]>40?letter(i):null).filter(Boolean);},
+  'Q-DAT-0052': ()=>{const v=chart('CH-ENG').parts[0].series[0].values;return qc([{}],()=>mean(v),()=>median(v));},
+  'Q-DAT-0053': q=>{const p=chart('CH-ENG').parts,T=p[0].series[0].values[5],c=p[1].slices.find(s=>s.label==='Coal').value/100*T;return closest(q,c*0.8/(T*1.1)*100);},
+  'Q-DAT-0054': ()=>{const s=chart('CH-ENG').parts[1].slices,o=s.filter(x=>x.label!=='Gas'&&x.label!=='Coal');return{value:s.find(x=>x.label==='Hydro').value/sum(o.map(x=>x.value))};},
+  'Q-DAT-0055': q=>{const r=SHOP();return closest(q,100*r[2].n*r[2].v/sum(r.map(x=>x.n*x.v)));},
+  'Q-DAT-0056': q=>{const r=SHOP();return closest(q,sum(r.map(x=>x.n*x.r))/sum(r.map(x=>x.n)));},
+  'Q-DAT-0057': ()=>SHOP().map((x,i)=>x.n*x.r/100>250?letter(i):null).filter(Boolean),
+  'Q-DAT-0058': ()=>{const r=SHOP(),v=r[3].n*r[3].v/r[0].n;return Math.round((v/r[0].v-1)*1e8)/1e6;},
+  'Q-DAT-0059': q=>{const r=SHOP();return one(q,Math.round(sum(r.map(x=>x.n*x.v))/sum(r.map(x=>x.n))));},
+  'Q-DAT-0060': ()=>{const r=SHOP(),k=x=>x.n*x.v*(100-x.r)/100;return qc([{}],()=>k(r[1]),()=>k(r[3]));},
+  'Q-DAT-0061': ()=>{const c=chart('CH-ENROL').series.map(s=>s.values),f=i=>100*c[1][i]/(c[0][i]+c[1][i]+c[2][i]);return Math.round((f(3)-f(0))*1e9)/1e9;},
+  'Q-DAT-0062': q=>{const c=chart('CH-ENROL').series.map(s=>s.values),f=i=>c[0][i]/(c[0][i]+c[1][i]+c[2][i]);return one(q,Math.round((1-f(3)/f(0))*1e8)/1e6);},
+  'Q-DAT-0063': ()=>{const s=chart('CH-ENROL').series;return qc([{}],()=>s[2].values[2]/s[2].values[1],()=>s[1].values[2]/s[1].values[0]);},
+  'Q-DAT-0064': ()=>{const c=chart('CH-ENROL').series.map(s=>s.values);return[0,1,2,3].map(i=>3*c[2][i]>=c[0][i]+c[1][i]+c[2][i]?letter(i):null).filter(Boolean);},
+  'Q-DAT-0065': ()=>{const c=chart('CH-ENROL').series.map(s=>s.values[3]);return{value:(c[0]*40+c[1]*30+c[2]*10)/100/sum(c)};},
+  'Q-DAT-0066': ()=>{const v=chart('CH-COMM').series[0].values,l=v.flatMap((n,i)=>Array(n).fill(i));return l[74]===l[75]?letter(l[74]-1):'?';},
+  'Q-DAT-0067': ()=>{const v=chart('CH-COMM').series[0].values;return sum(v.map((n,i)=>n*(10*i+9)))/sum(v);},
+  'Q-DAT-0068': ()=>{const l=chart('CH-COMM').series[0].values.flatMap((n,i)=>Array(n).fill(10*i)),b=l.filter(x=>x>=30);return{value:b.filter(x=>x>=50).length/b.length};},
+  'Q-DAT-0069': ()=>{const s=[],n=chart('CH-COMM').series[0].values.length;for(let a=0;a<=9;a++)for(let b=10*(n-1);b<10*n;b++)s.push({r:b-a});return qc(s,o=>o.r,()=>59);},
+  'Q-DAT-0070': q=>{const l=chart('CH-COMM').series[0].values.flatMap((n,i)=>Array(n).fill(10*i)),lo=l.slice(75)[37];return many(q,x=>x>=lo&&x<=lo+9);},
   // diagnostic Quant (all 10)
   'Q-DIA-0001': () => qc(xs(x => x !== 0), s => 1 / s.x, s => s.x),
   'Q-DIA-0002': q => { const p = 100 * 1.2 * 0.8; return letter(pickIndex(q.choices, p, s => parseFloat(s))); },
@@ -225,6 +333,7 @@ function same(q, got) {
   return got === q.answer;
 }
 let bad = 0, n = 0;
+G.questions.concat(G.diagnostic.questions).filter(q => q.section === 'quant' && !checks[q.id]).forEach(q => { console.log('NO CHECK', q.id); bad++; });
 const quantTotal = G.questions.filter(q => q.section === 'quant').length;
 Object.keys(checks).forEach(id => {
   const q = all[id]; if (!q) { console.log('MISSING', id); bad++; return; }
