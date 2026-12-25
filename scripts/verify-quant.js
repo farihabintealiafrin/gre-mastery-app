@@ -36,6 +36,29 @@ const median = a => { const s = a.slice().sort((p, q) => p - q), n = s.length; r
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const lcm = (a, b) => a * b / gcd(a, b);
 
+const sum = a => a.reduce((s, x) => s + x, 0);
+const ints = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => ({ x: a + i }));
+const divisors = n => { const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return d; };
+const subsets = (n, k) => { const out = []; (function go(s, c) { if (c.length === k) { out.push(c); return; } for (let i = s; i < n; i++) go(i + 1, c.concat(i)); })(0, []); return out; };
+const shoelace = P => Math.abs(P.reduce((s, p, i) => { const r = P[(i + 1) % P.length]; return s + p[0] * r[1] - r[0] * p[1]; }, 0)) / 2;
+// standard normal CDF by numerical integration
+const Phi = z => { let s = 0; const n = 4000, h = z / n; for (let i = 0; i < n; i++) { const m = (i + 0.5) * h; s += Math.exp(-m * m / 2) * h; } return 0.5 + s / Math.sqrt(2 * Math.PI); };
+// value of a choice written in the app's math notation: 18√3, 2^{12}, \\frac{3}{8}, 6\\pi, 1,200, 45%, $30, 60°
+function val(c) {
+  let e = String(c).replace(/−/g, '-').replace(/(\d),(?=\d{3})/g, '$1').replace(/[$°%]/g, '').replace(/×/g, '*').replace(/\\pi|π/g, '(P)');
+  for (let i = 0; i < 4; i++) e = e.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\{([^{}]*)\}/g, '(R($1))').replace(/\^\{([^{}]*)\}/g, '**($1)');
+  e = e.replace(/√(\d+)/g, '(R($1))').replace(/\^(\d+)/g, '**$1').replace(/(\d|\))\s*\(/g, '$1*(').replace(/\bR\*\(/g, 'R(').replace(/\)(?=\d)/g, ')*');
+  if (!/^[\dPR().+*/\s-]+$/.test(e)) return NaN;
+  try { return Function('P', 'R', 'return ' + e)(Math.PI, Math.sqrt); } catch (x) { return NaN; }
+}
+const many = (q, pred) => q.choices.map((c, i) => pred(val(c)) ? letter(i) : null).filter(Boolean);
+const one = (q, v) => { const m = many(q, x => Math.abs(x - v) < 1e-9 * Math.max(1, Math.abs(v))); return m.length === 1 ? m[0] : '?' + v; };
+const closest = (q, v) => letter(q.choices.map(c => Math.abs(val(c) - v)).reduce((b, d, i, a) => d < a[b] ? i : b, 0));
+// chart data, read from the charts themselves so a check fails if chart and question drift apart
+const chart = id => G.charts.find(c => c.id === id), col = (id, k) => chart(id).series[k].values;
+const REV = { 2022: col('CH-REV', 0), 2023: col('CH-REV', 1) }, MUS = { A: col('CH-MUS', 0), B: col('CH-MUS', 1) };
+const EMP = { pct: chart('CH-EMP').parts[0].slices.map(s => s.value), rem: chart('CH-EMP').parts[1].rows[0].slice(1).map(parseFloat) };
+
 /* ---------- checks: id -> function returning the recomputed answer ---------- */
 const checks = {
   // seeded random sample (22 of 96 practice Quant questions = 23%)
@@ -103,6 +126,82 @@ const checks = {
     const truth = [med === 8, iqr === 8, Math.max(...d) - Math.min(...d) === 15, mean(d) > med, q3 === 15, 18 > q3 + 1.5 * iqr]; return truth.map((t, i) => t ? letter(i) : null).filter(Boolean); },
   'Q-DAT-0032': q => { for (let n = 1; n < 500; n++) if (Math.abs((20 * 72 + 84 * n) / (20 + n) - 79) < 1e-9) return letter(pickIndex(q.choices, n)); },
   'Q-DAT-0033': () => { let committees = 0, lineups = 0; for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) for (let c = 0; c < 8; c++) { if (a === b || b === c || a === c) continue; lineups++; if (a < b && b < c) committees++; } return qc([{}], () => committees, () => lineups / 6); },
+  // ---- the rest of the original bank (Dec 2026): every practice key is now re-solved
+  'Q-ARI-0002': () => qc(ints(-20, 20), s => s.x ** 2, s => s.x),
+  'Q-ARI-0003': () => qc(xs(), s => Math.abs(s.x), s => s.x),
+  'Q-ARI-0005': () => qc(xs(x => x !== 0), s => s.x + 1 / s.x, () => 2),
+  'Q-ARI-0006': () => qc(xs(x => x >= 0), s => Math.sqrt(s.x), s => s.x),
+  'Q-ARI-0007': () => qc(xys((x, y) => x * y > 0), s => s.x + s.y, () => 0),
+  'Q-ARI-0008': () => qc([{}], () => 0.38 * 250, () => 2.5 * 38),
+  'Q-ARI-0009': () => qc([{}], () => divisors(72).length, () => divisors(100).length),
+  'Q-ARI-0010': q => { const p = 1000 * 1.2 * 0.75 / 1000 - 1; return letter(q.choices.findIndex(c => { const m = parseFloat(c.replace(/\D+/, '')) || 0; return Math.abs((/decrease/.test(c) ? -m : m) - 100 * p) < 1e-9; })); },
+  'Q-ARI-0011': q => { const r = new Set(); for (let n = 5; n < 700; n += 7) r.add((3 * n + 4) % 7); return r.size === 1 ? one(q, [...r][0]) : '?'; },
+  'Q-ARI-0012': q => { const r = []; for (let n = 1; n <= 400; n++) if (gcd(n, 36) === 6 && lcm(n, 36) === 180) r.push(n); return r.length === 1 ? one(q, r[0]) : '?'; },
+  'Q-ARI-0013': q => { let u = 1; for (let i = 0; i < 98; i++) u = u * 3 % 10; return one(q, u); },
+  'Q-ARI-0014': q => { for (let a = -50; a <= 50; a++) for (let d = -20; d <= 20; d++) if (a + 2 * d === 14 && a + 9 * d === 49) return one(q, a + 19 * d); },
+  'Q-ARI-0015': q => closest(q, 100 * (Phi(2) - Phi(-1))),
+  'Q-ARI-0018': q => many(q, v => v === 4096),
+  'Q-ARI-0019': q => many(q, v => { let m = v, a = 0, b = 0; while (m % 2 === 0) { m /= 2; a++; } while (m % 3 === 0) { m /= 3; b++; } return m === 1 && a > 0 && b > 0 && divisors(v).length === 12; }),
+  'Q-ARI-0020': q => many(q, v => Number.isInteger(v) && Math.abs(v - 3) < 5),
+  'Q-ARI-0021': () => 100 * 30 / 24,
+  'Q-ARI-0022': () => { let s = 0; for (let n = 21; n <= 59; n++) if (n % 2) s += n; return s; },
+  'Q-ARI-0023': () => { for (let n = 2; ; n++) if (n % 4 === 1 && n % 5 === 1 && n % 6 === 1) return n; },
+  'Q-ARI-0025': q => { const x = 7, y = 0.4 * x / 0.25; return one(q, 100 * (y - x) / x); },
+  'Q-ALG-0001': () => qc(xs(), s => (s.x - 1) ** 2, s => s.x ** 2 - 1),
+  'Q-ALG-0002': () => qc(xs(), s => s.x / 2, s => s.x / 3),
+  'Q-ALG-0003': () => qc(xys((a, b) => a > b), s => s.x ** 2, s => s.y ** 2),
+  'Q-ALG-0007': () => qc(xs(x => x > -1 && x < 1), s => s.x, s => s.x ** 3),
+  'Q-ALG-0008': () => qc(xs(x => x * x > 4), s => s.x, () => 2),
+  'Q-ALG-0009': () => qc([{}], () => (0 - 3) / (4 - 0), () => -0.7),
+  'Q-ALG-0010': q => { for (let x = -20; x <= 20; x += 0.5) { const y = 4 * x - 10; if (2 * x + 3 * y === 12) return one(q, x * y); } },
+  'Q-ALG-0011': q => { for (let m = 60; m < 1200; m++) if (60 * m / 60 === 80 * (m - 60) / 60) { const h = 1 + Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return letter(q.choices.findIndex(c => c.startsWith(h + ':' + mm))); } },
+  'Q-ALG-0012': q => letter(q.choices.findIndex(c => Math.abs(1 / 10 + 1 / +c - 1 / 6) < 1e-9)),
+  'Q-ALG-0013': q => { const p = [0, 2 / -3 * 0 - 2], r = [3, 0], d = [r[0] - p[0], r[1] - p[1]]; return letter(q.choices.findIndex(c => Math.abs(d[0] * (2 - 0) + d[1] * (1 - val(c))) < 1e-9)); },
+  'Q-ALG-0014': q => many(q, k => Math.abs((3 + k) / (3 - k) - 4) < 1e-9)[0],
+  'Q-ALG-0015': q => many(q, a => Math.abs((10 + a) / (40 + a) - 0.4) < 1e-9)[0],
+  'Q-ALG-0017': q => { const p = []; for (let a = -2.995; a < 2; a += 0.005) for (let b = 1.005; b < 4; b += 0.005) p.push(a * b); const lo = Math.min(...[p.reduce((m, v) => Math.min(m, v))]), hi = p.reduce((m, v) => Math.max(m, v)); return many(q, v => v > lo && v < hi); },
+  'Q-ALG-0018': q => q.choices.map((c, i) => { const m = c.replace(/−/g, '-').match(/\((-?\d+), (-?\d+)\)/); return Math.abs(+m[1] - 2) - 1 === +m[2] ? letter(i) : null; }).filter(Boolean),
+  'Q-ALG-0019': q => q.choices.map((c, i) => 60 * (1 - (c === '33⅓' ? 100 / 3 : +c) / 100) - 40 > 1e-9 ? letter(i) : null).filter(Boolean),
+  'Q-ALG-0020': () => { for (let x = -100; x <= 100; x++) if (5 * (x - 3) === 2 * x + 9) return x; },
+  'Q-ALG-0021': () => { for (let n = 10; n <= 100; n++) if (n + 6 === 2 * (n - 10)) return n; },
+  'Q-ALG-0022': () => { let m = 5000; for (let i = 0; i < 2; i++) m += m * 0.04; return Math.round((m - 5000) * 100) / 100; },
+  'Q-ALG-0023': () => 240 / (120 / 30 + 120 / 60),
+  'Q-ALG-0024': () => { const f = x => (x + 2) / (x + 5); return { value: f(f(1)) }; },
+  'Q-ALG-0025': q => one(q, (5 - 2) ** 2), // x = 5, y = 2: 25 + 4 = 29 and xy = 10
+  'Q-GEO-0001': () => { const s = []; for (let t = 1; t < 180; t++) s.push({ pr: Math.sqrt(25 + 144 - 120 * Math.cos(t * Math.PI / 180)) }); return qc(s, o => o.pr, () => 13); },
+  'Q-GEO-0002': () => qc([{}], () => 2 * Math.PI * Math.sqrt(36), () => 12 * Math.PI),
+  'Q-GEO-0003': () => { const s = []; for (let a = 1; a < 90; a++) { const t = [a, a, 180 - 2 * a]; if (t.includes(40)) s.push({ m: Math.max(...t) }); } return qc(s, o => o.m, () => 100); },
+  'Q-GEO-0004': () => qc([{}], () => (6 - 2) * 180, () => 2 * 360),
+  'Q-GEO-0006': () => { for (let y = 1; y < 180; y++) if (2 * y + y === 180) return qc([{ x: 2 * y }], s => s.x, () => 120); },
+  'Q-GEO-0007': () => { const P = [0, 1, 2, 3].map(k => [5 * Math.cos(k * Math.PI / 2), 5 * Math.sin(k * Math.PI / 2)]); return qc([{}], () => shoelace(P), () => 25 * Math.PI / 2); },
+  'Q-GEO-0008': q => one(q, 0.5 * 12 * Math.sin(Math.PI / 6) * 12 * Math.cos(Math.PI / 6)),
+  'Q-GEO-0009': q => one(q, 6 * Math.PI / 9 * 180 / Math.PI),
+  'Q-GEO-0010': q => one(q, Math.hypot(2, 3, 6)),
+  'Q-GEO-0011': q => many(q, n => Math.abs((n - 2) * 180 / n - 140) < 1e-9)[0],
+  'Q-GEO-0012': q => one(q, 20 * Math.sqrt(9 / 4)),
+  'Q-GEO-0013': q => { const at = d => [Math.cos(d * Math.PI / 180), Math.sin(d * Math.PI / 180)], ang = (P, V, R) => { const a = [P[0] - V[0], P[1] - V[1]], b = [R[0] - V[0], R[1] - V[1]]; return Math.acos((a[0] * b[0] + a[1] * b[1]) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI; }; for (let c = 1; c < 180; c++) if (Math.abs(ang(at(0), at(270), at(-0.0 + c)) - 35) < 1e-6) return one(q, c); },
+  'Q-GEO-0014': q => many(q, p => { const t = p - 13; return t > 5 && t < 13; }),
+  'Q-GEO-0015': q => { const t = Array(6).fill(true); [[3, 1], [2, 5], [4, 4.5]].forEach(([a, b]) => { const P = [[a, 0], [0, b], [-a, 0], [0, -b]], side = P.map((p, i) => Math.hypot(p[0] - P[(i + 1) % 4][0], p[1] - P[(i + 1) % 4][1])), ang = P.map((p, i) => { const u = P[(i + 3) % 4], w = P[(i + 1) % 4], x = [u[0] - p[0], u[1] - p[1]], y = [w[0] - p[0], w[1] - p[1]]; return Math.acos((x[0] * y[0] + x[1] * y[1]) / Math.hypot(...x) / Math.hypot(...y)); }), eq = (x, y) => Math.abs(x - y) < 1e-9;
+    [side.every(s => eq(s, side[0])), eq((P[2][0] - P[0][0]) * (P[3][0] - P[1][0]) + (P[2][1] - P[0][1]) * (P[3][1] - P[1][1]), 0), eq(a, b), eq(ang[0], ang[2]) && eq(ang[1], ang[3]), ang.every(x => eq(x, Math.PI / 2)), eq(P[0][0] + P[2][0], P[1][0] + P[3][0])].forEach((v, i) => { t[i] = t[i] && v; }); }); return t.map((v, i) => v ? letter(i) : null).filter(Boolean); },
+  'Q-GEO-0016': () => { const V = r => 4 / 3 * Math.PI * r ** 3, A = r => 4 * Math.PI * r * r, eq = (a, b) => Math.abs(a - b) < 1e-9; return [eq(V(2) / V(1), 8), eq(A(2) / A(1), 4), eq(V(2) / V(1), 4), eq(4 / 2, 2), eq(A(2) / A(1), 8)].map((v, i) => v ? letter(i) : null).filter(Boolean); },
+  'Q-GEO-0018': () => 2 * Math.hypot(12, 5),
+  'Q-GEO-0020': () => { let n = 0; const e = v => v === 0 || v === 2 ? 1 : 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) if (e(a) + e(b) + e(c) === 2) n++; return { value: n / 27 }; },
+  'Q-GEO-0021': q => many(q, x => 3 * x + 15 === 5 * x - 25)[0],
+  'Q-DAT-0001': () => { const g = REV[2022].map((v, i) => REV[2023][i] / v), m = Math.max(...g); return g.filter(x => x === m).length === 1 ? letter(g.indexOf(m)) : 'E'; },
+  'Q-DAT-0002': () => Math.round(100 * (sum(REV[2023]) / sum(REV[2022]) - 1)),
+  'Q-DAT-0003': () => REV[2023].map((v, i) => v / sum(REV[2023]) >= 0.2 ? letter(i) : null).filter(Boolean),
+  'Q-DAT-0004': () => Math.round(2400 * EMP.pct[0] / 100 * EMP.rem[0] / 100),
+  'Q-DAT-0005': q => closest(q, sum(EMP.pct.map((p, i) => p * EMP.rem[i] / 100))),
+  'Q-DAT-0006': () => { const r = EMP.pct.map((p, i) => p * EMP.rem[i]); return { value: r[3] / sum(r) }; },
+  'Q-DAT-0007': q => one(q, MUS.A.filter((v, i) => v > MUS.B[i]).length),
+  'Q-DAT-0008': () => qc([{}], () => mean(MUS.A), () => median(MUS.B)),
+  'Q-DAT-0009': () => MUS.A.slice(1).map((v, i) => v / MUS.A[i] > 1.15 ? letter(i) : null).filter(Boolean),
+  'Q-DAT-0010': () => qc(ints(-30, 30), s => mean([2, 4, 6, s.x]), s => median([2, 4, 6, s.x])),
+  'Q-DAT-0013': () => { const h = []; for (let i = 0; i < 8; i++) h.push([1, 2, 4].filter(b => i & b).length); return qc([{}], () => h.filter(x => x === 2).length, () => h.filter(x => x >= 2).length); },
+  'Q-DAT-0020': () => { const d = [4, 4, 6, 8, 13], e = [4, 4, 6, 8, 30]; return [mean(d) > median(d), median(d) > 4, 13 - 4 === 9, mean(d) === median(d), median(e) !== median(d)].map((v, i) => v ? letter(i) : null).filter(Boolean); },
+  'Q-DAT-0023': () => subsets(10, 3).filter(s => s.some(i => i >= 6)).length,
+  'Q-DAT-0024': () => { for (let x = 0; x <= 30; x += 0.5) if (14 * x + 8 * (30 - x) === 300) return x; },
+  'Q-DAT-0025': () => { const p = subsets(8, 2); return { value: p.filter(s => s.filter(i => i < 3).length === 1).length / p.length }; },
   // diagnostic Quant (all 10)
   'Q-DIA-0001': () => qc(xs(x => x !== 0), s => 1 / s.x, s => s.x),
   'Q-DIA-0002': q => { const p = 100 * 1.2 * 0.8; return letter(pickIndex(q.choices, p, s => parseFloat(s))); },
