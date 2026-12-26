@@ -23,6 +23,12 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 - [x] 13. Mistake patterns, weekly review, vocab quizzer (25 Dec 2026): three new tags (Algebra slip, Wrong setup, Time trap), evidence-based tag suggestions, Quant/Verbal patterns with hot spots and avoidable misses, drill per reason, retry ladder (3 then 7 days), automatic weekly review with a rule of the week and calendar file; keyboard quizzer (3 modes) replacing the old flashcards, import for the learner's own word groups; test-date-aware SRS; 5- and 6-month plans
 - [x] 14. Advice page (25 Dec 2026): next steps from the learner's progress, what helps / what does not, score-target tips, booking and test day, study-together sites
 - [x] 15. Harder Quant set (25 Dec 2026): all 128 existing Quant keys recomputed in code (no wrong keys found); 106 new Quant questions, mostly level 4–5; 4 new chart sets (electricity, online store, enrolment, commuting times) with 22 questions; simulated sections use one chart for Data Interpretation
+- [x] 16. Harder reading set (26 Dec 2026): 11 original passages (3 long, 5 short, 3 arguments) with 38 questions, mostly level 4–5; simulated Section 1 prefers easier passages
+
+## QA results (26 Dec 2026, step 16)
+
+- `validate-data.js`: all valid. `verify-quant.js`: 244 keys, all match (no Quant changes). `qa-e2e.js`: 94 checks pass. `qa-review-vocab.js`: 42 checks pass.
+- New reading set: every quotation in an explanation was checked against its passage by script; the right answer is the longest choice in 3 of 29 single-answer questions.
 
 ## QA results (25 Dec 2026, step 15)
 
@@ -78,14 +84,14 @@ Live counts: `node scripts/validate-data.js`. Quant key re-check: `node scripts/
 
 | Content | Count |
 |---|---|
-| Practice questions | 328 [150+] |
+| Practice questions | 366 [150+] |
 | Quant | 234 [90+]: Arithmetic 53 [22], Algebra 59 [24], Geometry 52 [20], Data 70 [24] |
 | Quant formats | QC 65 [30+], MC-single 73 [25+], MC-multi 35 [15+], numeric 47 + fraction 14 [15+ incl. 4+ fraction] |
 | Trap QCs with plug-in tables | 21 [15+] |
 | Data Interpretation | 31 on 7 chart sets [8+ on 2–3] |
-| Verbal | 94 [60+]: TC 31 (tc-1 12, tc-2 12, tc-3 7) [20+], SE 24 [15+], RC 39 [25+] |
-| RC passages | 14 incl. 8 argument [6+, 3+ argument]; select-in-passage 5 [2+] |
-| Difficulty mix | 12% L1–2, 35% L3, 53% L4–5 [≈25/45/30] — skewed hard on purpose (README decision 21) |
+| Verbal | 132 [60+]: TC 31 (tc-1 12, tc-2 12, tc-3 7) [20+], SE 24 [15+], RC 77 [25+] |
+| RC passages | 25 incl. 11 argument [6+, 3+ argument]; select-in-passage 8 [2+] |
+| Difficulty mix | 11% L1–2, 32% L3, 57% L4–5 [≈25/45/30] — skewed hard on purpose (README decision 21) |
 | Diagnostic | 10 Quant + 5 TC/SE + 5 RC [≈10/5/5], 2 own passages |
 | Lessons | 53: Quant 36, Verbal 12, AWA 5 (one per taxonomy subtopic) |
 | Vocabulary words | 1,064 [1,000+] in 58 clusters, 12 files |
@@ -113,8 +119,8 @@ Earlier QA (4 Dec 2026): mobile (390 px) overflow check on all main pages; dark 
 
 ## Remaining (for a later session)
 
-1. **Harder Reading Comprehension.** Add dense 150–450 word passages (science, humanities, social science) with level 4–5 inference and function questions. RC is now the smallest hard pool.
-2. **Easier items.** The bank skews hard (decisions 21 and 34). If it grows again, add level 1–2 items (especially Verbal) to bring the mix back toward 25/45/30.
+1. **Harder Text Completion and Sentence Equivalence.** These are now the smallest hard pools (TC 31, SE 24); add level 4–5 items, especially three-blank.
+2. **Easier items.** The bank skews hard (decisions 21, 34 and 36). If it grows again, add level 1–2 items (especially Verbal) to bring the mix back toward 25/45/30.
 3. **Keep the key check at 100%.** Every new Quant question needs an entry in `verify-quant.js`.
 4. **Score model.** Simulator scaled scores use a simple weighted-accuracy model (README, decision 8). Recalibrate against official POWERPREP scores once users log a few.
 5. **Vocab clusters.** 58 clusters; a few are small (e.g. "Skeptical and doubtful", 6 words). Optional: merge or grow them to 15+.
