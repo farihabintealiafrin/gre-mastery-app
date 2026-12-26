@@ -35,9 +35,11 @@ window.GRE = window.GRE || {};
   function takeRC(list, n, route, used) {
     var groups = U.groupBy(list.filter(function (q) { return !used[q.id]; }), function (q) { return q.passageId; });
     var seen = seenMap();
+    // keep the hardest passages out of Section 1 (average difficulty 4 or more) while others are unseen
+    var misfit = function (g) { return route === 'medium' && g.reduce(function (s, q) { return s + q.difficulty; }, 0) / g.length >= 4 ? 1 : 0; };
     var keys = U.shuffle(Object.keys(groups)).sort(function (a, b) {
       var fa = groups[a].filter(function (q) { return seen[q.id]; }).length / groups[a].length, fb = groups[b].filter(function (q) { return seen[q.id]; }).length / groups[b].length;
-      return fa - fb;
+      return fa - fb || misfit(groups[a]) - misfit(groups[b]);
     });
     var out = [];
     keys.forEach(function (k) {

@@ -699,3 +699,784 @@ GRE.questions.push(
   likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 90
 }
 );
+
+/* ---------- harder passages (science, humanities, social science, arguments) ---------- */
+GRE.passages.push(
+{ id: 'P-RC-07', title: 'Body size and cancer', type: 'long', paragraphs: [
+  ['Cancer arises when cells accumulate mutations that release them from the normal limits on division.',
+   'If every dividing cell carries a small and roughly equal risk of such a transformation, then animals with more cells, and animals that live longer, ought to develop cancer more often than small, short-lived ones.',
+   'Within a species the expectation is broadly borne out: among dogs and among humans, larger individuals are somewhat more likely to develop certain cancers.',
+   'Across species, however, it fails conspicuously; whales and elephants, which have many thousands of times as many cells as mice, do not appear to suffer correspondingly high rates of the disease.'],
+  ['The usual resolution of the puzzle appeals to natural selection.',
+   'A lineage cannot evolve great size or long life, the reasoning goes, unless it also evolves better ways of suppressing tumors, because individuals lacking them would die before reproducing.',
+   'Elephants seem to offer a striking confirmation: they carry some twenty copies of a gene that prompts damaged cells to self-destruct, whereas the human genome contains only one.',
+   'Yet the elephant\'s solution is evidently not a general one, for genome surveys of large whales have found no comparable duplication of that gene.'],
+  ['Two inferences are tempting here, and only one is warranted.',
+   'It is reasonable to conclude that different lineages have arrived at large size by different routes, so that no single anticancer mechanism should be expected in every giant.',
+   'It does not follow that a mechanism found in a large animal must have evolved because of its size.',
+   'Some of the elephant\'s extra copies may have accumulated by chance and been put to use only later, and several small species, the naked mole rat among them, are remarkably resistant to cancer without being large at all.',
+   'Nor, finally, should the puzzle itself be treated as settled fact: records of cancer in wild animals are sparse, and most of the available figures come from zoos, where animals live longer than they would in nature and where causes of death are recorded unevenly.']
+] },
+{ id: 'P-RC-08', title: 'Old music, new taste', type: 'long', paragraphs: [
+  ['When musicians in the second half of the twentieth century began performing Baroque works on gut strings, valveless horns and harpsichords, many of them described their aim as restoration.',
+   'Like a painting freed of darkened varnish, the music would be heard at last as its composers had intended, stripped of the lush vibrato and massive orchestras that later generations had imposed on it.'],
+  ['The movement\'s critics did not, for the most part, dispute its scholarship; they disputed its self-description.',
+   'Treatises and surviving instruments, they pointed out, leave a great deal undecided, and what performers chose when the evidence ran out was revealing.',
+   'Again and again they chose brisk tempos, lean textures and strict rhythm, qualities less securely attested in eighteenth-century sources than in the aesthetic of twentieth-century modernism, with its distaste for sentiment.',
+   'On this account, the performers had not escaped the taste of their own time but had given it a historical pedigree.'],
+  ['The criticism is acute, but it is often taken to prove more than it does.',
+   'To show that a performance satisfies modern taste is not to show that it misrepresents the past, since a choice may be both congenial to the present and historically sound.',
+   'Nor does the impossibility of complete recovery make all reconstructions equally arbitrary: an interpretation that ignores what the treatises do say is worse, by the movement\'s own standard, than one that respects them.',
+   'What the critics did succeed in discrediting was a rhetoric.',
+   'Few performers now speak of authenticity; they speak instead of being historically informed, a phrase that concedes the role of judgment while keeping the discipline of evidence.',
+   'If the earlier slogan survives mainly on the covers of old recordings, the loss is slight, for the playing it advertised was always better than the theory behind it.']
+] },
+{ id: 'P-RC-09', title: 'Signatures and readers', type: 'long', paragraphs: [
+  ['Before the nineteenth century few governments counted readers, and historians who wish to know how many people could read have had to look for indirect evidence.',
+   'The most widely used is the signature.',
+   'Where law or custom required couples to sign a marriage register, those who could not write their names made a mark instead, usually a cross, and the proportion of signatures to marks offers a measure that is standardized, abundant and comparable across regions and decades.'],
+  ['What exactly the measure measures is another matter.',
+   'In much of Protestant Europe, children were taught to read before they were taught to write, often with an interval of a year or more, and many, girls especially, left school in between.',
+   'A woman who marked the register with a cross may therefore have read her Bible every evening.',
+   'Signatures, on this evidence, understate the ability to read, and they understate it more for women than for men.',
+   'But they may also overstate literacy in a fuller sense, since some people learned to form their own names and nothing else.'],
+  ['It has been tempting to suppose that these two errors cancel out.',
+   'The supposition is convenient rather than reasoned, for there is no cause to think the errors equal, and even if they happened to be equal in one place and decade, the interval between lessons in reading and lessons in writing shrank as schooling was reorganized, so that the first error would diminish over time while the second need not.',
+   'A rise in signatures might thus record not the spread of reading but the arrival of writing among people who already read.',
+   'The register remains indispensable, but chiefly as a record of writing; used as an index of reading, it is least trustworthy precisely where historians have found it most attractive, in tracing change over long periods.']
+] },
+{ id: 'P-RC-10', title: 'What fungi carry', type: 'short', paragraphs: [
+  ['Many forest trees are linked underground by fungi that colonize the roots of more than one plant, and popular accounts describe these links as a kind of social network through which trees nourish their offspring and warn their neighbors.',
+   'The metaphor rests on real experiments: carbon labeled in one seedling has been traced to another, and seedlings attached to fungal networks have sometimes grown better than isolated ones.',
+   'But the step from these results to the popular account is long.',
+   'Labeled carbon may travel through soil water as well as through fungi, and few field studies have excluded that route.',
+   'Where benefits to seedlings have appeared, other studies, just as careful, have found no effect or even harm, as might be expected if established trees compete with seedlings through the same connections.',
+   'And the evidence for signals of warning comes almost entirely from potted plants.',
+   'None of this shows that the networks are unimportant; a fungus that redistributes resources for its own advantage would be no less interesting than a benevolent tree.',
+   'It does suggest that a hypothesis has been repeated so often, and so charmingly, that repetition has begun to do the work of evidence.']
+] },
+{ id: 'P-RC-11', title: 'The unfinished captives', type: 'short', paragraphs: [
+  ['Visitors who admire Michelangelo\'s unfinished captives, figures that seem to struggle out of the rough stone, often assume that the roughness was the point.',
+   'Critics since the nineteenth century have encouraged them, finding in the half-carved blocks an image of spirit striving against matter.',
+   'The documentary record is less poetic.',
+   'The captives were begun for a papal tomb whose design was reduced again and again over four decades, and when the plan came to require fewer figures, the blocks were left in the workshop.',
+   'It would be a mistake, though, to conclude that the critics were merely wrong.',
+   'An artist who abandons a work for practical reasons may still have valued the state in which he abandoned it, and in other works Michelangelo left passages of rough stone where no change of plan required it.',
+   'More to the point, a meaning that was not intended may nevertheless be found: later sculptors who left their own marble deliberately rough learned to do so by looking at the captives.',
+   'The reading that fails as biography thus succeeds as a description of influence.']
+] },
+{ id: 'P-RC-12', title: 'Grading surgeons', type: 'short', paragraphs: [
+  ['When hospitals are required to publish the death rates of their surgeons\' patients, two benefits are expected: patients can choose better surgeons, and surgeons gain a reason to improve.',
+   'Since some surgeons treat sicker patients than others, the published rates are adjusted for risk, using such factors as age and prior illness.',
+   'The adjustment is meant to protect surgeons who accept difficult cases, but it can protect them only to the extent that the factors it uses capture the difficulty.',
+   'A surgeon who notices a danger that the formula omits has an incentive to decline the patient, and the decline leaves no trace in the statistics.'],
+  ['Several studies have reported patterns consistent with such avoidance: after publication began, the patients operated on were, on average, healthier, while very ill patients were more often treated elsewhere or without surgery.',
+   'Average outcomes among patients who had surgery improved, as the policy\'s supporters had predicted.',
+   'Yet an improvement of this kind is what one would observe whether surgeons had become more skillful or merely more selective, and the two are not equally welcome.',
+   'The remedy is not necessarily secrecy; counting the outcomes of all patients with a given diagnosis, including those who never reach the operating room, would make selection visible.']
+] },
+{ id: 'P-RC-13', title: 'Artless letters', type: 'short', paragraphs: [
+  ['The novel in letters is usually praised for its immediacy: the heroine writes while her heart is still pounding, and we read, as it were, over her shoulder.',
+   'But a letter is also the most calculated of documents, composed for a particular reader and for a particular effect.',
+   'The best practitioners of the form exploited both facts at once.',
+   'Their heroines protest their artlessness in sentences of conspicuous art, and a reader who notices the contradiction must decide whether it betrays the character or the author.',
+   'When the form declined, the novel gained narrators who could be trusted; it lost a way of making trust itself the subject.']
+] },
+{ id: 'P-RC-14', title: 'Old wood', type: 'short', paragraphs: [
+  ['Radiocarbon dating measures the time since an organism stopped taking in carbon, which for wood is the time since a given ring was formed, not the time since the tree was felled, still less since the timber was used.',
+   'Charcoal from the heart of a centuries-old tree will therefore yield a date centuries earlier than the fire that produced it.',
+   'Where long-lived trees or salvaged timber were burned, archaeologists have sometimes assigned settlements an antiquity they did not possess.',
+   'Many now prefer to date seeds or twigs, which live for a season or a few years, and when such samples are compared with charcoal from the same hearth, the charcoal is seldom the younger.']
+] },
+{ id: 'P-ARG-09', title: 'Glass at Tavrel', type: 'argument', paragraphs: [
+  ['At the site of the ancient town of Tavrel, the layers from before the year 900 contain many glass vessels imported from cities to the south, while the layers from after 900 contain almost none.',
+   'Historians conclude that a war in the region cut off trade between Tavrel and those cities at about that time.']
+] },
+{ id: 'P-ARG-10', title: 'Wider highways', type: 'argument', paragraphs: [
+  ['Planners have long assumed that widening a crowded highway will shorten commutes.',
+   '**Studies of widened highways, however, find that within a few years traffic moves as slowly as before**, because drivers who had avoided the road begin to use it.',
+   'Some observers conclude that widening is pointless.',
+   '**That conclusion does not follow**, for a road that carries more people at the same speed provides a benefit that travel times do not record.']
+] },
+{ id: 'P-ARG-11', title: 'Falling fees, rising costs', type: 'argument', paragraphs: [
+  ['Last year every investment company in a certain country lowered the average fee that it charged per dollar invested.',
+   'Yet for the country\'s investors as a whole, the average fee paid per dollar invested was higher last year than the year before.']
+] }
+);
+
+GRE.questions.push(
+{
+  id: 'Q-RC-0040', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-07',
+  stem: 'The primary purpose of the passage is to',
+  choices: ['explain how a gene that protects elephants from cancer came to be duplicated', 'argue that large animals are in fact as prone to cancer as small ones', 'show that natural selection cannot account for differences in cancer rates among species', 'examine a puzzle and set limits on what its proposed solution has established', 'compare the anticancer mechanisms of several unrelated species'], answer: 'D',
+  explanation: {
+    steps: ['Map: P1 puzzle; P2 usual solution, with evidence for and against; P3 what may and may not be concluded.', 'The purpose must cover all three, including the cautious last paragraph.'],
+    fastMethod: 'The last paragraph ("only one is warranted", "Nor…should") is about limits. Only one choice mentions limits.',
+    takeaway: 'If the last paragraph adds caution, the main-purpose answer must contain that caution.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too narrow. The gene is one example, and the passage does not settle how it was duplicated.',
+    B: 'Wrong. Too extreme. The passage says only that the figures are uncertain, not that the reverse is true.',
+    C: 'Wrong. Reversed. The author accepts that selection may have produced different defenses in different lineages.',
+    D: 'Correct. Paragraph 1 sets out the puzzle, paragraph 2 the usual solution, and paragraph 3 says what does and does not follow.',
+    E: 'Wrong. True but secondary. The comparisons serve the argument about what may be inferred.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0041', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-07',
+  stem: 'The passage suggests which of the following about the elephant\'s multiple copies of the gene that prompts damaged cells to self-destruct? Select all that apply.',
+  choices: ['Their existence is what one might expect if large size requires stronger suppression of tumors.', 'They are matched by a similar number of copies in the largest whales.', 'They need not all have been favored, when they first arose, for their effect on cancer.'], answer: ['A', 'C'],
+  explanation: {
+    steps: ['A: the copies "seem to offer a striking confirmation" of the idea that size requires better suppression.', 'B: sentence 8 says the opposite.', 'C: sentence 12 allows that some copies arose by chance.'],
+    fastMethod: 'Judge each statement alone and find one line for each: sentences 7, 8 and 12.',
+    takeaway: 'An author can call evidence consistent with a theory and still deny that it proves the theory.'
+  },
+  choiceExplanations: {
+    A: 'Correct. They "seem to offer a striking confirmation" of the usual resolution.',
+    B: 'Wrong. Contradicted: whale surveys "found no comparable duplication."',
+    C: 'Correct. Some "may have accumulated by chance and been put to use only later."'
+  },
+  likelyMistakeTags: ['RC detail misread', 'RC scope/extreme answer'], targetTimeSec: 120
+},
+{
+  id: 'Q-RC-0042', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-07',
+  stem: 'The author mentions the naked mole rat primarily in order to',
+  choices: ['cast doubt on treating resistance to cancer as a sign of adaptation to large size', 'suggest that small animals generally resist cancer better than large ones', 'identify a species whose cancer records are more reliable than those of whales', 'support the claim that long life requires improved suppression of tumors', 'provide an exception to the rule that larger individuals of a species have more cancer'], answer: 'A',
+  explanation: {
+    steps: ['The example follows "It does not follow that a mechanism found in a large animal must have evolved because of its size."', 'The mole rat has the resistance without the size, so size is not the only possible cause.'],
+    fastMethod: 'Read the sentence before the example: the example supports that claim.',
+    takeaway: 'Examples serve the nearest claim, usually the one just before them.'
+  },
+  choiceExplanations: {
+    A: 'Correct. A small animal with strong resistance shows that the trait does not have to come from size.',
+    B: 'Wrong. Too extreme. "Several small species" is not small animals in general.',
+    C: 'Wrong. Out of scope. The records are discussed in the next sentence, not in connection with the mole rat.',
+    D: 'Wrong. Out of scope. Its lifespan is not mentioned.',
+    E: 'Wrong. That rule is about individuals within one species (paragraph 1), not about comparisons of species.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0043', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-07',
+  stem: 'Which of the following, if true, would most seriously undermine the "usual resolution" described in the second paragraph?',
+  choices: ['Some whales possess anticancer mechanisms that are not found in elephants.', 'Mice that are bred to be larger than normal develop more tumors than other mice.', 'Elephants in zoos die of cancer slightly more often than wild elephants do.', 'Certain small, short-lived mammals have lost genes that suppress tumors in their larger relatives.', 'Early whales grew enormous long before tumor suppression improved in their lineage.'], answer: 'E',
+  explanation: {
+    steps: ['The claim: a lineage "cannot evolve great size…unless it also evolves better ways of suppressing tumors."', 'To undermine "cannot X unless Y", show X without Y.'],
+    fastMethod: 'Look for giant size without better defenses.',
+    takeaway: 'To attack "A only if B", find a case of A without B.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. This fits the resolution: different giants evolved different defenses.',
+    B: 'Wrong. This matches the pattern within a species, which the resolution does not deny.',
+    C: 'Wrong. Zoo animals live longer, and a small difference says nothing about how defenses evolved.',
+    D: 'Wrong. If anything this supports a link between size and the need for suppression.',
+    E: 'Correct. The resolution says that great size cannot evolve without better suppression. This is a case in which it did.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 120
+},
+{
+  id: 'Q-RC-0044', section: 'verbal', domain: 'rc', subtopic: 'rc-select', format: 'rc-select-sentence', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-07', sentenceRange: [8, 12],
+  stem: 'In the third paragraph, select the sentence that questions the quality of the data on which the puzzle is based.',
+  answer: 12,
+  explanation: {
+    steps: ['Look for language about records or figures.', 'Only the last sentence discusses where the numbers come from and how reliable they are.'],
+    fastMethod: 'Scan for "records" and "figures".',
+    takeaway: 'Doubting an inference and doubting the data are different moves.'
+  },
+  choiceExplanations: {
+    S9: 'Wrong. Announces the two inferences.',
+    S10: 'Wrong. States the inference that is reasonable.',
+    S11: 'Wrong. Rejects an inference; it does not question the data.',
+    S12: 'Wrong. Gives reasons for rejecting that inference.',
+    S13: 'Correct. Records are "sparse" and come mostly from zoos, where causes of death are "recorded unevenly."'
+  },
+  likelyMistakeTags: ['RC detail misread'], targetTimeSec: 75
+},
+{
+  id: 'Q-RC-0045', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-08',
+  stem: 'Which of the following best describes the author\'s main undertaking in the passage?',
+  choices: ['Defending a group of performers against critics who misunderstood both their scholarship and their aims', 'Weighing a criticism of a movement in order to determine what it does and does not establish', 'Tracing the influence of twentieth-century modernism on the composition of music', 'Demonstrating that historical performance can never be more than guesswork', 'Explaining why listeners came to prefer small ensembles to large orchestras'], answer: 'B',
+  explanation: {
+    steps: ['P1: the movement\'s claim. P2: the criticism. P3: "acute, but…taken to prove more than it does," then what it did succeed in doing.', 'The author measures a criticism.'],
+    fastMethod: 'The pivot is the first sentence of paragraph 3. The answer must hold both halves of it.',
+    takeaway: '"X is right, but only up to a point" is a main idea in itself.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Half-right. The author defends the playing, but says the critics did not dispute the scholarship and calls their criticism "acute."',
+    B: 'Correct. The criticism is "acute" but "taken to prove more than it does"; what it discredited was "a rhetoric."',
+    C: 'Wrong. Out of scope. The modernist influence was on performing older music, not on composing.',
+    D: 'Wrong. Too extreme and reversed. The author denies that all reconstructions are "equally arbitrary."',
+    E: 'Wrong. Out of scope. The preferences of listeners are never discussed.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'Logic/argument structure'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0046', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-08',
+  stem: 'It can be inferred that the critics described in the second paragraph would be most likely to agree with which of the following statements?',
+  choices: ['Performers of Baroque music should return to the large orchestras of later generations.', 'The scholars who studied surviving instruments made serious errors about how they were built and tuned.', 'Eighteenth-century treatises settle most questions about tempo and rhythm.', 'Where historical evidence was silent, performers tended to follow preferences of their own era.', 'Modernist taste is inferior to the taste of the eighteenth century.'], answer: 'D',
+  explanation: {
+    steps: ['The critics\' key point: what performers chose "when the evidence ran out was revealing."', 'It revealed the taste of twentieth-century modernism.'],
+    fastMethod: 'Restate sentences 4 and 5 in plain words, then match.',
+    takeaway: 'For "the critics would agree", use only the lines that report the critics.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. The critics objected to a claim, not to the small ensembles.',
+    B: 'Wrong. Contradicted: they "did not, for the most part, dispute its scholarship."',
+    C: 'Wrong. Reversed. They say the treatises "leave a great deal undecided."',
+    D: 'Correct. "When the evidence ran out," performers chose qualities at home in modernism.',
+    E: 'Wrong. Out of scope. The critics identify the taste; they do not rank it.'
+  },
+  likelyMistakeTags: ['RC detail misread', 'RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0047', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-08',
+  stem: 'In the context in which it appears, "pedigree" most nearly means',
+  choices: ['education', 'ranking', 'respectable origin', 'resemblance within a family', 'accurate record'], answer: 'C',
+  explanation: {
+    steps: ['The performers "had not escaped the taste of their own time but had given it a historical ___."', 'They made something modern look as though it had a distinguished past.'],
+    fastMethod: 'Put your own phrase in the blank: "a historical origin to be proud of".',
+    takeaway: 'In vocabulary questions the literal meaning is often a trap. Use the logic of the sentence.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. A pedigree is not schooling.',
+    B: 'Wrong. Nothing is being placed in order.',
+    C: 'Correct. Modern taste was presented as if it came down from the eighteenth century.',
+    D: 'Wrong. A trap from the literal sense. The point is claimed descent, not likeness.',
+    E: 'Wrong. Reversed in tone. The critics imply that the claimed ancestry is doubtful.'
+  },
+  likelyMistakeTags: ['Vocab nuance'], targetTimeSec: 70
+},
+{
+  id: 'Q-RC-0048', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-08',
+  stem: 'The comparison with "a painting freed of darkened varnish" serves mainly to',
+  choices: ['convey the performers\' belief that an original lay intact beneath later additions', 'suggest that restoring an old piece of music is more difficult than restoring an old painting', 'introduce the author\'s own view of what period instruments achieve', 'show that modern audiences had lost interest in familiar performances', 'imply that the performers damaged the works they tried to preserve'], answer: 'A',
+  explanation: {
+    steps: ['The sentence continues the performers\' account: "described their aim as restoration."', 'The image expresses that aim: take off the later layer and find the original.'],
+    fastMethod: 'Ask whose view the image expresses: the performers\', not the author\'s.',
+    takeaway: 'Keep track of who is speaking. An image can belong to a view that the author will question.'
+  },
+  choiceExplanations: {
+    A: 'Correct. The varnish stands for vibrato and large orchestras, and removing it is supposed to reveal the original.',
+    B: 'Wrong. Out of scope. Difficulty is not compared.',
+    C: 'Wrong. This is the performers\' self-description, which the author later calls a poor "theory."',
+    D: 'Wrong. Out of scope. Audiences are not mentioned.',
+    E: 'Wrong. The image is of careful cleaning, and the author praises the playing.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0049', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-08',
+  stem: 'The author of the passage would be likely to agree with which of the following statements about the term "authenticity" as applied to performances of Baroque music? Select all that apply.',
+  choices: ['Its critics showed that performances described by it had little historical basis.', 'Giving it up cost the movement little of value.', 'The performances associated with it deserved a better justification than the one it supplied.'], answer: ['B', 'C'],
+  explanation: {
+    steps: ['A overstates what the critics achieved.', 'B restates "the loss is slight."', 'C restates "the playing…was always better than the theory behind it."'],
+    fastMethod: 'The last sentence supports both B and C.',
+    takeaway: 'Final sentences often carry two separate claims. Split them.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The critics did not dispute the scholarship, and the author says they discredited only "a rhetoric."',
+    B: 'Correct. "The loss is slight."',
+    C: 'Correct. The playing "was always better than the theory behind it."'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'RC detail misread'], targetTimeSec: 115
+},
+{
+  id: 'Q-RC-0050', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-09',
+  stem: 'The passage is primarily concerned with',
+  choices: ['describing how reading and writing were taught in Protestant Europe', 'explaining why literacy rose more quickly among men than among women', 'proposing a new source to replace the marriage register', 'showing that historians have greatly overestimated how many people could read', 'assessing what a widely used kind of evidence can and cannot reveal'], answer: 'E',
+  explanation: {
+    steps: ['P1: the measure and its appeal. P2: what it really measures. P3: why the errors do not cancel, and where the measure should be trusted.', 'The subject throughout is a piece of evidence.'],
+    fastMethod: '"What exactly the measure measures is another matter" is the thesis in one line.',
+    takeaway: 'When a passage discusses a method, its purpose is usually to judge the method, not to report the results.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too narrow. Teaching matters only because it affects what a signature shows.',
+    B: 'Wrong. Out of scope. The passage does not say that it did.',
+    C: 'Wrong. Out of scope. No replacement is offered, and the register "remains indispensable."',
+    D: 'Wrong. Reversed. Signatures are said to understate the ability to read.',
+    E: 'Correct. It introduces the signature, examines its two errors and says what it is good for.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0051', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-09',
+  stem: 'The passage provides support for which of the following inferences? Select all that apply.',
+  choices: ['The difference between the proportions of men and of women who could read may have been smaller than the difference between the proportions who could sign.', 'The proportion of signatures in a register could rise even if the proportion of people able to read stayed the same.', 'Marriage registers are less plentiful than other evidence about early readers.'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['A: if women\'s reading is understated more, correcting the error raises the women\'s figure more and narrows the gap.', 'B: sentence 11 says exactly this.', 'C: sentence 3 says "abundant."'],
+    fastMethod: 'For A, try numbers. Signing: men 60, women 30. Reading: men 65, women 55. The gap shrinks.',
+    takeaway: 'With "understates X more than Y", picture small numbers to see which way the gap moves.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Signatures understate reading "more for women than for men," so the true gap in reading can be smaller than the gap in signing.',
+    B: 'Correct. A rise may record "the arrival of writing among people who already read."',
+    C: 'Wrong. Contradicted: the measure is "abundant" and is "the most widely used."'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 130
+},
+{
+  id: 'Q-RC-0052', section: 'verbal', domain: 'rc', subtopic: 'rc-argument', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-09',
+  stem: 'Which of the following findings, if true, would most strengthen the author\'s doubts about using registers to trace change over long periods?',
+  choices: ['In one region the share of couples who signed doubled in fifty years, while ownership of religious books was high and unchanged throughout.', 'In one region the share of couples who signed doubled in fifty years, while the number of schools tripled and most of the new schools were open to girls.', 'Some registers from before the nineteenth century have been lost to fire and damp.', 'Some of the people who made a mark in the register later learned to sign their names.', 'In two neighboring regions the share of couples who signed was almost identical.'], answer: 'A',
+  explanation: {
+    steps: ['The doubt: rising signatures may record writing and not reading.', 'The best support shows signing rising while reading holds steady.'],
+    fastMethod: 'Look for signatures going up and reading staying flat.',
+    takeaway: 'To strengthen "X is not a measure of Y", show X changing while Y does not.'
+  },
+  choiceExplanations: {
+    A: 'Correct. Signing doubled while a separate sign of reading stayed high, so the rise probably shows writing spreading among people who already read.',
+    B: 'Wrong. More schools would fit a real rise in reading, which does not support the doubts.',
+    C: 'Wrong. Out of scope. The doubts are about what signatures mean, not about missing registers.',
+    D: 'Wrong. Such people learned to write, but nothing shows whether they could already read.',
+    E: 'Wrong. That compares places, not change over time.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 125
+},
+{
+  id: 'Q-RC-0053', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-09',
+  stem: 'The author mentions a woman who "may therefore have read her Bible every evening" in order to',
+  choices: ['suggest that women were more devout than men', 'provide documentary evidence about one person\'s reading', 'illustrate how the register could misclassify a regular reader', 'explain why girls left school earlier than boys', 'show that marks in the register were often made by people who could write'], answer: 'C',
+  explanation: {
+    steps: ['Before: many girls left school after learning to read and before learning to write.', 'After: signatures "understate the ability to read."', 'The woman links the two as an example.'],
+    fastMethod: '"Therefore" ties her to the sentence before; the next sentence states the general point.',
+    takeaway: 'A hypothetical person in a passage usually makes an abstract claim concrete.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. Devotion is not compared.',
+    B: 'Wrong. "May" shows that she is imagined, not documented.',
+    C: 'Correct. She makes a cross but reads daily, which is the first error in concrete form.',
+    D: 'Wrong. Out of scope. The early leaving is stated, not explained.',
+    E: 'Wrong. She could read; nothing says that she could write.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 90
+},
+{
+  id: 'Q-RC-0054', section: 'verbal', domain: 'rc', subtopic: 'rc-select', format: 'rc-select-sentence', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-09', sentenceRange: [8, 11],
+  stem: 'In the third paragraph, select the sentence that explains why an assumption, even if it held at one time, would not continue to hold.',
+  answer: 9,
+  explanation: {
+    steps: ['The assumption: the two errors cancel out.', 'The next sentence grants that they might be equal once and says why that would change.'],
+    fastMethod: 'Match "even if it held at one time" with "even if they happened to be equal in one place and decade".',
+    takeaway: 'Turn the task into a phrase you expect to see, then scan for it.'
+  },
+  choiceExplanations: {
+    S9: 'Wrong. States the assumption without examining it.',
+    S10: 'Correct. "Even if they happened to be equal in one place and decade," the first error shrinks and the second need not.',
+    S11: 'Wrong. Draws a consequence for how a rise in signatures should be read.',
+    S12: 'Wrong. Gives the author\'s final judgment of the register.'
+  },
+  likelyMistakeTags: ['RC detail misread'], targetTimeSec: 85
+},
+{
+  id: 'Q-RC-0055', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-10',
+  stem: 'Which of the following best expresses the main point of the passage?',
+  choices: ['Fungal networks have been shown to harm young trees more often than they help them.', 'Experiments on fungal networks have been carelessly designed and should be repeated in natural forests.', 'A popular account of fungal networks claims more than the available evidence supports.', 'Fungi, rather than trees, are the true beneficiaries of the links between roots.', 'Metaphors drawn from human society have no place in descriptions of nature.'], answer: 'C',
+  explanation: {
+    steps: ['The pivot "But the step…is long" states the claim.', 'The next three sentences support it, and the last two limit it and restate it.'],
+    fastMethod: 'Find "But". The main point is usually there or in the last sentence, and here they agree.',
+    takeaway: '"Not proven" is different from "false". Pick the answer with the right strength.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too extreme. Harm is one result among several.',
+    B: 'Wrong. Half-right. Limits are noted, but the studies with other results are called "just as careful."',
+    C: 'Correct. "The step from these results to the popular account is long."',
+    D: 'Wrong. Mentioned only as a possibility ("would be no less interesting").',
+    E: 'Wrong. Too extreme and out of scope. Only this metaphor is examined.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer'], targetTimeSec: 95
+},
+{
+  id: 'Q-RC-0056', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-10',
+  stem: 'The author refers to competition between established trees and seedlings primarily to',
+  choices: ['offer a reason why the results of different studies might conflict', 'argue that seedlings grow best when no older trees are nearby', 'explain how labeled carbon moves through soil water', 'show that the popular account is correct about trees but not about fungi', 'question whether the studies that found harm were careful'], answer: 'A',
+  explanation: {
+    steps: ['The clause begins "as might be expected if."', 'It makes the mixed results of the studies less surprising.'],
+    fastMethod: '"As might be expected if" signals an explanation of what came just before it.',
+    takeaway: 'Small connecting phrases tell you the function of a clause.'
+  },
+  choiceExplanations: {
+    A: 'Correct. If trees both share and compete through the links, then benefit, no effect and harm can all occur.',
+    B: 'Wrong. Too extreme. Nothing is concluded about ideal conditions.',
+    C: 'Wrong. That belongs to the previous sentence and to a different objection.',
+    D: 'Wrong. Reversed. Competition counts against the picture of nurturing trees.',
+    E: 'Wrong. Contradicted: those studies are called "just as careful."'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 90
+},
+{
+  id: 'Q-RC-0057', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-10',
+  stem: 'The passage indicates that research on fungal networks has had which of the following limitations? Select all that apply.',
+  choices: ['It has not been able to detect carbon passing from one plant to another.', 'Much of it has not ruled out an alternative path by which carbon could move.', 'Part of it has been carried out mostly under conditions unlike those of a forest.'], answer: ['B', 'C'],
+  explanation: {
+    steps: ['A confuses detecting the movement (done) with proving the route (not done).', 'B matches the sentence about soil water.', 'C matches the sentence about potted plants.'],
+    fastMethod: 'Each objection has its own sentence: soil water, mixed results, potted plants.',
+    takeaway: '"It moved" and "it moved by this route" are separate claims.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Contradicted: labeled carbon "has been traced" from one seedling to another.',
+    B: 'Correct. "Few field studies have excluded" the route through soil water.',
+    C: 'Correct. The evidence for warning signals comes "almost entirely from potted plants."'
+  },
+  likelyMistakeTags: ['RC detail misread'], targetTimeSec: 105
+},
+{
+  id: 'Q-RC-0058', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-10',
+  stem: 'The tone of the final sentence is best described as',
+  choices: ['indignant', 'resigned', 'admiring', 'neutral', 'wry'], answer: 'E',
+  explanation: {
+    steps: ['"So charmingly" sounds like praise.', 'But the point is that charm and repetition are standing in for evidence: dry, amused criticism.'],
+    fastMethod: 'Praise in form and criticism in substance → wry.',
+    takeaway: 'Tone answers on the GRE are usually mild. Rule out the strong emotions first.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too strong. There is no anger.',
+    B: 'Wrong. The author is not giving up on anything.',
+    C: 'Wrong. Half-right. "Charmingly" is a compliment with an edge.',
+    D: 'Wrong. Saying that repetition does "the work of evidence" is a clear criticism.',
+    E: 'Correct. The sentence grants the story its charm while criticizing its support.'
+  },
+  likelyMistakeTags: ['Vocab nuance'], targetTimeSec: 70
+},
+{
+  id: 'Q-RC-0059', section: 'verbal', domain: 'rc', subtopic: 'rc-main-idea', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-11',
+  stem: 'In the passage, the author is primarily concerned with',
+  choices: ['proving that the captives were meant to look unfinished', 'describing the changes made to the design of a papal tomb', 'criticizing visitors for ignoring the historical record', 'reconsidering a familiar interpretation and locating what is of value in it', 'arguing that later sculptors misunderstood the unfinished works that they set out to imitate'], answer: 'D',
+  explanation: {
+    steps: ['Sentences 1–2: the familiar reading. 3–4: evidence against it. 5–8: what remains true in it.', 'The whole is a reconsideration that saves part of the reading.'],
+    fastMethod: 'The last sentence has both halves: "fails as biography…succeeds as a description of influence".',
+    takeaway: 'Two turns ("less poetic", then "It would be a mistake, though") mean a two-part main idea.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Reversed. The record points to practical causes.',
+    B: 'Wrong. Too narrow. The changes appear in one sentence.',
+    C: 'Wrong. Half-right. The visitors are corrected but not scolded, and the critics are partly defended.',
+    D: 'Correct. The reading is wrong about intention but right about influence.',
+    E: 'Wrong. Out of scope. They are said to have learned from the captives, not to have misread them.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'Logic/argument structure'], targetTimeSec: 95
+},
+{
+  id: 'Q-RC-0060', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-11',
+  stem: 'What is the function of the fourth sentence of the passage ("The captives were begun…")?',
+  choices: ['It supplies a practical explanation for the state of the figures.', 'It offers evidence for the interpretation favored by critics.', 'It gives an example of the influence of the captives.', 'It describes how the appearance of the figures changed over four decades.', 'It states the main conclusion of the passage.'], answer: 'A',
+  explanation: {
+    steps: ['It follows "The documentary record is less poetic."', 'So it gives the unpoetic reason: changing plans.'],
+    fastMethod: 'The sentence before it announces what it will do.',
+    takeaway: 'Function questions are answered by the neighboring sentences.'
+  },
+  choiceExplanations: {
+    A: 'Correct. The plan came to need fewer figures, so the blocks were left.',
+    B: 'Wrong. Reversed. It counts against the poetic reading.',
+    C: 'Wrong. The influence comes three sentences later.',
+    D: 'Wrong. The design of the tomb changed, not the look of the figures.',
+    E: 'Wrong. The conclusion is in the last sentence.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 75
+},
+{
+  id: 'Q-RC-0061', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-11',
+  stem: 'In saying that the critics\' reading "fails as biography," the author means that the reading',
+  choices: ['ignores the period in which the captives were carved', 'does not correctly explain why Michelangelo left the figures as he did', 'shows that Michelangelo placed no value on rough stone', 'relies on documents that have been shown to be unreliable', 'tells us more about the events of Michelangelo\'s life than about his art'], answer: 'B',
+  explanation: {
+    steps: ['Contrast: "fails as biography" against "succeeds as a description of influence."', 'Influence concerns later sculptors, so biography concerns the artist himself: what he meant.'],
+    fastMethod: 'Use the contrast. If success is about later artists, failure is about this artist\'s intentions.',
+    takeaway: 'Explain a compressed phrase by the phrase it is set against.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. Dates are not the problem.',
+    B: 'Correct. "Biography" here means the artist\'s own reasons, and the record points to a change of plan.',
+    C: 'Wrong. Contradicted: he left rough passages in other works.',
+    D: 'Wrong. Reversed. The critics are at odds with the documents.',
+    E: 'Wrong. A play on the word "biography." The reading fails to tell us about his intentions.'
+  },
+  likelyMistakeTags: ['Vocab nuance', 'Logic/argument structure'], targetTimeSec: 100
+},
+{
+  id: 'Q-RC-0062', section: 'verbal', domain: 'rc', subtopic: 'rc-select', format: 'rc-select-sentence', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-11', sentenceRange: [0, 7],
+  stem: 'Select the sentence that gives evidence that an interpretation can have real effects even if it does not reflect what the artist meant.',
+  answer: 6,
+  explanation: {
+    steps: ['You need two things: a meaning that was not intended, and a real effect.', 'Sentence 7 has both: "not intended" and sculptors who "learned to do so."'],
+    fastMethod: 'Sentences 7 and 8 both mention influence, but only 7 gives the evidence.',
+    takeaway: '"Gives evidence" and "states the conclusion" are different jobs.'
+  },
+  choiceExplanations: {
+    S1: 'Wrong. States what visitors assume.',
+    S2: 'Wrong. States the critics\' interpretation, without any effects.',
+    S3: 'Wrong. A transition to the documents.',
+    S4: 'Wrong. Gives the practical history of the blocks.',
+    S5: 'Wrong. Announces a partial defense of the critics but gives no evidence.',
+    S6: 'Wrong. Suggests that the artist may have valued the rough state, which is about what he meant.',
+    S7: 'Correct. An unintended meaning was found, and later sculptors changed their practice because of it.',
+    S8: 'Wrong. Sums up the point; the evidence is in the sentence before.'
+  },
+  likelyMistakeTags: ['RC detail misread', 'Logic/argument structure'], targetTimeSec: 90
+},
+{
+  id: 'Q-RC-0063', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-12',
+  stem: 'The passage suggests that adjusting published death rates for risk fails to protect a surgeon when',
+  choices: ['patients choose the surgeon because of a low published rate', 'the surgeon treats many patients who are elderly', 'hospitals decline to publish the factors used in the formula', 'the surgeon is considerably more skillful than the published rate would lead patients to believe', 'a patient\'s case is dangerous in a way that the formula does not take into account'], answer: 'E',
+  explanation: {
+    steps: ['Sentence 3: it protects "only to the extent that the factors it uses capture the difficulty."', 'So it fails when a danger is left out, as sentence 4 confirms.'],
+    fastMethod: '"Only to the extent that" → it fails where the factors miss something.',
+    takeaway: 'Turn "only to the extent that X" around: no X, no protection.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. Choice by patients is an expected benefit, not a failure of the adjustment.',
+    B: 'Wrong. Reversed. Age is a factor that the formula does include.',
+    C: 'Wrong. Out of scope. Publishing the formula is never discussed.',
+    D: 'Wrong. Too vague. The passage ties the failure to factors that are left out, not to skill.',
+    E: 'Correct. The adjustment works "only to the extent that the factors it uses capture the difficulty."'
+  },
+  likelyMistakeTags: ['RC detail misread', 'Logic/argument structure'], targetTimeSec: 90
+},
+{
+  id: 'Q-RC-0064', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-12',
+  stem: 'The final sentence of the passage serves primarily to',
+  choices: ['concede that publishing death rates has done more harm than good', 'propose a change that would address the problem without ending publication', 'predict that surgeons will find new ways of avoiding difficult patients', 'explain why very ill patients were treated elsewhere', 'summarize the evidence that surgeons have become more selective'], answer: 'B',
+  explanation: {
+    steps: ['"The remedy is not necessarily secrecy" rules out one solution.', 'The second half offers another: count everyone with the diagnosis.'],
+    fastMethod: '"Remedy" tells you that the sentence offers a solution.',
+    takeaway: 'Check that a solution answer matches what the author keeps as well as what the author changes.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Too extreme. The author makes no overall judgment of that kind.',
+    B: 'Correct. "Not necessarily secrecy" keeps publication, and counting all patients exposes selection.',
+    C: 'Wrong. Out of scope. No such prediction is made.',
+    D: 'Wrong. That was explained by the incentive in the first paragraph.',
+    E: 'Wrong. The evidence is in the fifth sentence.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC scope/extreme answer'], targetTimeSec: 80
+},
+{
+  id: 'Q-RC-0065', section: 'verbal', domain: 'rc', subtopic: 'rc-argument', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-12',
+  stem: 'Which of the following, if true, would provide the strongest support for the claim that surgeons became more skillful, and not merely more selective, after publication began?',
+  choices: ['Average outcomes among patients who had surgery continued to improve for several years.', 'Surgeons reported that publication had encouraged them to study new techniques.', 'Death rates fell among all patients with the relevant diagnosis, and the share of very ill patients who had surgery did not change.', 'Hospitals in neighboring areas that did not publish the death rates of their surgeons\' patients treated a growing number of very ill patients over the same period.', 'The formula used to adjust for risk was revised to include more factors.'], answer: 'C',
+  explanation: {
+    steps: ['Two rival causes of better averages: skill or selection.', 'Good support must rule out selection and still show improvement.'],
+    fastMethod: 'Find the choice in which the mix of patients did not change.',
+    takeaway: 'When two causes predict the same result, look for the fact that separates them.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The passage says that this is what we would see in either case.',
+    B: 'Wrong. Weak. A report of studying is not evidence of better results.',
+    C: 'Correct. An unchanged share rules out selection, and better results for everyone with the diagnosis suggest real improvement.',
+    D: 'Wrong. This fits selection: the sickest may have been sent there.',
+    E: 'Wrong. A better formula might change the incentive, but it does not show greater skill.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 120
+},
+{
+  id: 'Q-RC-0066', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-12',
+  stem: 'With which of the following statements would the author be likely to agree? Select all that apply.',
+  choices: ['Better average outcomes after publication are not by themselves proof that care has improved.', 'Some effects of a policy may be invisible in the figures that the policy produces.', 'The studies have proved that surgeons avoided very ill patients in order to protect their rates.'], answer: ['A', 'B'],
+  explanation: {
+    steps: ['A: sentence 7. B: sentence 4.', 'C turns "consistent with" into "proved."'],
+    fastMethod: 'Check the strength of each verb: "not by themselves proof", "may be", "have proved".',
+    takeaway: '"Consistent with" never means "proves".'
+  },
+  choiceExplanations: {
+    A: 'Correct. The same result would appear if surgeons were "merely more selective."',
+    B: 'Correct. A declined patient "leaves no trace in the statistics."',
+    C: 'Wrong. Too strong. The patterns are only "consistent with such avoidance."'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'RC detail misread'], targetTimeSec: 105
+},
+{
+  id: 'Q-RC-0067', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-13',
+  stem: 'In the phrase "sentences of conspicuous art," the word "art" most nearly means',
+  choices: ['painting', 'craftsmanship put to deliberate use', 'talent that needs no training or effort', 'emotional honesty', 'obscurity'], answer: 'B',
+  explanation: {
+    steps: ['The heroines claim to be artless, that is, simple and unplanned.', 'Their sentences contradict the claim, so "art" means skillful contrivance.'],
+    fastMethod: '"Contradiction" tells you that art is the opposite of artlessness.',
+    takeaway: 'If the passage sets two words against each other, define one as the opposite of the other.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The literal sense does not fit sentences.',
+    B: 'Correct. It is the opposite of the "artlessness" that the heroines claim.',
+    C: 'Wrong. Reversed. Natural expression is what they claim, not what the sentences show.',
+    D: 'Wrong. Reversed. The art is what makes their honesty doubtful.',
+    E: 'Wrong. Out of scope. Nothing suggests that the sentences are hard to follow.'
+  },
+  likelyMistakeTags: ['Vocab nuance'], targetTimeSec: 70
+},
+{
+  id: 'Q-RC-0068', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 3, trap: false, trapType: null, passageId: 'P-RC-13',
+  stem: 'The first sentence of the passage functions primarily to',
+  choices: ['present a common view that the rest of the passage complicates', 'state the thesis that the author goes on to defend', 'describe a weakness of the novel in letters', 'give an example of a novel in which a letter deceives its reader', 'explain why the novel in letters declined'], answer: 'A',
+  explanation: {
+    steps: ['"Usually" marks a common opinion.', '"But" in the next sentence adds what that opinion leaves out.'],
+    fastMethod: '"Usually…But" is the common-view-then-correction pattern.',
+    takeaway: '"Usually", "often" and "commonly" at the start signal that a turn is coming.'
+  },
+  choiceExplanations: {
+    A: 'Correct. "Usually praised for its immediacy" is followed by "But a letter is also…calculated."',
+    B: 'Wrong. The author\'s point is that immediacy is only half of the story.',
+    C: 'Wrong. Immediacy is presented as a reason for praise.',
+    D: 'Wrong. No particular novel is discussed, and deception comes in later.',
+    E: 'Wrong. The decline is mentioned only in the last sentence and is not explained.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 65
+},
+{
+  id: 'Q-RC-0069', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-13',
+  stem: 'The last sentence of the passage implies which of the following about the decline of the novel in letters?',
+  choices: ['It occurred because readers could no longer trust the narrators of such novels.', 'It left novelists unable to portray characters who deceive one another.', 'It was regretted by the best practitioners of the form.', 'It brought a gain in reliability at the cost of a distinctive resource.', 'It made novels more immediate than they had been before.'], answer: 'D',
+  explanation: {
+    steps: ['The sentence has two halves: gained…; lost….', 'The answer must keep both and must not add a cause.'],
+    fastMethod: 'Match gain and loss, and reject anything that explains why.',
+    takeaway: '"When X happened" gives the time, not the reason.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. No cause is given.',
+    B: 'Wrong. Too extreme. What was lost was one way of making trust the subject.',
+    C: 'Wrong. Out of scope. Their opinion is not reported.',
+    D: 'Correct. The novel "gained narrators who could be trusted" and "lost a way of making trust itself the subject."',
+    E: 'Wrong. Reversed. Immediacy was the strength of the older form.'
+  },
+  likelyMistakeTags: ['RC scope/extreme answer', 'RC detail misread'], targetTimeSec: 90
+},
+{
+  id: 'Q-RC-0070', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-14',
+  stem: 'It can be inferred from the passage that, in a beam cut from a very old tree, a sample taken from the outermost ring would',
+  choices: ['give a date later than the one on which the tree was felled', 'give the same date as a sample taken from the center', 'give the date on which the beam was put to use', 'be less suitable for radiocarbon dating than a sample taken from the center of the beam', 'give a date closer to the felling of the tree than a sample from the center would'], answer: 'E',
+  explanation: {
+    steps: ['Radiocarbon dates the formation of a ring.', 'The outer rings are the last to form, so they are the closest to the felling.'],
+    fastMethod: 'Center = oldest, bark side = youngest.',
+    takeaway: 'Apply the rule in sentence 1 to the new case, one step at a time.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Impossible: no ring forms after felling.',
+    B: 'Wrong. Each ring dates from its own formation.',
+    C: 'Wrong. Half-right. The timber may have been used long after felling.',
+    D: 'Wrong. Reversed. The center is the source of the error.',
+    E: 'Correct. The outermost ring is the last one formed, so it is nearest to the felling.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC detail misread'], targetTimeSec: 85
+},
+{
+  id: 'Q-RC-0071', section: 'verbal', domain: 'rc', subtopic: 'rc-detail-inference', format: 'rc-multi', difficulty: 5, trap: false, trapType: null, passageId: 'P-RC-14',
+  stem: 'According to the passage, dating charcoal from which of the following would tend to give a result earlier than the time of the fire? Select all that apply.',
+  choices: ['A fire made from beams taken out of a building that had been abandoned for two centuries', 'A fire made from shoots that had sprouted earlier in the same year', 'A fire made from the core of a very old tree felled the day before'], answer: ['A', 'C'],
+  explanation: {
+    steps: ['Ask of each: how long before the fire did the wood form?', 'A: more than two centuries. B: months. C: the age of the tree.'],
+    fastMethod: 'Ignore when the tree was cut and ask when the rings grew.',
+    takeaway: 'There are two sources of error: old rings and reused timber. Either one is enough.'
+  },
+  choiceExplanations: {
+    A: 'Correct. This is salvaged timber: the rings formed long before the fire.',
+    B: 'Wrong. Such shoots formed only months before, like the twigs that archaeologists prefer.',
+    C: 'Correct. The core rings formed centuries before the fire, however recent the felling.'
+  },
+  likelyMistakeTags: ['RC detail misread', 'Logic/argument structure'], targetTimeSec: 100
+},
+{
+  id: 'Q-RC-0072', section: 'verbal', domain: 'rc', subtopic: 'rc-tone-function', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-RC-14',
+  stem: 'The author notes that "the charcoal is seldom the younger" primarily to',
+  choices: ['suggest that seeds and twigs are preserved better than charcoal', 'admit that charcoal is sometimes more accurate than seeds', 'support the view that charcoal, when it errs, tends to err in one direction', 'cast doubt on the practice of comparing samples from one hearth', 'show that most hearths were used for only a short time'], answer: 'C',
+  explanation: {
+    steps: ['The old-wood effect makes charcoal look too old, never too young.', 'If the effect is real, charcoal should come out older than seeds from the same fire, and it does.'],
+    fastMethod: '"Seldom the younger" = "usually the same or older".',
+    takeaway: 'Unpack a negative phrase into a positive one before you look at the choices.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Out of scope. Preservation is not discussed.',
+    B: 'Wrong. A misreading of "seldom." The point is about which date is earlier.',
+    C: 'Correct. Charcoal dates come out the same or older, as the old-wood effect predicts.',
+    D: 'Wrong. Reversed. The comparison is used as evidence.',
+    E: 'Wrong. Out of scope. How long the hearths were used is not mentioned.'
+  },
+  likelyMistakeTags: ['Vocab nuance', 'Logic/argument structure'], targetTimeSec: 85
+},
+{
+  id: 'Q-RC-0073', section: 'verbal', domain: 'rc', subtopic: 'rc-argument', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-09',
+  stem: 'Which of the following, if true, most seriously weakens the historians\' conclusion?',
+  choices: ['Glass vessels were more expensive than pottery both before and after 900.', 'Written records mention several wars in the region between 800 and 1000.', 'Some glass vessels made in the southern cities before 900 reached towns that were much farther from those cities than Tavrel was.', 'Layers from after 900 at Tavrel contain large amounts of metalwork and cloth made in the southern cities.', 'The southern cities produced fewer kinds of glass vessels before 900 than after it.'], answer: 'D',
+  explanation: {
+    steps: ['Conclusion: war cut off trade with the southern cities.', 'If other goods from those cities continued to arrive, the trade was not cut off, whatever happened to the glass.'],
+    fastMethod: 'The conclusion is about all trade, but the evidence is about glass only. Attack that gap.',
+    takeaway: 'Compare the scope of the evidence (glass) with the scope of the conclusion (trade).'
+  },
+  choiceExplanations: {
+    A: 'Wrong. A price that did not change cannot explain a change in imports.',
+    B: 'Wrong. If anything this makes a war at that time more likely.',
+    C: 'Wrong. Out of scope. It says nothing about the time after 900 or about Tavrel.',
+    D: 'Correct. If other southern goods kept arriving, trade with those cities had not been cut off.',
+    E: 'Wrong. The variety of glass made in the south does not explain why it stopped reaching Tavrel.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 100
+},
+{
+  id: 'Q-RC-0074', section: 'verbal', domain: 'rc', subtopic: 'rc-argument', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-09',
+  stem: 'The historians\' argument depends on assuming which of the following?',
+  choices: ['The scarcity of imported glass after 900 was not due to a fall in local demand for it.', 'Before 900, Tavrel had no regular trade with any cities except those that lay to the south of it.', 'No glass vessels were ever made at Tavrel itself.', 'Tavrel was itself one of the parties to the war.', 'Trade with the southern cities resumed once the war was over.'], answer: 'A',
+  explanation: {
+    steps: ['Evidence: imports of glass stopped. Conclusion: war stopped the trade.', 'The argument needs other explanations to be false. Loss of demand is one of them.'],
+    fastMethod: 'Negation test: if people had simply lost interest, would the conclusion still follow? No.',
+    takeaway: 'Assumptions often rule out one rival cause. Negate each choice and see whether the argument collapses.'
+  },
+  choiceExplanations: {
+    A: 'Correct. If people had just stopped wanting it, imports would fall with no war at all.',
+    B: 'Wrong. Too strong. Other trade could exist without affecting the argument.',
+    C: 'Wrong. Too strong. Local glass made before 900 as well would not harm the argument.',
+    D: 'Wrong. Not needed. A war between others could also block trade.',
+    E: 'Wrong. Out of scope. The conclusion says nothing about later years.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC scope/extreme answer'], targetTimeSec: 105
+},
+{
+  id: 'Q-RC-0075', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 5, trap: false, trapType: null, passageId: 'P-ARG-10',
+  stem: 'In the argument, the two portions in boldface play which of the following roles?',
+  choices: ['The first is a finding that the argument disputes; the second is the reason for disputing it.', 'The first is evidence for the main conclusion of the argument; the second is that conclusion.', 'The first is an assumption shared by planners; the second is a rejection of that assumption.', 'The first is a finding that has been used to support a position; the second is the author\'s judgment of that position.', 'The first is a position that the author opposes; the second is evidence against that position.'], answer: 'D',
+  explanation: {
+    steps: ['First: a result of studies, which the author accepts.', '"Some observers conclude" uses that result.', 'Second: the author rejects their conclusion. The reason follows after "for".'],
+    fastMethod: 'Label each part: fact or opinion, and whose? First = fact used by the other side. Second = the author\'s opinion.',
+    takeaway: 'An author can accept a fact and still reject the conclusion that others draw from it.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The finding is accepted. The conclusion drawn from it is what the argument disputes.',
+    B: 'Wrong. Half-right. The second is the author\'s conclusion, but the first supports the opposing view.',
+    C: 'Wrong. The planners\' assumption is in the first sentence. The boldface finding contradicts it.',
+    D: 'Correct. Observers use the finding to call widening pointless, and the author says that this does not follow.',
+    E: 'Wrong. The first is a finding, not a position, and the second is a judgment, not evidence.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 120
+},
+{
+  id: 'Q-RC-0076', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-10',
+  stem: 'The answer to which of the following questions would be most useful in evaluating the author\'s argument?',
+  choices: ['How much did it cost to widen the highways in the studies?', 'Do most drivers know that widened highways soon become crowded again?', 'Did the additional drivers gain something by using the widened road, or merely move from routes that had served them equally well?', 'How long had planners assumed that widening would shorten commutes?', 'Were the highways in the studies all equally crowded before they were widened, or were some of them a good deal more crowded than others?'], answer: 'C',
+  explanation: {
+    steps: ['The author\'s reason: more people carried = a benefit.', 'That holds only if the extra drivers are better off than they were on their old routes.'],
+    fastMethod: 'Find the reason, then ask what would make it fail.',
+    takeaway: 'A good evaluation question has one answer that helps the argument and one that hurts it.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Cost matters to a budget, but the argument is about whether there is any benefit.',
+    B: 'Wrong. What drivers know does not change whether they benefit.',
+    C: 'Correct. If they gained nothing, carrying more people is not a real benefit and the argument loses its reason.',
+    D: 'Wrong. Out of scope. The history of the assumption does not affect the argument.',
+    E: 'Wrong. The author accepts that the traffic became as slow as before; the claim is about the number of people carried.'
+  },
+  likelyMistakeTags: ['Logic/argument structure', 'RC scope/extreme answer'], targetTimeSec: 110
+},
+{
+  id: 'Q-RC-0077', section: 'verbal', domain: 'rc', subtopic: 'rc-argument-advanced', format: 'rc-single', difficulty: 4, trap: false, trapType: null, passageId: 'P-ARG-11',
+  stem: 'Which of the following, if true, does most to resolve the apparent discrepancy?',
+  choices: ['The total amount of money invested in the country rose last year, as did the number of people who held investments with more than one company.', 'Many investors moved their money to companies whose fees, though lower than before, were still well above those of other companies.', 'Some companies lowered their fees by a larger percentage than others did.', 'Most investors did not know that fees had been lowered.', 'Investment companies in neighboring countries raised their fees last year.'], answer: 'B',
+  explanation: {
+    steps: ['The overall average is weighted by where the money is.', 'If money moves to expensive companies, the weighted average can rise although each fee falls.', 'Example: fees of 1% and 3% with equal money average 2%. Cut them to 0.9% and 2.8% with 90% of the money in the second: about 2.6%.'],
+    fastMethod: 'Every part falls but the whole rises → the mix changed.',
+    takeaway: 'When group averages and the overall average disagree, look for a shift in the weights.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. More money and more investors do not raise the average fee per dollar if every company charges less.',
+    B: 'Correct. A shift toward the high-fee companies can raise the overall average even while every company\'s fee falls.',
+    C: 'Wrong. Unequal cuts are still cuts, so the average falls if money stays where it was.',
+    D: 'Wrong. What investors know does not change what they pay.',
+    E: 'Wrong. Out of scope. The figures are for this country\'s companies and investors.'
+  },
+  likelyMistakeTags: ['Logic/argument structure'], targetTimeSec: 100
+}
+);
