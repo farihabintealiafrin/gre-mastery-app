@@ -163,7 +163,7 @@ Sentence indexes for select-in-passage count across paragraphs from 0. Every pas
 2. Copy an existing question of the same format and change the copy.
 3. Give it the next free ID.
 4. Fill every required field, including a reason for every wrong choice and 1–2 mistake tags.
-5. **Quant: solve it twice, by two methods if possible.** A wrong key is the worst bug in this app. If a check is easy to script, add it to `scripts/verify-quant.js`.
+5. **Quant: solve it twice, by two methods if possible.** A wrong key is the worst bug in this app. Then add a check to `scripts/verify-quant.js` that reaches the answer by another route (enumeration, simulation or coordinates); the script fails if a Quant question has no check.
 6. Run `node scripts/validate-data.js` and fix anything it reports.
 7. Open `index.html` and try the question in Practice → Browse.
 

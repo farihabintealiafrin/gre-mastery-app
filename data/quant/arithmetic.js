@@ -538,5 +538,333 @@ GRE.questions.push(
   },
   choiceExplanations: { correct: '1/5 (equivalents such as 2/10 are accepted).', commonWrong: '1/4 is a₃ (off by one term). 1/6 takes one step too many. 1/16 squares instead of applying the rule.' },
   likelyMistakeTags: ['Arithmetic slip', 'Misread constraint'], targetTimeSec: 75
+},
+/* ---------- harder set ---------- */
+{
+  id: 'Q-ARI-0034', section: 'quant', domain: 'arithmetic', subtopic: 'remainders', format: 'mc-multi', difficulty: 4, trap: false, trapType: null,
+  stem: 'When the positive integer n is divided by 12, the remainder is 7. Which of the following could be the remainder when n is divided by 18? Indicate all such remainders.',
+  choices: ['1', '5', '7', '10', '13', '17'], answer: ['A', 'C', 'E'],
+  explanation: {
+    steps: ['n = 12k + 7, so n is 7, 19, 31, 43, 55, 67, …', 'Divide each by 18: remainders 7, 1, 13, then 7, 1, 13 again.', 'So only 1, 7 and 13 are possible.'],
+    fastMethod: 'List three values of n (7, 19, 31). After that n has grown by 36, a multiple of 18, so the remainders repeat.',
+    takeaway: 'For "could be the remainder", list values until the pattern repeats.'
+  },
+  choiceExplanations: {
+    A: 'Correct. n = 19 gives 1.',
+    B: 'Wrong. n = 18j + 5 leaves remainder 5 or 11 when divided by 12, never 7.',
+    C: 'Correct. n = 7 gives 7.',
+    D: 'Wrong. An even remainder would make n even, but 12k + 7 is odd.',
+    E: 'Correct. n = 31 gives 13.',
+    F: 'Wrong. n = 18j + 17 leaves 5 or 11 when divided by 12.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 120
+},
+{
+  id: 'Q-ARI-0035', section: 'quant', domain: 'arithmetic', subtopic: 'primes-factors', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'What is the greatest integer k for which 3^k is a factor of the product of all the integers from 1 to 50, inclusive?', answer: 22,
+  explanation: {
+    steps: ['Every multiple of 3 gives one factor of 3: 50 ÷ 3 → 16 of them.', 'Every multiple of 9 gives one more: 50 ÷ 9 → 5.', 'Every multiple of 27 gives one more: 50 ÷ 27 → 1.', 'Total 16 + 5 + 1 = 22.'],
+    fastMethod: 'Keep dividing by 3 and dropping remainders: 50 → 16 → 5 → 1. Add: 22.',
+    takeaway: 'To count factors of a prime in a long product, divide repeatedly by the prime and add the whole-number results.'
+  },
+  choiceExplanations: { correct: '16 + 5 + 1 = 22.', commonWrong: '16 counts each multiple of 3 once and misses the extra 3s hidden in 9, 18, 27, 36 and 45.' },
+  likelyMistakeTags: ['Concept gap', 'Fraction/zero case skipped'], targetTimeSec: 100
+},
+{
+  id: 'Q-ARI-0036', section: 'quant', domain: 'arithmetic', subtopic: 'primes-factors', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'What is the smallest positive integer n for which 504n is the square of an integer?',
+  choices: ['7', '14', '21', '42', '126'], answer: 'B',
+  explanation: {
+    steps: ['504 = 8 × 63 = 2^3 × 3^2 × 7.', 'In a perfect square every exponent is even.', '2^3 needs one more 2, and 7 needs one more 7: n = 2 × 7 = 14.', 'Check: 504 × 14 = 7,056 = 84^2.'],
+    fastMethod: 'Factor and supply one of each prime that has an odd exponent: 2 and 7.',
+    takeaway: 'Perfect square means every prime exponent is even.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Fixes the 7 but leaves 2^3, an odd exponent.',
+    B: 'Correct. 504 × 14 = 84^2.',
+    C: 'Wrong. Adds a 3 that is not needed and leaves out the 2.',
+    D: 'Wrong. The extra 3 makes the exponent of 3 odd.',
+    E: 'Wrong. 504 × 126 = 252^2 is a square, but 126 is not the smallest.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 95
+},
+{
+  id: 'Q-ARI-0037', section: 'quant', domain: 'arithmetic', subtopic: 'gcd-lcm', format: 'qc', difficulty: 4, trap: false, trapType: null,
+  stem: 'a and b are positive integers. The greatest common divisor of a and b is 4, and ab = 240.',
+  quantityA: 'The least common multiple of a and b', quantityB: '60', answer: 'C',
+  explanation: {
+    steps: ['For any two positive integers, GCD × LCM = the product of the integers.', 'So LCM = 240 ÷ 4 = 60, whichever pair it is.', 'Check: 4 and 60 → LCM 60; 12 and 20 → LCM 60.'],
+    fastMethod: 'LCM = ab ÷ GCD = 60. You never need a and b.',
+    takeaway: 'GCD × LCM = ab for two positive integers.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The LCM is exactly 60 for both possible pairs.',
+    B: 'Wrong. The LCM is exactly 60, not less.',
+    C: 'Correct. 240 ÷ 4 = 60.',
+    D: 'Wrong. There are two pairs (4, 60 and 12, 20), but both give the same LCM.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Concept gap'], targetTimeSec: 75
+},
+{
+  id: 'Q-ARI-0038', section: 'quant', domain: 'arithmetic', subtopic: 'odd-even-signs', format: 'mc-multi', difficulty: 5, trap: false, trapType: null,
+  stem: 'a, b and c are integers. b + c is even and ab + c is odd. Which of the following must be even? Indicate all such expressions.',
+  choices: ['a', 'b + 1', 'bc', 'a + c', 'abc', 'b − c + 1'], answer: ['A', 'B', 'E'],
+  explanation: {
+    steps: ['b + c even: b and c are both even or both odd.', 'If both were even, ab + c would be even. So b and c are both odd.', 'Then ab + c = a × odd + odd is odd only when a is even.', 'a is even, b + 1 is even, and abc is even because a is. The others are odd.'],
+    fastMethod: 'The conditions force a even, b odd, c odd. Plug in a = 2, b = 1, c = 1 and test each choice.',
+    takeaway: 'Turn the conditions into one parity for each letter, then plug in.'
+  },
+  choiceExplanations: {
+    A: 'Correct. a must be even.',
+    B: 'Correct. b is odd, so b + 1 is even.',
+    C: 'Wrong. Odd × odd is odd.',
+    D: 'Wrong. Even + odd is odd.',
+    E: 'Correct. A product with an even factor is even.',
+    F: 'Wrong. Odd − odd is even, and adding 1 makes it odd.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 120
+},
+{
+  id: 'Q-ARI-0039', section: 'quant', domain: 'arithmetic', subtopic: 'fractions-decimals-percents', format: 'numeric-fraction', difficulty: 4, trap: false, trapType: null,
+  stem: 'If \\frac{1}{1 + \\frac{1}{2 + \\frac{1}{x}}} = \\frac{8}{11}, what is the value of x?', answer: { num: 3, den: 2 },
+  explanation: {
+    steps: ['Take reciprocals: 1 + 1/(2 + 1/x) = 11/8, so 1/(2 + 1/x) = 3/8.', 'Reciprocals again: 2 + 1/x = 8/3, so 1/x = 2/3.', 'x = 3/2.'],
+    fastMethod: 'Peel one layer at a time: flip, subtract the whole number, flip again.',
+    takeaway: 'With stacked fractions, flip both sides instead of clearing denominators.'
+  },
+  choiceExplanations: { correct: 'x = 3/2 gives 2 + 2/3 = 8/3, then 1 + 3/8 = 11/8, then 8/11.', commonWrong: '2/3 is 1/x, not x. Remember the last flip.' },
+  likelyMistakeTags: ['Algebra slip', 'Arithmetic slip'], targetTimeSec: 100
+},
+{
+  id: 'Q-ARI-0040', section: 'quant', domain: 'arithmetic', subtopic: 'percent-change', format: 'mc-single', difficulty: 4, trap: false, trapType: null, mentalMath: true,
+  stem: 'The price of item A is 20% less than the price of item B, and the price of item B is 50% greater than the price of item C. The price of item A is what percent greater than the price of item C?',
+  choices: ['10%', '20%', '25%', '30%', '70%'], answer: 'B',
+  explanation: {
+    steps: ['Let C = 100. Then B = 150.', 'A = 150 × 0.80 = 120.', '120 is 20% greater than 100.'],
+    fastMethod: '0.8 × 1.5 = 1.2, so 20% greater.',
+    takeaway: 'Chain percent comparisons by multiplying, never by adding.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. No step gives 110.',
+    B: 'Correct. 0.8 × 1.5 = 1.2.',
+    C: 'Wrong. 25% is how much greater B is than A.',
+    D: 'Wrong. Subtracts the percents, 50 − 20, although they have different bases.',
+    E: 'Wrong. Adds the percents.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Arithmetic slip'], targetTimeSec: 75
+},
+{
+  id: 'Q-ARI-0041', section: 'quant', domain: 'arithmetic', subtopic: 'percent-change', format: 'qc', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: '0 < p < 100. The price of a coat is P dollars, where P > 0. The price is raised by p percent, and then the new price is lowered by p percent.',
+  quantityA: 'The final price of the coat, in dollars', quantityB: 'P', answer: 'B',
+  explanation: {
+    steps: ['Final price = P(1 + p/100)(1 − p/100) = P(1 − (p/100)^2).', 'Because p > 0, (p/100)^2 is positive, so the final price is below P.'],
+    fastMethod: 'Try p = 10: 100 → 110 → 99. Try p = 50: 100 → 150 → 75. Always lower.',
+    takeaway: 'Up p% then down p% always ends below where it started.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. The decrease is taken from a larger base, so it is larger than the increase.',
+    B: 'Correct. The factor 1 − (p/100)^2 is less than 1.',
+    C: 'Wrong. The two changes have different bases, so they do not cancel.',
+    D: 'Wrong. The result is lower for every p between 0 and 100.'
+  },
+  likelyMistakeTags: ['Concept gap'], targetTimeSec: 65
+},
+{
+  id: 'Q-ARI-0042', section: 'quant', domain: 'arithmetic', subtopic: 'ratios', format: 'mc-single', difficulty: 4, trap: false, trapType: null,
+  stem: 'A box contains only red and blue pens, in the ratio 5 to 3. After 12 red pens are removed and 12 blue pens are added, the box has equal numbers of red and blue pens. How many pens were in the box at first?',
+  choices: ['48', '72', '84', '96', '120'], answer: 'D',
+  explanation: {
+    steps: ['Start with 5k red and 3k blue.', '5k − 12 = 3k + 12, so 2k = 24 and k = 12.', 'Total = 8k = 96.'],
+    fastMethod: 'The total never changes. Red falls from 5/8 to 4/8 of it, so 1/8 of the total is 12 and the total is 96.',
+    takeaway: 'When the total stays the same, compare fractions of the total.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Uses k = 6: treats the gap of 2k as 12, but both groups move by 12.',
+    B: 'Wrong. 72 gives 45 red and 27 blue, then 33 and 39.',
+    C: 'Wrong. 84 cannot be split 5 to 3.',
+    D: 'Correct. 60 and 36 become 48 and 48.',
+    E: 'Wrong. 75 and 45 become 63 and 57.'
+  },
+  likelyMistakeTags: ['Wrong setup', 'Algebra slip'], targetTimeSec: 95
+},
+{
+  id: 'Q-ARI-0043', section: 'quant', domain: 'arithmetic', subtopic: 'exponents-roots', format: 'mc-single', difficulty: 4, trap: false, trapType: null, mentalMath: true,
+  stem: 'If 2^x = 3 and 2^y = 5, what is the value of 2^{2x + y − 1}?',
+  choices: ['15', '22.5', '30', '45', '90'], answer: 'B',
+  explanation: {
+    steps: ['2^{2x + y − 1} = (2^x)^2 × 2^y ÷ 2.', '= 9 × 5 ÷ 2 = 22.5.'],
+    fastMethod: 'Translate the exponent: 2x → square the 3, + y → times 5, − 1 → divide by 2.',
+    takeaway: 'Adding exponents multiplies, subtracting divides, and a coefficient becomes a power.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Uses 3 × 5 and ignores both the 2 in 2x and the − 1.',
+    B: 'Correct. 9 × 5 ÷ 2.',
+    C: 'Wrong. Turns 2x into 2 × 3 instead of 3^2, and ignores the − 1.',
+    D: 'Wrong. Forgets the − 1.',
+    E: 'Wrong. Multiplies by 2 instead of dividing.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Misread constraint'], targetTimeSec: 80
+},
+{
+  id: 'Q-ARI-0044', section: 'quant', domain: 'arithmetic', subtopic: 'exponents-roots', format: 'qc', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: '',
+  quantityA: '√50 + √18', quantityB: '√128', answer: 'C',
+  explanation: {
+    steps: ['√50 = 5√2 and √18 = 3√2, so A = 8√2.', '√128 = √64 × √2 = 8√2.', 'The quantities are equal.'],
+    fastMethod: 'Pull √2 out of everything: 5 + 3 against 8.',
+    takeaway: 'Simplify roots before you compare; never add the numbers under the roots.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Both sides are 8√2.',
+    B: 'Wrong. √50 + √18 is not √68; even so, both sides are 8√2.',
+    C: 'Correct. 8√2 on each side.',
+    D: 'Wrong. Both quantities are fixed numbers, so D is impossible.'
+  },
+  likelyMistakeTags: ['Arithmetic slip', 'Overused calculator'], targetTimeSec: 60
+},
+{
+  id: 'Q-ARI-0045', section: 'quant', domain: 'arithmetic', subtopic: 'exponents-roots', format: 'mc-single', difficulty: 5, trap: false, trapType: null,
+  stem: 'How many digits are in the integer equal to 5^{21} × 2^{18}?',
+  choices: ['18', '19', '20', '21', '39'], answer: 'D',
+  explanation: {
+    steps: ['Pair the 2s with 5s: 5^{18} × 2^{18} = 10^{18}.', 'That leaves 5^3 = 125.', '125 × 10^{18} is 125 followed by 18 zeros: 3 + 18 = 21 digits.'],
+    fastMethod: 'Make tens, then count the digits of what is left and add the zeros.',
+    takeaway: 'Each 2 pairs with a 5 to make a zero.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Counts only the zeros.',
+    B: 'Wrong. Counts the digits of 10^{18} and forgets the 125.',
+    C: 'Wrong. Counts two digits for 125 instead of three.',
+    D: 'Correct. 125 followed by 18 zeros.',
+    E: 'Wrong. Adds the exponents, but the bases are different.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Arithmetic slip'], targetTimeSec: 95
+},
+{
+  id: 'Q-ARI-0046', section: 'quant', domain: 'arithmetic', subtopic: 'absolute-value', format: 'qc', difficulty: 4, trap: true, trapType: 'negative',
+  stem: '|x − 4| = 3|x|',
+  quantityA: 'x', quantityB: '0', answer: 'D',
+  plugTable: {
+    headers: ['x', '|x − 4|', '3|x|', 'Bigger'],
+    rows: [['1', '3', '3', 'works: A'], ['0', '4', '0', 'not allowed'], ['−1', '5', '3', 'not allowed'], ['½', '3½', '1½', 'not allowed'], ['−½', '4½', '1½', 'not allowed'], ['10', '6', '30', 'not allowed'], ['−2', '6', '6', 'works: B']],
+    breaks: 'x = 1 satisfies the equation and makes A greater. The second solution, x = −2, makes B greater.'
+  },
+  explanation: {
+    steps: ['Case 1: x − 4 = 3x, so x = −2. Check: |−6| = 6 and 3|−2| = 6.', 'Case 2: x − 4 = −3x, so x = 1. Check: |−3| = 3 and 3|1| = 3.', 'x can be 1 (A greater) or −2 (B greater).'],
+    fastMethod: 'An absolute value equation usually has two solutions. Here one is positive and one is negative, so D.',
+    takeaway: 'Solve both cases before you compare.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. True for x = 1 but not for x = −2.',
+    B: 'Wrong. True for x = −2 but not for x = 1.',
+    C: 'Wrong. x = 0 gives 4 = 0, which is false.',
+    D: 'Correct. x can be 1 or −2.'
+  },
+  likelyMistakeTags: ['Sign/negative trap', 'Algebra slip'], targetTimeSec: 90
+},
+{
+  id: 'Q-ARI-0047', section: 'quant', domain: 'arithmetic', subtopic: 'absolute-value', format: 'mc-multi', difficulty: 4, trap: false, trapType: null,
+  stem: 'For which of the following values of x is |x + 2| + |x − 4| = 6? Indicate all such values.',
+  choices: ['−3', '−2', '0', '3.5', '4', '5'], answer: ['B', 'C', 'D', 'E'],
+  explanation: {
+    steps: ['|x + 2| is the distance from x to −2, and |x − 4| is the distance from x to 4.', '−2 and 4 are 6 apart, so the distances add to 6 exactly when x is between them, ends included.', 'That means −2 ≤ x ≤ 4.'],
+    fastMethod: 'Picture the number line: any point between −2 and 4 has distances that add to 6.',
+    takeaway: 'Read |x − a| as "distance from a".'
+  },
+  choiceExplanations: {
+    A: 'Wrong. 1 + 7 = 8.',
+    B: 'Correct. 0 + 6 = 6.',
+    C: 'Correct. 2 + 4 = 6.',
+    D: 'Correct. 5.5 + 0.5 = 6.',
+    E: 'Correct. 6 + 0 = 6.',
+    F: 'Wrong. 7 + 1 = 8.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Fraction/zero case skipped'], targetTimeSec: 100
+},
+{
+  id: 'Q-ARI-0048', section: 'quant', domain: 'arithmetic', subtopic: 'number-line', format: 'qc', difficulty: 3, trap: false, trapType: null, mentalMath: true,
+  stem: '0 < x < y < 1',
+  quantityA: '\\frac{x}{y}', quantityB: 'xy', answer: 'A',
+  explanation: {
+    steps: ['Divide both quantities by the positive number x: compare 1/y with y.', 'Because 0 < y < 1, 1/y is greater than 1 and y is less than 1.', 'So A is greater.'],
+    fastMethod: 'Dividing by a positive number below 1 makes x bigger; multiplying by it makes x smaller.',
+    takeaway: 'Between 0 and 1, dividing enlarges and multiplying shrinks.'
+  },
+  choiceExplanations: {
+    A: 'Correct. x/y > x > xy.',
+    B: 'Wrong. Multiplying by y < 1 shrinks x.',
+    C: 'Wrong. They would be equal only if y = 1.',
+    D: 'Wrong. The relationship holds for every allowed pair, such as ¼ and ½ (½ against ⅛).'
+  },
+  likelyMistakeTags: ['Fraction/zero case skipped'], targetTimeSec: 65
+},
+{
+  id: 'Q-ARI-0049', section: 'quant', domain: 'arithmetic', subtopic: 'sequences', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'In a sequence, the first term is 3 and the second term is 5. Every term after the second is equal to the previous term minus the term before that. What is the 100th term?', answer: -3,
+  explanation: {
+    steps: ['Write terms: 3, 5, 2, −3, −5, −2, 3, 5, …', 'The sequence repeats every 6 terms.', '100 = 6 × 16 + 4, so the 100th term equals the 4th term, −3.'],
+    fastMethod: 'List terms until the first two repeat, then use the remainder of 100 ÷ 6.',
+    takeaway: 'A question about a far-off term nearly always hides a repeating cycle.'
+  },
+  choiceExplanations: { correct: 'Remainder 4 → the 4th term, −3.', commonWrong: '2 comes from counting the cycle one place early, and 3 from losing the minus sign.' },
+  likelyMistakeTags: ['Sign/negative trap', 'Arithmetic slip'], targetTimeSec: 95
+},
+{
+  id: 'Q-ARI-0050', section: 'quant', domain: 'arithmetic', subtopic: 'sequences', format: 'numeric', difficulty: 5, trap: false, trapType: null,
+  stem: 'What is the sum of all the integers from 1 to 200, inclusive, that are divisible by 3 but not by 6?', answer: 3267,
+  explanation: {
+    steps: ['These are the odd multiples of 3: 3, 9, 15, …, 195.', 'Number of terms: (195 − 3) ÷ 6 + 1 = 33.', 'Average of first and last: (3 + 195) ÷ 2 = 99.', 'Sum = 33 × 99 = 3,267.'],
+    fastMethod: '33 terms with an average of 99: 3,300 − 33 = 3,267.',
+    takeaway: 'Evenly spaced sum = number of terms × average of the first and last.'
+  },
+  choiceExplanations: { correct: '33 × 99 = 3,267.', commonWrong: '6,633 is the sum of all multiples of 3 up to 200. 3,168 counts 32 terms: remember to add 1 when you count.' },
+  likelyMistakeTags: ['Misread constraint', 'Arithmetic slip'], targetTimeSec: 110
+},
+{
+  id: 'Q-ARI-0051', section: 'quant', domain: 'arithmetic', subtopic: 'sd-normal', format: 'qc', difficulty: 4, trap: false, trapType: null,
+  stem: 'Data set S has a standard deviation of 4. Data set T is made by multiplying every value in S by −2 and then adding 5.',
+  quantityA: 'The standard deviation of T', quantityB: '8', answer: 'C',
+  explanation: {
+    steps: ['Multiplying every value by −2 multiplies all distances from the mean by |−2| = 2.', 'The standard deviation becomes 4 × 2 = 8.', 'Adding 5 shifts every value and changes no distances.'],
+    fastMethod: 'Scale by the absolute value of the multiplier and ignore the addition.',
+    takeaway: 'SD follows |multiplier| and ignores shifts.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. Adding 5 does not raise the SD to 13.',
+    B: 'Wrong. An SD is never negative, so −8 cannot happen.',
+    C: 'Correct. 4 × 2 = 8.',
+    D: 'Wrong. The change in SD is fixed even though the data are unknown.'
+  },
+  likelyMistakeTags: ['Concept gap', 'Sign/negative trap'], targetTimeSec: 70
+},
+{
+  id: 'Q-ARI-0052', section: 'quant', domain: 'arithmetic', subtopic: 'sd-normal', format: 'mc-single', difficulty: 4, trap: false, trapType: null, mentalMath: true,
+  stem: 'The heights of 2,000 plants are approximately normally distributed with a mean of 64 centimeters and a standard deviation of 3 centimeters. Approximately how many of the plants are taller than 67 centimeters?',
+  choices: ['50', '320', '340', '640', '680'], answer: 'B',
+  explanation: {
+    steps: ['67 is one standard deviation above the mean.', 'About 68% lie within one SD, so 32% lie outside, half of them above: 16%.', '16% of 2,000 = 320.'],
+    fastMethod: 'Above +1 SD is about 16%. 10% is 200 and 6% is 120, so 320.',
+    takeaway: 'Remember the slices 34, 14, 2: above +1 SD is 14 + 2 = 16%.'
+  },
+  choiceExplanations: {
+    A: 'Wrong. 2.5% of 2,000 is the number above two SDs.',
+    B: 'Correct. 16% of 2,000.',
+    C: 'Wrong. Uses 17% (half of 34).',
+    D: 'Wrong. 32% counts both tails.',
+    E: 'Wrong. 34% is the slice between the mean and +1 SD.'
+  },
+  likelyMistakeTags: ['Formula recall', 'Misread constraint'], targetTimeSec: 85
+},
+{
+  id: 'Q-ARI-0053', section: 'quant', domain: 'arithmetic', subtopic: 'remainders', format: 'numeric', difficulty: 4, trap: false, trapType: null,
+  stem: 'What is the remainder when 2^{50} is divided by 7?', answer: 4,
+  explanation: {
+    steps: ['Remainders of 2^1, 2^2, 2^3, … on division by 7: 2, 4, 1, 2, 4, 1, …', 'The cycle has length 3.', '50 = 3 × 16 + 2, so the remainder matches 2^2: 4.'],
+    fastMethod: '2^3 = 8 leaves 1. So 2^{50} = (2^3)^{16} × 2^2 leaves 1 × 4 = 4.',
+    takeaway: 'Find the power that leaves 1, then reduce the exponent.'
+  },
+  choiceExplanations: { correct: '2^{48} leaves 1, times 2^2 = 4.', commonWrong: '2 comes from reading the leftover exponent as the answer; the remainder is 2^2, not 2.' },
+  likelyMistakeTags: ['Concept gap', 'Arithmetic slip'], targetTimeSec: 85
 }
 );

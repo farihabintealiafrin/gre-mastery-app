@@ -47,14 +47,23 @@ window.GRE = window.GRE || {};
     });
     return out;
   }
+  // Data Interpretation: questions about one chart, as on the real test (the least-seen chart first)
+  function takeDI(list, n, route, used) {
+    var groups = U.groupBy(list.filter(function (q) { return !used[q.id]; }), function (q) { return q.chartId; }), seen = seenMap();
+    var share = function (k) { return groups[k].filter(function (q) { return seen[q.id]; }).length / groups[k].length; };
+    var out = [];
+    U.shuffle(Object.keys(groups)).filter(function (k) { return groups[k].length >= n; }).sort(function (a, b) { return share(a) - share(b); })
+      .slice(0, 1).forEach(function (k) { take(groups[k], n, route, out, used); });
+    return out;
+  }
   Sim.buildSection = function (key, route, exclude) {
     var def = secs()[key], n = def.count, measure = def.measure, used = Object.assign({}, exclude || {});
     var P = poolFor(measure, route, used), out = [];
     if (measure === 'quant') {
       var qcN = Math.round(n * 0.35), diN = n >= 15 ? 3 : 2;
-      var qc = [], di = [], rest = [];
-      take(P.main.filter(function (q) { return q.format === 'qc'; }), qcN, route, qc, used);
-      take(P.main.filter(function (q) { return q.chartId; }), diN, route, di, used);
+      var qc = [], rest = [];
+      take(P.main.filter(function (q) { return q.format === 'qc' && !q.chartId; }), qcN, route, qc, used);
+      var di = takeDI(P.main.filter(function (q) { return q.chartId && q.format !== 'qc'; }), diN, route, used);
       take(P.main.filter(function (q) { return q.format !== 'qc' && !q.chartId; }), n - qcN - di.length, route, rest, used);
       out = qc.concat(rest, di); // DI sets usually come late in a section
       if (out.length < n) take(P.all, n, route, out, used);
