@@ -503,3 +503,31 @@ a.tab { text-decoration: none; }
 .book-opt { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
 .book-opt input { margin-top: 4px; flex: none; }
 .warn-text { color: var(--warn); }
+
+/* Vocab quizzer and mistake patterns */
+.qz { max-width: 640px; margin: 0 auto; }
+.qz .flashcard { max-width: none; }
+.qz p.center { margin-top: 12px; }
+.grid-4:has(> .stat) + .card { margin-top: var(--gap); }
+.qz-card { min-height: 150px; }
+.qz-choices { margin-top: 12px; }
+.qz-choices .choice { width: 100%; text-align: left; font: inherit; color: inherit; }
+.qz .srs-btns { max-width: none; }
+.qz-head { margin-bottom: 6px; }
+#cardHost:focus { outline: none; }
+#qzType { font-size: 1.3rem; text-align: center; padding: 10px; }
+#qzSetup[hidden], .grid[hidden] { display: none; }
+.btn.primary kbd { background: transparent; color: inherit; border-color: currentColor; opacity: .8; }
+.chip[aria-pressed="true"] kbd { background: transparent; color: inherit; border-color: currentColor; }
+.tag-row { grid-template-columns: minmax(130px, 1.3fr) 1.6fr 92px; }
+
+/* Advice page */
+.next-steps li { margin: 8px 0; }
+.next-steps .btn { margin-left: 6px; }
+.advice.good { border-top: 4px solid var(--good); }
+.advice.bad { border-top: 4px solid var(--bad); }
+.advice.info { border-top: 4px solid var(--primary); }
+.advice-item h3 { margin: 0 0 2px; font-size: 1rem; }
+.advice-item p { margin: 0; }
+#together .res-list + h3 { margin-top: 16px; }
+#together:focus { outline: none; }

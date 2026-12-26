@@ -107,7 +107,8 @@ window.GRE = window.GRE || {};
     var due = G.Vocab && G.Vocab.dueCount ? G.Vocab.dueCount() : 0;
     el.innerHTML = '<span title="Daily streak">🔥 ' + S.streakAlive() + '</span>' +
       '<span title="Level and XP">⭐ Lv ' + lv.level + ' · ' + S.data.xp + ' XP</span>' +
-      '<span class="opt" title="Vocab cards due">🃏 ' + due + ' due</span>';
+      '<span class="opt" title="Vocab cards due">🃏 ' + due + ' due</span>' +
+      (G.Review && G.Review.isDue() ? '<a class="pill warn" href="#/errors/review" title="Weekly mistake review">Review due</a>' : '');
   }
   G.refreshChrome = renderTopStats;
 
@@ -333,7 +334,7 @@ window.GRE = window.GRE || {};
   G.Views.help = function (main) {
     var h = G.helpContent || {};
     main.innerHTML = '<div class="page-head"><div><h1>Help</h1><p>How the app and the GRE work.</p></div></div>' +
-      (h.sections || []).map(function (s) { return '<section class="card"><h2>' + U.esc(s.title) + '</h2>' + U.fmtBlock(s.body) + (s.list ? '<ul>' + s.list.map(function (x) { return '<li>' + U.fmt(x) + '</li>'; }).join('') + '</ul>' : '') + '</section>'; }).join('');
+      (h.sections || []).map(function (s) { return '<section class="card"><h2>' + U.esc(s.title) + '</h2>' + U.fmtBlock(s.body) + (s.list ? '<ul>' + s.list.map(function (x) { return '<li>' + U.fmt(x).replace(/&lt;(\/?kbd)&gt;/g, '<$1>') + '</li>'; }).join('') + '</ul>' : '') + '</section>'; }).join('');
   };
 
   /* ---------- Boot ---------- */
@@ -358,7 +359,7 @@ window.GRE = window.GRE || {};
     S.on('change', renderTopStats); S.on('attempt', renderTopStats);
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', '#/dashboard');
-    if (!S.data.settings.onboarded && !/^#\/(welcome|help|resources|feedback)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
+    if (!S.data.settings.onboarded && !/^#\/(welcome|help|advice|resources|feedback)/.test(location.hash)) history.replaceState(null, '', '#/welcome');
     lastHash = location.hash;
     route();
   }

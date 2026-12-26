@@ -658,8 +658,17 @@ window.GRE = window.GRE || {};
     if (f.trap === '1') pool = pool.filter(function (q) { return q.trap; });
     if (f.chart === '1') pool = pool.filter(function (q) { return !!q.chartId; });
     if (f.unseen === '1') { var seen = {}; S.data.attempts.forEach(function (a) { seen[a.qid] = 1; }); pool = pool.filter(function (q) { return !seen[q.id]; }); }
-    if (f.tags) { var tg = f.tags.split('|'); pool = pool.filter(function (q) { return q.likelyMistakeTags.some(function (t) { return tg.indexOf(t) >= 0; }); }); }
+    if (f.tags) { var tg = f.tags.split('|'); pool = pool.filter(function (q) { return P.matchesTag(q, tg); }); }
     return pool;
+  };
+  // Does a question train any of these mistake tags? (its own tags, or the pool in taxonomy.tagPools)
+  P.matchesTag = function (q, tags) {
+    return tags.some(function (t) {
+      if (q.likelyMistakeTags.indexOf(t) >= 0) return true;
+      var p = (G.taxonomy.tagPools || {})[t]; if (!p) return false;
+      return (!p.section || q.section === p.section) && (!p.domains || p.domains.indexOf(q.domain) >= 0) &&
+        (!p.subtopics || p.subtopics.indexOf(q.subtopic) >= 0) && (!p.minDifficulty || q.difficulty >= p.minDifficulty) && (!p.mentalMath || !!q.mentalMath);
+    });
   };
   // pick count questions, keeping RC passage groups together and in order
   P.pick = function (pool, count, opts) {
@@ -678,7 +687,7 @@ window.GRE = window.GRE || {};
   P.weaknessPool = function () {
     var weak = S.weakSubtopics().map(function (w) { return w.subtopic; });
     var tags = S.topTags(25).list.slice(0, 3).map(function (t) { return t[0]; });
-    var pool = G.Data.questions.filter(function (q) { return weak.indexOf(q.subtopic) >= 0 || q.likelyMistakeTags.some(function (t) { return tags.indexOf(t) >= 0; }); });
+    var pool = G.Data.questions.filter(function (q) { return weak.indexOf(q.subtopic) >= 0 || P.matchesTag(q, tags); });
     return { pool: pool, weak: weak, tags: tags };
   };
   P.start = function (main, questions, o) {
@@ -686,6 +695,7 @@ window.GRE = window.GRE || {};
     main.innerHTML = '';
     var holder = document.createElement('div'); main.appendChild(holder);
     new G.Session({ container: holder, title: o.title || 'Practice set', questions: questions, mode: o.mode || 'learn', timeLimit: o.timeLimit || null, kind: o.kind || 'practice' });
+    var rule = G.Review && G.Review.rule(); if (rule) U.toast('Your rule this week: ' + rule.rule, '', 6000);
   };
 
   G.Views.practice = function (main, parts, query) {
@@ -710,7 +720,7 @@ window.GRE = window.GRE || {};
       { t: 'Argument passages', d: 'Strengthen, weaken, assumption, boldface, paradox.', q: { subtopic: 'rc-argument,rc-argument-advanced', count: 10 } },
       { t: 'Unseen questions', d: 'Only questions you have never attempted.', q: { unseen: '1', count: 10 } }
     ];
-    var h = '<div class="page-head"><div><h1>Practice</h1><p>Learning mode gives instant feedback; timed drills behave like Test Mode.</p></div><a class="btn" href="#/simulator">Exact section mode →</a></div>' + G.backupBanner();
+    var h = '<div class="page-head"><div><h1>Practice</h1><p>Learning mode gives instant feedback; timed drills behave like Test Mode.</p></div><a class="btn" href="#/simulator">Exact section mode →</a></div>' + G.backupBanner() + G.Review.banner();
     h += '<section class="card"><h2>Fix my weaknesses</h2>' + (weak.weak.length || weak.tags.length ?
       '<p>Weak subtopics (&lt; 80% with 5+ attempts): ' + (weak.weak.map(function (w) { return '<span class="pill bad">' + U.esc(G.labelFor(w)) + '</span>'; }).join(' ') || 'none yet') + '<br>Top mistake tags: ' + (weak.tags.map(function (t) { return '<span class="pill warn">' + U.esc(t) + '</span>'; }).join(' ') || 'none tagged yet') + '</p>' +
       '<a class="btn primary" href="#/practice?go=1&subtopic=' + encodeURIComponent(weak.weak.join(',')) + (weak.weak.length ? '' : '&tags=' + encodeURIComponent(weak.tags.join('|'))) + '&count=10&title=Fix%20my%20weaknesses">Start a 10-question weakness drill</a>'

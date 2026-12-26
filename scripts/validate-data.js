@@ -25,6 +25,11 @@ for (const f of dataFiles) {
 vm.runInContext(fs.readFileSync(path.join(root, 'js/schema.js'), 'utf8'), sandbox, { filename: 'js/schema.js' });
 const G = sandbox.GRE, S = G.Schema, tax = G.taxonomy;
 
+// ---- mistake tags: every tag needs its texts and kind
+[].concat(tax.mistakeTags.quant, tax.mistakeTags.verbal, tax.mistakeTags.both).forEach(t => {
+  ['fixes', 'tagHelp', 'reviewPrompts'].forEach(k => { if (!tax[k][t]) errors.push(`tag "${t}": missing in taxonomy.${k}`); });
+  if (['process', 'knowledge', 'timing'].indexOf(tax.tagKinds[t]) < 0) errors.push(`tag "${t}": tagKinds must be process|knowledge|timing`);
+});
 // ---- passages
 const passages = {};
 (G.passages || []).forEach(p => {
@@ -109,6 +114,10 @@ if (G.buildPlan) {
     planInfo[o.weeks + 'w'] = `${days.length} days, ${days.reduce((n, d) => n + d.tasks.length, 0)} tasks; with every book: ${[].concat(...G.buildPlan(o.weeks, { books: allBooks }).weeks.map(w => w.days)).reduce((n, d) => n + d.tasks.filter(t => t.kind === 'book').length, 0)} book tasks`;
   }));
 } else errors.push('data/plan.js: GRE.buildPlan missing');
+
+// ---- advice page
+(G.advice.groups || []).forEach(g => g.items.forEach(x => { if (!x.t || !x.d || (x.link && !x.label) || (x.url && !x.src)) errors.push(`advice "${x.t || g.title}": needs t, d, and a label for each link`); }));
+G.advice.next.forEach(n => { if (!n.when || !n.text || !n.link || !n.label) errors.push(`advice next step "${n.when}": needs when, text, link, label`); });
 
 // ---- summary
 const bank = G.questions || [];

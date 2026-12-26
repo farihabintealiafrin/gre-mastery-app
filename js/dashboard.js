@@ -30,13 +30,13 @@ window.GRE = window.GRE || {};
     var due = G.Vocab && G.Vocab.dueCount ? G.Vocab.dueCount() : 0;
     var newLeft = G.Vocab && G.Vocab.newLeft ? G.Vocab.newLeft() : 0;
     var h = '<div class="page-head"><div><h1>Dashboard</h1><p>' + greeting() + '</p></div>' +
-      '<div class="row"><a class="btn primary" href="#/plan">Today\'s plan</a><a class="btn" href="#/practice">Practice</a></div></div>' + G.backupBanner();
+      '<div class="row"><a class="btn primary" href="#/plan">Today\'s plan</a><a class="btn" href="#/practice">Practice</a></div></div>' + G.backupBanner() + G.Review.banner() + G.Review.ruleCard();
     if (!d.diagnosticDone) h += '<div class="callout"><b>Start here:</b> take the 20-question baseline diagnostic (Plan → Day 1). It seeds the weakness tracker and measures your natural pace. <a href="#/plan/diagnostic">Start the diagnostic →</a></div>';
     h += '<div class="grid grid-4">' +
       G.statCard('Streak', '🔥 ' + S.streakAlive() + ' days', 'best ' + d.streak.best + ' · rest-day freeze ' + (S.freezeAvailable() ? 'available' : 'used this week')) +
       G.statCard('Level ' + lv.level, d.xp + ' XP', '<div class="bar" style="margin-top:6px"><span style="width:' + U.pct(lv.into, lv.need) + '%"></span></div><span class="tiny">' + (lv.need - lv.into) + ' XP to level ' + (lv.level + 1) + '</span>') +
       G.statCard('Quant / Verbal accuracy', accStr(q) + ' / ' + accStr(v), q.length + ' / ' + v.length + ' questions') +
-      G.statCard('Vocab due', due + ' cards', newLeft + ' new words left today · <a href="#/vocab">review</a>') + '</div>';
+      G.statCard('Vocab due', due + ' cards', newLeft + ' new words left today · <a href="#/vocab/quiz">quiz me</a>') + '</div>';
     // today's plan
     var today = G.Plan && G.Plan.todayInfo ? G.Plan.todayInfo() : null;
     h += '<div class="grid grid-2"><section class="card"><h2>Today\'s plan</h2>' + (today ? today.html : '<p class="muted">Plan not loaded.</p>') + '</section>';

@@ -1,5 +1,5 @@
 /* data/plan.js — study-plan templates and the plan generator.
-   GRE.buildPlan(weeks) builds a 4-, 8-, 12- or 16-week calendar (1, 2, 3 or 4 months) from the
+   GRE.buildPlan(weeks) builds a 4-, 8-, 12-, 16-, 20- or 24-week calendar (1 to 6 months) from the
    templates below: foundations → hard drills → mocks and wind-down. Every 7th day is a light
    review/de-load day; the last three days are always a wind-down with no full mock.
    "App = build mastery and error-free habits; ETS = calibrate on exact phrasing and difficulty."
@@ -10,8 +10,8 @@ window.GRE = window.GRE || {};
   var L = function (id) { return '#/learn/' + id; };
   var P = function (q) { return '#/practice?go=1&mode=learn&count=8&' + q; };
   var T = function (q) { return '#/practice?go=1&mode=test&' + q; };
-  var VOCAB = { text: 'Vocab: due reviews + 30 new words (flashcards)', link: '#/vocab/study', kind: 'vocab' };
-  var VOCAB_REVIEW = { text: 'Vocab: due reviews only (no new words today)', link: '#/vocab/study', kind: 'vocab' };
+  var VOCAB = { text: 'Vocab: due reviews + 30 new words (keyboard quizzer)', link: '#/vocab/quiz', kind: 'vocab' };
+  var VOCAB_REVIEW = { text: 'Vocab: due reviews only (no new words today)', link: '#/vocab/quiz?scope=due', kind: 'vocab' };
 
   // Weeks 1-3: one Quant sub-module per day (lessons + learning-mode practice)
   var QUANT_MODULES = [
@@ -73,13 +73,15 @@ window.GRE = window.GRE || {};
   ];
 
   // Phase split (foundations, hard drills, mocks) in weeks for each plan length.
-  var SPLIT = { 4: [2, 1, 1], 8: [3, 3, 2], 12: [5, 4, 3], 16: [7, 6, 3] };
-  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  var SPLIT = { 4: [2, 1, 1], 8: [3, 3, 2], 12: [5, 4, 3], 16: [7, 6, 3], 20: [7, 10, 3], 24: [7, 14, 3] };
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV'];
   GRE.planLengths = [
     { weeks: 4, label: '1 month (4 weeks)', blurb: 'Compressed: two Quant topics a day, one week of hard drills, one week of mocks. Best if you already know most of the math.', minutes: '120–150' },
     { weeks: 8, label: '2 months (8 weeks)', blurb: 'The standard plan: three weeks of foundations, three of hard drills, two of mocks and review.', minutes: '90–120' },
     { weeks: 12, label: '3 months (12 weeks)', blurb: 'Steadier pace: every topic gets a second "deepen" day with harder timed practice.', minutes: '75–100' },
-    { weeks: 16, label: '4 months (16 weeks)', blurb: 'Relaxed pace for busy schedules: more deepen days, more drills, same mock phase.', minutes: '60–90' }
+    { weeks: 16, label: '4 months (16 weeks)', blurb: 'Relaxed pace for busy schedules: more deepen days, more drills, same mock phase.', minutes: '60–90' },
+    { weeks: 20, label: '5 months (20 weeks)', blurb: 'The 4-month plan with four more weeks of hard drills and extra checkpoint mocks.', minutes: '60–90' },
+    { weeks: 24, label: '6 months (24 weeks)', blurb: 'The longest runway: same foundations, eight more weeks of hard drills than the 4-month plan. Best with a busy schedule.', minutes: '45–75' }
   ];
 
   GRE.buildPlan = function (nWeeks, opts) {
@@ -120,7 +122,7 @@ window.GRE = window.GRE || {};
     function deload(w, extra) {
       day(w, 'Review / de-load day (45–60 min)', 'deload', [
         { text: 'Error log: retry the queue of misses older than 3 days', link: '#/errors', kind: 'review' },
-        { text: 'Redo this week\'s missed questions; write the fix for each in its note', link: '#/errors', kind: 'review' },
+        { text: 'Weekly mistake review: tag, spot the pattern, redo this week\'s misses, set one rule for next week', link: '#/errors/review', kind: 'review' },
         VOCAB_REVIEW,
         { text: 'Weekly checkpoint: compare this week with last and read the suggested adjustment', link: '#/plan/checkpoint', kind: 'review' },
         { text: 'Generate this week\'s study-log entry (Progress page) and keep it in your notes', link: '#/progress', kind: 'review' }
@@ -146,7 +148,7 @@ window.GRE = window.GRE || {};
       { text: 'Take the 20-question timed diagnostic (about 34 min). Do not look anything up.', link: '#/plan/diagnostic', kind: 'test' },
       { text: 'Tag every miss and every guess in the results screen (1–2 clicks each)', link: '#/errors', kind: 'review' },
       { text: 'Read your pacing chart: which formats were slower than the benchmark?', link: '#/dashboard', kind: 'review' },
-      { text: 'Vocab: start flashcards (30 new words)', link: '#/vocab/study', kind: 'vocab' },
+      { text: 'Vocab: first quizzer round (30 new words)', link: '#/vocab/quiz', kind: 'vocab' },
       { text: 'Check your targets, test date and daily goal in Progress → Settings', link: '#/progress', kind: 'setup' }
     ], 'The diagnostic seeds the weakness tracker and measures your natural time per question.');
     var q0 = QUANT_MODULES[0];
@@ -358,11 +360,11 @@ window.GRE = window.GRE || {};
         ]);
         day(wk, 'Wind-down 2: test-day checklist', 'winddown', [
           { text: 'Read the test-day checklist on the Help page (ID, arrival time, 30-min AWA first, no scheduled breaks)', link: '#/help', kind: 'review' },
-          { text: 'Light vocab: due cards only', link: '#/vocab/study', kind: 'vocab' },
+          { text: 'Light vocab: due cards only', link: '#/vocab/quiz?scope=due', kind: 'vocab' },
           { text: 'Reread the AWA 30-minute plan and your examples bank', link: '#/awa/guide', kind: 'awa' }
         ]);
         day(wk, 'Rest day before the test', 'deload', [
-          { text: 'Rest. At most 20 minutes of light vocab. No mock, no new content.', link: '#/vocab/study', kind: 'vocab' },
+          { text: 'Rest. At most 20 minutes of light vocab. No mock, no new content.', link: '#/vocab/quiz?scope=due', kind: 'vocab' },
           { text: 'Prepare ID and route; sleep early', link: '', kind: 'setup' }
         ], 'No full mock the day before the test.');
       }
